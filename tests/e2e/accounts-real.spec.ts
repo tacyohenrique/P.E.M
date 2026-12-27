@@ -81,7 +81,7 @@ test('real accounts: activation race, expiry, login, admin, isolation and revoca
   await pc.getByLabel('Matrícula',{exact:true}).fill(a.matricula);await pc.getByLabel('Senha',{exact:true}).fill(password);
   await pc.getByRole('button',{name:'Entrar na administração'}).click();await expect(pc).toHaveURL(/\/admin$/);
   await expect(pc.getByRole('heading',{name:'Acompanhar os acessos.'})).toBeVisible();
-  await expect(pc.getByRole('heading',{name:`Matrícula ${b.matricula}`,exact:true})).toBeVisible();
+  await expect(pc.getByText(`Matrícula ${b.matricula} ·`)).toBeVisible();
   const adminResponse=await cc.request.get('/api/admin');expect(adminResponse.status()).toBe(200);
   const adminData=await adminResponse.json();expect(adminData.roster).toHaveLength(43);
   expect(adminData.roster.every((entry:{nome:string;turma:string})=>entry.nome.trim()&&entry.turma==='3A DS')).toBe(true);
@@ -161,7 +161,7 @@ test('real accounts: activation race, expiry, login, admin, isolation and revoca
   expect(afterLimit.data).toEqual(beforeLimit.data);
   await pc.goto('/admin');
   await pc.getByRole('button',{name:'Atualizar turma'}).click();
-  const row=pc.locator('.resource-list>div').filter({has:pc.getByRole('heading',{name:`Matrícula ${b.matricula}`,exact:true})});
+  const row=pc.locator('.resource-list>div').filter({hasText:`Matrícula ${b.matricula} ·`});
   await expect(row).toContainText('Recuperação solicitada');
   const resetResponse=pc.waitForResponse(response=>response.url().endsWith('/api/admin')&&response.request().method()==='POST');
   await row.getByRole('button',{name:'Gerar código de recuperação'}).click();
