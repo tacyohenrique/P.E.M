@@ -7,5 +7,5 @@ export const CHAVES={
  IDENTITY_HMAC_KEY:'chave-de-teste-com-mais-de-trinta-e-dois-caracteres',
  PEM_SESSION_SECRET:'sessao-de-teste-com-mais-de-trinta-e-dois-caracteres',
  ETE_DATABASE_URL:`postgresql://postgres:x@127.0.0.1:${PORTAS.banco}/postgres`,
- GROQ_API_KEY:'groq-de-teste',GROQ_URL:`${SERVICOS}/groq`,LEGACY_AUTH_ENABLED:'false',
+ GROQ_API_KEY:'groq-de-teste',GROQ_URL:`${SERVICOS}/groq`,GROQ_WAIT_MS:'4000',LEGACY_AUTH_ENABLED:'false',
 };
