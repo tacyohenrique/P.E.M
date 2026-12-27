@@ -20,25 +20,28 @@ export function poolConfig(address:string){
 function db(){return pool??=new Pool(poolConfig(process.env.ETE_DATABASE_URL!));}
 
 /** Aceita DD/MM/AAAA, DD-MM-AAAA, DD.MM.AAAA ou DDMMAAAA. */
-export function birthDigits(value:string){const d=value.replace(/\D/g,'');return /^\d{8}$/.test(d)?d:null;}
+export function birthDigits(value:string){const d=value.trim();return /^\d{8}$|^\d{2}([/.-])\d{2}\1\d{4}$/.test(d)?d.replace(/\D/g,''):null;}
 
-export async function findStudent(matricula:string,senha:string):Promise<{id:string;name:string}|null>{
- const birth=birthDigits(senha);
- const {rows}=await db().query<{id:string;full_name:string|null;social_name:string|null;birth:string}>(
+type Row={id:string;full_name:string|null;social_name:string|null;birth:string|null};
+/** Só entra quem tem nome e data de nascimento no cadastro da escola e digitou essa data. */
+export function matchStudent(row:Row|undefined,senha:string):{id:string;name:string}|null{
+ const birth=birthDigits(senha),complete=Boolean(row?.birth&&/^\d{8}$/.test(row.birth)&&(row.full_name||row.social_name)?.trim());
+ // Compara mesmo quando a matrícula não existe, para o tempo de resposta não revelar quais matrículas são válidas.
+ const same=timingSafeEqual(Buffer.from(complete?row!.birth!:'00000000'),Buffer.from(birth||'xxxxxxxx'));
+ if(!row||!complete||!birth||!same)return null;
+ const first=(row.social_name?.trim()||row.full_name!.trim()).split(/\s+/)[0];
+ return {id:row.id,name:first.charAt(0).toLocaleUpperCase('pt-BR')+first.slice(1).toLocaleLowerCase('pt-BR')};
+}
+
+export async function findStudent(matricula:string,senha:string){
+ const {rows}=await db().query<Row>(
   `select s.id, s.full_name, d.social_name, to_char(s.birth_date,'DDMMYYYY') as birth
      from students s
      join enrollments e on e.student_id=s.id and e.class_name=$2
      left join student_details d on d.student_id=s.id
     where s.school_registration=$1 and not s.login_blocked
     limit 1`,[matricula,TURMA]);
- const row=rows[0];
- // Compara mesmo quando a matrícula não existe, para não revelar quais matrículas são válidas pelo tempo de resposta.
- const expected=Buffer.from(row?.birth||'00000000'),given=Buffer.from(birth||'xxxxxxxx');
- const ok=timingSafeEqual(expected,given);
- if(!row||!birth||!ok)return null;
- const full=(row.social_name||row.full_name||'Estudante').trim();
- const first=full.split(/\s+/)[0];
- return {id:row.id,name:first.charAt(0).toLocaleUpperCase('pt-BR')+first.slice(1).toLocaleLowerCase('pt-BR')};
+ return matchStudent(rows[0],senha);
 }
 
 const sign=(data:string)=>createHmac('sha256',process.env.PEM_SESSION_SECRET!).update(data).digest('base64url');
