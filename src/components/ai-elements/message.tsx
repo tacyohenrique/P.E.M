@@ -12,10 +12,6 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
-import { cjk } from "@streamdown/cjk";
-import { code } from "@streamdown/code";
-import { math } from "@streamdown/math";
-import { mermaid } from "@streamdown/mermaid";
 import type { UIMessage } from "ai";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import type { ComponentProps, HTMLAttributes, ReactElement } from "react";
@@ -321,19 +317,48 @@ export const MessageBranchPage = ({
 
 export type MessageResponseProps = ComponentProps<typeof Streamdown>;
 
-const streamdownPlugins = { cjk, code, math, mermaid };
+type Plugins = NonNullable<MessageResponseProps["plugins"]>;
+
+// Fórmula, diagrama e código colorido pesam muito: cada um só é baixado quando o texto tem um.
+const loaders: [RegExp, () => Promise<Plugins>][] = [
+  [/\$\$|\\\(|\\\[/, async () => ({ math: (await import("@streamdown/math")).math })],
+  [/```\s*mermaid/, async () => ({ mermaid: (await import("@streamdown/mermaid")).mermaid })],
+  [/```/, async () => ({ code: (await import("@streamdown/code")).code })],
+  [/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/, async () => ({ cjk: (await import("@streamdown/cjk")).cjk })],
+];
 
 export const MessageResponse = memo(
-  ({ className, ...props }: MessageResponseProps) => (
-    <Streamdown
-      className={cn(
-        "size-full [&>*:first-child]:mt-0 [&>*:last-child]:mb-0",
-        className
-      )}
-      plugins={streamdownPlugins}
-      {...props}
-    />
-  ),
+  ({ className, children, ...props }: MessageResponseProps) => {
+    const [plugins, setPlugins] = useState<Plugins>({});
+    const text = typeof children === "string" ? children : "";
+    useEffect(() => {
+      let alive = true;
+      const needed = loaders.filter(([pattern]) => pattern.test(text));
+      if (needed.length)
+        void Promise.all(needed.map(([, load]) => load()))
+          .then((loaded) => {
+            if (alive) setPlugins(Object.assign({}, ...loaded));
+          })
+          .catch(() => {
+            /* sem internet para baixar: o texto continua legível */
+          });
+      return () => {
+        alive = false;
+      };
+    }, [text]);
+    return (
+      <Streamdown
+        className={cn(
+          "size-full [&>*:first-child]:mt-0 [&>*:last-child]:mb-0",
+          className
+        )}
+        plugins={plugins}
+        {...props}
+      >
+        {children}
+      </Streamdown>
+    );
+  },
   (prevProps, nextProps) =>
     prevProps.children === nextProps.children &&
     nextProps.isAnimating === prevProps.isAnimating

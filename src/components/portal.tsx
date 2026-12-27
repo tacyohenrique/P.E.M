@@ -17,7 +17,7 @@ import {Study} from './study';
 import {Training,Flashcards} from './training';
 import {Enem} from './enem';
 import {Aulas} from './aulas';
-import {Acervo} from './acervo';
+const Acervo=dynamic(()=>import('./acervo').then(m=>m.Acervo));
 const Writing=dynamic(()=>import('./writing').then(m=>m.Writing));
 const Tutor=dynamic(()=>import('./tutor').then(m=>m.Tutor));
 import {Countdown} from './countdown';
