@@ -35,3 +35,5 @@ As questões do caderno mantêm identificação de ano/aplicação e página do 
 ## Validação do mapa curricular · P16 (#5)
 
 Após `npm ci`, execute `npm run check:curriculum` com Node.js 22. A amostra sintética tem um grupo, um documento vinculado e um pendente. O teste também rejeita duplicatas, identificadores vazios, referências inválidas e totais divergentes. Só os totais aparecem na saída. Os originais ficam fora do Git e a revisão pedagógica de P16 segue aberta.
+
+[Trello público](https://trello.com/b/ybWR87bB)
