@@ -1,4 +1,6 @@
 # P.E.M — Monarcas
+
+**Português** · [English](README.en.md)
 ## Versão pública atual
 A migração para Next.js 16/React 19 está publicada em https://pem-monarcas.vercel.app. Estado e retomada: CHECKPOINT.md e CONTEXTO.md. O guia completo está em docs/GUIA-PROFESSOR.txt e o PDF final foi entregue na pasta compartilhada do P.E.M no Drive.
 
