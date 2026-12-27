@@ -1,5 +1,5 @@
 // Server only. Cliente Groq (API compatível com OpenAI). A chave fica em GROQ_API_KEY.
-const URL='https://api.groq.com/openai/v1/chat/completions';
+const URL=process.env.GROQ_URL||'https://api.groq.com/openai/v1/chat/completions';
 const MODELS=()=>[process.env.GROQ_MODEL,'llama-3.3-70b-versatile','openai/gpt-oss-120b','llama-3.1-8b-instant'].filter(Boolean) as string[];
 export const groqConfigured=()=>!!process.env.GROQ_API_KEY;
 export type ChatMessage={role:'system'|'user'|'assistant';content:string};
