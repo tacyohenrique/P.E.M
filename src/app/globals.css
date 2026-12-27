@@ -108,3 +108,4 @@ html,body{background:var(--ink)}
 .ia-espera{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 0}.ia-espera p{margin:0}.chat-panel>.text-link,.chat-panel>.status,.chat-panel>button{margin:0 20px 16px}
 .sair{margin:auto;max-width:min(520px,calc(100vw - 32px));padding:26px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:inherit}.sair::backdrop{background:rgb(0 0 0/.65)}.sair .controls{margin-top:22px;flex-wrap:wrap}
 .reading h1:focus{outline:none}
+.privacidade h2{margin-top:34px}.privacidade li{margin-bottom:10px}
