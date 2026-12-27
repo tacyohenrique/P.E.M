@@ -215,7 +215,7 @@ test('real accounts: activation race, expiry, login, admin, isolation and revoca
   expect((await cb.request.get('/api/progress')).status()).toBe(401);
   await pb.goto('/estudar');await expect(pb).toHaveURL(/\/$/);
   await pa.goto('/estudar');await expect(pa.locator('main')).toHaveAttribute('aria-busy','false');
-  pa.once('dialog',dialog=>dialog.accept());await pa.getByRole('button',{name:'Sair',exact:true}).click();
+  await pa.getByRole('button',{name:'Sair',exact:true}).click();await pa.getByRole('button',{name:'Apagar e sair',exact:true}).click();
   await expect(pa).toHaveURL(/\/$/);
   expect(await pa.evaluate(key=>localStorage.getItem(key),`pem-v2-progress-${a.id}`)).toBeNull();
   expect((await ca.request.get('/api/progress')).status()).toBe(401);
