@@ -12,10 +12,12 @@ const MAX_AGE=60*60*24*30;
 export const turmaConfigured=()=>Boolean(process.env.ETE_DATABASE_URL&&process.env.PEM_SESSION_SECRET);
 
 let pool:Pool|null=null;
-function db(){
- if(!pool)pool=new Pool({connectionString:process.env.ETE_DATABASE_URL,ssl:{rejectUnauthorized:false},max:3,idleTimeoutMillis:10000,connectionTimeoutMillis:8000});
- return pool;
+/** Sempre confere o certificado do banco. O `sslmode` do endereço é ignorado, porque ele poderia desligar essa conferência. */
+export function poolConfig(address:string){
+ const url=new URL(address);url.searchParams.delete('sslmode');url.searchParams.delete('uselibpqcompat');
+ return {connectionString:url.href,ssl:!['localhost','127.0.0.1'].includes(url.hostname),max:3,idleTimeoutMillis:10000,connectionTimeoutMillis:8000,query_timeout:8000};
 }
+function db(){return pool??=new Pool(poolConfig(process.env.ETE_DATABASE_URL!));}
 
 /** Aceita DD/MM/AAAA, DD-MM-AAAA, DD.MM.AAAA ou DDMMAAAA. */
 export function birthDigits(value:string){const d=value.replace(/\D/g,'');return /^\d{8}$/.test(d)?d:null;}
