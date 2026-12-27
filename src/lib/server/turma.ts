@@ -17,7 +17,14 @@ export function poolConfig(address:string){
  const url=new URL(address);url.searchParams.delete('sslmode');url.searchParams.delete('uselibpqcompat');
  return {connectionString:url.href,ssl:!['localhost','127.0.0.1'].includes(url.hostname),max:3,idleTimeoutMillis:10000,connectionTimeoutMillis:8000,query_timeout:8000};
 }
-function db(){return pool??=new Pool(poolConfig(process.env.ETE_DATABASE_URL!));}
+function db(){
+ if(!pool){
+  pool=new Pool(poolConfig(process.env.ETE_DATABASE_URL!));
+  // O Neon desliga quando fica parado e derruba as conexões abertas. Sem isto, o erro derrubaria o servidor junto.
+  pool.on('error',error=>console.warn('Conexão com o banco da turma encerrada:',error.message));
+ }
+ return pool;
+}
 
 /** Aceita DD/MM/AAAA, DD-MM-AAAA, DD.MM.AAAA ou DDMMAAAA. */
 export function birthDigits(value:string){const d=value.trim();return /^\d{8}$|^\d{2}([/.-])\d{2}\1\d{4}$/.test(d)?d.replace(/\D/g,''):null;}
