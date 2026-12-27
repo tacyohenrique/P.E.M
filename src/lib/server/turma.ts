@@ -65,11 +65,3 @@ export function readSession(token:string|undefined):Identity|null{
 }
 
 export const cookieOptions={httpOnly:true,secure:process.env.NODE_ENV==='production',sameSite:'lax' as const,path:'/',maxAge:MAX_AGE};
-
-// Limite simples em memória contra tentativa e erro de datas.
-const attempts=new Map<string,{n:number;until:number}>();
-export function tooManyAttempts(key:string,max=8,windowMs=15*60*1000){
- const now=Date.now();const cur=attempts.get(key);
- if(!cur||cur.until<now){attempts.set(key,{n:1,until:now+windowMs});return false;}
- cur.n++;return cur.n>max;
-}
