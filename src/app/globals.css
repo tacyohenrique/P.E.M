@@ -106,3 +106,4 @@ html,body{background:var(--ink)}
 .call-card svg{color:#d9b26f}
 @media(max-width:760px){.call.locked .call-main figcaption{top:8px;bottom:auto}.call-lock{gap:4px;padding:34px 10px 10px}.call-lock-icon{width:40px;height:40px;margin-bottom:2px}.call-lock-icon svg{width:18px;height:18px}.call-lock b{font-size:17px}.call-lock p{font-size:11px;margin-bottom:6px}.call-lock .primary-link{padding:7px 12px;font-size:12px}.tile-lock{top:4px;right:4px;width:20px;height:20px}.tile-lock svg{width:11px;height:11px}}
 .ia-espera{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 0}.ia-espera p{margin:0}.chat-panel>.text-link,.chat-panel>.status,.chat-panel>button{margin:0 20px 16px}
+.sair{margin:auto;max-width:min(520px,calc(100vw - 32px));padding:26px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:inherit}.sair::backdrop{background:rgb(0 0 0/.65)}.sair .controls{margin-top:22px;flex-wrap:wrap}
