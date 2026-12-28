@@ -15,4 +15,4 @@ A prévia automática de `codex/plataforma-estudos` não altera o domínio de pr
 
 Evidência inicial: commit `a8278cc`, execução `35814203955` de `PEM quality` concluída com sucesso. A inclusão do gatilho de push para `main` será verificada pela próxima execução na branch; não fazer um push de teste na produção.
 
-Para conferir as regras novamente, consultar `GET /repos/Thz081/P.E.M/branches/main/protection`. Credenciais devem ser obtidas pelo gerenciador Git local, nunca impressas nem armazenadas no repositório.
+Para conferir as regras novamente, consultar `GET /repos/tacyohenrique/P.E.M/branches/main/protection`. Credenciais devem ser obtidas pelo gerenciador Git local, nunca impressas nem armazenadas no repositório.
