@@ -1,4 +1,6 @@
 # P.E.M — Monarcas
+
+**Português** · [English](README.en.md)
 ## Versão pública atual
 A migração para Next.js 16/React 19 está publicada em https://pem-monarcas.vercel.app. Estado e retomada: CHECKPOINT.md e CONTEXTO.md. O guia completo está em docs/GUIA-PROFESSOR.txt e o PDF final foi entregue na pasta compartilhada do P.E.M no Drive.
 
@@ -35,3 +37,5 @@ As questões do caderno mantêm identificação de ano/aplicação e página do 
 ## Validação do mapa curricular · P16 (#5)
 
 Após `npm ci`, execute `npm run check:curriculum` com Node.js 22. A amostra sintética tem um grupo, um documento vinculado e um pendente. O teste também rejeita duplicatas, identificadores vazios, referências inválidas e totais divergentes. Só os totais aparecem na saída. Os originais ficam fora do Git e a revisão pedagógica de P16 segue aberta.
+
+[Trello público](https://trello.com/b/ybWR87bB)
