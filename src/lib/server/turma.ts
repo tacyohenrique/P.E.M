@@ -13,12 +13,20 @@ export const turmaConfigured=()=>Boolean(process.env.ETE_DATABASE_URL&&process.e
 
 let pool:Pool|null=null;
 function db(){
- if(!pool)pool=new Pool({connectionString:process.env.ETE_DATABASE_URL,ssl:{rejectUnauthorized:false},max:3,idleTimeoutMillis:10000,connectionTimeoutMillis:8000});
+ if(!pool){
+  const url=new URL(process.env.ETE_DATABASE_URL!);
+  // O pg prioriza os parâmetros da URL sobre as opções do Pool.
+  url.searchParams.set('sslmode','verify-full');
+  url.searchParams.delete('ssl');
+  url.searchParams.delete('uselibpqcompat');
+  pool=new Pool({connectionString:url.toString(),max:3,idleTimeoutMillis:10000,connectionTimeoutMillis:8000});
+ }
  return pool;
 }
 
 /** Aceita DD/MM/AAAA, DD-MM-AAAA, DD.MM.AAAA ou DDMMAAAA. */
-export function birthDigits(value:string){const d=value.replace(/\D/g,'');return /^\d{8}$/.test(d)?d:null;}
+export function birthDigits(value:string){const match=/^(\d{2})([.\/-]?)(\d{2})\2(\d{4})$/.exec(value.trim());
+ return match?match[1]+match[3]+match[4]:null;}
 
 export async function findStudent(matricula:string,senha:string):Promise<{id:string;name:string}|null>{
  const birth=birthDigits(senha);
@@ -28,12 +36,15 @@ export async function findStudent(matricula:string,senha:string):Promise<{id:str
      join enrollments e on e.student_id=s.id and e.class_name=$2
      left join student_details d on d.student_id=s.id
     where s.school_registration=$1 and not s.login_blocked
+      and e.status='ACTIVE'
+      and (e.valid_from is null or e.valid_from<=current_date)
+      and (e.valid_until is null or e.valid_until>=current_date)
     limit 1`,[matricula,TURMA]);
  const row=rows[0];
  // Compara mesmo quando a matrícula não existe, para não revelar quais matrículas são válidas pelo tempo de resposta.
- const expected=Buffer.from(row?.birth||'00000000'),given=Buffer.from(birth||'xxxxxxxx');
+ const expected=Buffer.from(row?.birth?.length===8?row.birth:'00000000'),given=Buffer.from(birth||'xxxxxxxx');
  const ok=timingSafeEqual(expected,given);
- if(!row||!birth||!ok)return null;
+ if(!row||!birth||row.birth.length!==8||!ok)return null;
  const full=(row.social_name||row.full_name||'Estudante').trim();
  const first=full.split(/\s+/)[0];
  return {id:row.id,name:first.charAt(0).toLocaleUpperCase('pt-BR')+first.slice(1).toLocaleLowerCase('pt-BR')};

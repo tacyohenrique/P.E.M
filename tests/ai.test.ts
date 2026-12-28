@@ -27,3 +27,24 @@ test('essay feedback requires three exact text excerpts and never accepts a scor
  assert.throws(()=>validateEssay({...value,priorities:value.priorities.slice(0,2)},text));
  assert.throws(()=>validateEssay(value,'Outro texto.'));
 });
+
+test('Groq requires an explicit opt-in in addition to the server key',async t=>{
+ const {groqConfigured}=await import('../src/lib/groq');
+ const flag=process.env.AI_TUTOR_ENABLED;
+ const key=process.env.GROQ_API_KEY;
+ t.after(()=>{
+  if(flag===undefined)delete process.env.AI_TUTOR_ENABLED;
+  else process.env.AI_TUTOR_ENABLED=flag;
+  if(key===undefined)delete process.env.GROQ_API_KEY;
+  else process.env.GROQ_API_KEY=key;
+ });
+ process.env.GROQ_API_KEY='test-only';
+ delete process.env.AI_TUTOR_ENABLED;
+ assert.equal(groqConfigured(),false);
+ process.env.AI_TUTOR_ENABLED='false';
+ assert.equal(groqConfigured(),false);
+ process.env.AI_TUTOR_ENABLED='true';
+ assert.equal(groqConfigured(),true);
+ delete process.env.GROQ_API_KEY;
+ assert.equal(groqConfigured(),false);
+});

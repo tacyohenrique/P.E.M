@@ -18,7 +18,10 @@ export async function POST(req:Request){
     if(!await rateLimit('login:admin',access.user_id,5,900))return json({error:invalid},401);
     const db=await supabaseSession();const {error}=await db.auth.signInWithPassword({email:adminEmail(matricula),password:senha});
     if(error)return json({error:invalid},401);
-   (await cookies()).delete('pem_session');return json({ok:true,area:'admin'});
+   const jar=await cookies();jar.delete(TURMA_COOKIE);jar.delete('pem_session');return json({ok:true,area:'admin'});
+  }
+  if((process.env.ETE_DATABASE_URL||process.env.PEM_SESSION_SECRET)&&!turmaConfigured()){
+   return json({error:'O acesso da turma está indisponível.'},503);
   }
   if(turmaConfigured()){
    const ip=(req.headers.get('x-forwarded-for')||'').split(',')[0].trim()||'local';
@@ -26,6 +29,7 @@ export async function POST(req:Request){
    let found;
    try{found=await findStudent(String(matricula),senha);}catch{return json({error:'Não foi possível conferir o acesso agora. Tente novamente.'},503);}
    if(!found)return json({error:'Confira a matrícula e a data de nascimento.'},401);
+   if(configured())await (await supabaseSession()).auth.signOut({scope:'local'});
    const jar=await cookies();jar.delete('pem_session');jar.set(TURMA_COOKIE,sessionToken(found),cookieOptions);
    return json({ok:true});
   }
