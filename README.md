@@ -6,6 +6,8 @@ A migração para Next.js 16/React 19 está publicada em https://pem-monarcas.ve
 
 Node 22: npm ci; npm run dev (4180); npm run build e npm start para produção local. Configurar .env.local conforme .env.example, sem publicar segredos. IA permanece desligada até passar curadoria e benchmark reais. O login novo e a transição do acesso legado foram validados antes da publicação.
 
+O acesso da turma requer ETE_DATABASE_URL (banco somente leitura com TLS verificado) e PEM_SESSION_SECRET (segredo aleatório exclusivo). A IA Monarcas exige sessão de aluno, GROQ_API_KEY e AI_TUTOR_ENABLED=true. Mantenha a opção em false até concluir a curadoria e os testes de qualidade.
+
 Validação: lint, typecheck, test, check:content, build e test:e2e. Contas reais: opt-in PEM_REAL_AUTH_TESTS=1 com fixtures removidas. IA real ainda não aprovada. A produção usa o projeto Vercel existente com preview, CI obrigatório e rollback conhecido; a configuração Other abaixo pertence somente à versão antiga.
 
 ## Referência histórica da produção antiga

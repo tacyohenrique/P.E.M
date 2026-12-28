@@ -6,6 +6,8 @@
 
 The Next.js 16 and React 19 migration is live at https://pem-monarcas.vercel.app. See `CHECKPOINT.md` and `CONTEXTO.md` for project status and `docs/GUIA-PROFESSOR.txt` for the teacher guide. The final PDF is in the shared P.E.M Drive folder.
 
+Class login requires ETE_DATABASE_URL (read-only database access with verified TLS) and PEM_SESSION_SECRET (a unique random secret). Monarcas AI requires a student session, GROQ_API_KEY and AI_TUTOR_ENABLED=true. Keep the flag false until content review and quality testing are complete.
+
 Use Node.js 22. Run `npm ci`, then `npm run dev` on port 4180. For local production, run `npm run build` and `npm start`. Configure `.env.local` from `.env.example` and keep credentials private. AI remains disabled pending review and benchmarking. The new login and legacy access transition were tested before release.
 
 Run lint, typecheck, test, check:content, build and test:e2e. Real account testing requires explicit opt-in with `PEM_REAL_AUTH_TESTS=1` and cleanup of test fixtures. Live AI testing is pending approval. The existing Vercel project uses preview deployments, required CI and a rollback procedure. The Other framework settings below apply to the historical version.
