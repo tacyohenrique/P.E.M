@@ -1,3 +1,10 @@
 import {Portal} from '@/components/portal';
 import {demoIdentity} from '@/lib/identity';
-export default async function Demo({params,searchParams}:{params:Promise<{section?:string[]}>;searchParams:Promise<{aula?:string}>}){const {section}=await params;const {aula}=await searchParams;return <Portal section={section?.[0]||'inicio'} user={demoIdentity} initialLesson={aula}/>;}
+import { getSection, type SectionParams } from '@/app/section-metadata';
+
+export async function generateMetadata({ params }: SectionParams) {
+  const { title } = await getSection(params);
+  return { title: title + ' — Demonstração' };
+}
+
+export default async function Demo({params,searchParams}:{params:Promise<{section?:string[]}>;searchParams:Promise<{aula?:string}>}){const {id}=await getSection(params);const {aula}=await searchParams;return <Portal section={id} user={demoIdentity} initialLesson={aula}/>;}
