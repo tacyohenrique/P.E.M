@@ -38,6 +38,12 @@ export function Tutor({user}:{user:Identity}){
  const waiting=messages.at(-1)?.role==='user'&&!busy;
  const retry=mode==='tutor'?waiting?()=>answer(messages):null:again.current;
  const progress=(label:string)=>busy&&<div className="ia-espera"><p className="muted">{label}</p><Button type="button" variant="outline" onClick={()=>request.current?.abort()}>Cancelar</Button></div>;
+ if(user.kind!=='turma'&&!(user.kind==='student'&&user.role==='student'))return <section className="paper">
+  <h1>IA Monarcas para alunos</h1>
+  <p>Entre com sua conta de aluno para usar o tutor. Cada conta tem 25 pedidos a cada 10 minutos.</p>
+  <p>Quando usar o tutor, sua pergunta vai para a Groq. Não escreva nome, telefone nem outro dado pessoal.</p>
+  <Link href="/">Entrar para estudar</Link> · <Link href="/privacidade">Ler sobre privacidade</Link>
+ </section>;
  return <><header className="page-heading"><p className="eyebrow">IA MONARCAS</p><h1>Quando o monitor não<br/>está, a IA ensina.</h1><p>Ensina, tira dúvidas, monta cronogramas e cria questões consultando as 46 aulas e os PDFs feitos pela turma, sempre com a metodologia que os Monarcas combinaram.</p></header><div className="metodo">{[["01 DIAGNOSTICAR","Entende onde você travou."],["02 EXPLICAR","Explica como colega, com exemplo."],["03 PRATICAR","Devolve uma questão pra você tentar."],["04 REVISAR","Diz o que revisar em 1, 7 e 30 dias."]].map(([t,d])=><div key={t}><b>{t}</b><p>{d}</p></div>)}</div>
  <div className="tabs" role="tablist" aria-label="Modo da IA" style={{marginBottom:20}}>{modes.map(([id,label])=><Button key={id} type="button" role="tab" aria-selected={mode===id} disabled={busy&&mode!==id} variant={mode===id?'default':'ghost'} onClick={()=>{setMode(id);setError('');again.current=null;}}>{label}</Button>)}</div>
  <div className="tutor-layout"><div className="chat-panel">

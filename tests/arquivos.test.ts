@@ -13,7 +13,5 @@ function citados(){
 const faltando=(paths:string[])=>paths.filter(path=>!existsSync(`public${path}`));
 test('toda imagem citada na tela existe',()=>{
  const paths=citados();assert.ok(paths.includes('/monarcas.webp'));
- assert.deepEqual(faltando(paths.filter(path=>!path.startsWith('/acervo/'))),[]);
+ assert.deepEqual(faltando(paths),[]);
 });
-// Os monitores ainda vão dizer quais arquivos do Acervo podem ficar públicos. Quando subirem, tirar o "todo".
-test('todo arquivo do Acervo existe',{todo:'faltam os arquivos do Acervo'},()=>{assert.deepEqual(faltando(citados().filter(path=>path.startsWith('/acervo/'))),[]);});

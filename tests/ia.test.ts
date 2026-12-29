@@ -44,7 +44,10 @@ const original=globalThis.fetch;
 afterEach(()=>{globalThis.fetch=original;delete process.env.GROQ_WAIT_MS;delete process.env.AI_TUTOR_ENABLED;delete process.env.GROQ_API_KEY;});
 /** Provedor que nunca responde, mas obedece ao cancelamento, como o de verdade. */
 const travado=(vezes:{n:number})=>((_url:unknown,init:RequestInit)=>{vezes.n++;return new Promise((_ok,falha)=>{const s=init.signal!;if(s.aborted)falha(s.reason);s.addEventListener('abort',()=>falha(s.reason));});}) as typeof fetch;
-test('provedor travado: a espera total tem limite e cancelar para na hora',async()=>{
+test('provedor travado: a espera total tem limite e cancelar para na hora',async t=>{
+ // AbortSignal.timeout não mantém o processo Node ativo sozinho.
+ const watchdog=setTimeout(()=>t.signal.throwIfAborted(),1500);
+ t.after(()=>clearTimeout(watchdog));
  process.env.AI_TUTOR_ENABLED='true';process.env.GROQ_API_KEY='ficticia';process.env.GROQ_WAIT_MS='200';
  const vezes={n:0};globalThis.fetch=travado(vezes);
  const inicio=Date.now();await assert.rejects(groqChat([]),DemorouDemais);assert.ok(Date.now()-inicio<1000);assert.equal(vezes.n,2);
