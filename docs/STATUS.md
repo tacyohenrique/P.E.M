@@ -1,3 +1,9 @@
+# Estado em 29/12/2026
+
+A referência é a [main](https://github.com/tacyohenrique/P.E.M/tree/main) do portal Next.js. O README descreve instalação, acesso e publicação. A demonstração dispensa credenciais. O acesso da turma usa a ETE em leitura, com progresso local. Contas individuais sincronizam pelo Supabase.
+
+PEM-044 e PEM-045 integrados nos PRs #17 e #18. PEM-046, PEM-047 e PEM-052 em revisão nos PRs #19, #20 e #21. O Trello registra os responsáveis e os critérios de cada cartão. Abaixo fica o histórico de setembro.
+
 # Estado atual — 24/09/2026
 ## Corte confirmado — 24/09/2026 às 09:51 (Brasília)
 ### Publicação estável, segurança e guia sem data
