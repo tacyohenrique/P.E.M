@@ -52,6 +52,18 @@ export async function findStudent(matricula:string,senha:string):Promise<{id:str
 
 const sign=(data:string)=>createHmac('sha256',process.env.PEM_SESSION_SECRET!).update(data).digest('base64url');
 
+export async function activeRegistration(id:string){
+ if(!turmaConfigured()||!/^turma-[0-9a-f-]{36}$/i.test(id))return null;
+ const {rows}=await db().query<{school_registration:string}>(`
+  select s.school_registration from students s
+  join enrollments e on e.student_id=s.id and e.class_name=$2
+  where s.id=$1 and not s.login_blocked and e.status='ACTIVE'
+   and (e.valid_from is null or e.valid_from<=current_date)
+   and (e.valid_until is null or e.valid_until>=current_date)
+  limit 1`,[id.slice(6),TURMA]);
+ return rows[0]?.school_registration??null;
+}
+
 export function sessionToken(student:{id:string;name:string}){
  const payload=Buffer.from(JSON.stringify({id:student.id,name:student.name,exp:Math.floor(Date.now()/1000)+MAX_AGE})).toString('base64url');
  return `${payload}.${sign(payload)}`;
