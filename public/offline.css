@@ -1,0 +1,5 @@
+body{background:#10161b;color:#f0ede5;font:18px/1.55 system-ui;margin:0}
+main{max-width:700px;padding:24px;margin:auto}
+a{color:#e7c98b}
+button,select{padding:12px;margin:6px 4px;background:#25323b;color:white;border:1px solid #a6b1b9;border-radius:8px;font:inherit;max-width:100%}
+nav{margin:16px 0}

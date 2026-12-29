@@ -38,6 +38,31 @@ export function Portal({section,user:initialUser,initialLesson}:{section:string;
  const [menu,setMenu]=useState(false),[leaving,setLeaving]=useState(false),[search,setSearch]=useState(''),[format,setFormat]=useState('');
  const results=materials.filter(m=>(!format||m.type===format)&&matchesSearch(search,m.title,m.subject));
  const imported=useRef(false);
+ const [practice,setPractice]=useState<Progress|null>(null);
+ useEffect(()=>{
+  const load=()=>{
+   try{
+    const raw=localStorage.getItem('pem-offline-practice');
+    setPractice(raw?parseProgress(JSON.parse(raw)):null);
+   }catch{setPractice(null);}
+  };
+  load();
+  window.addEventListener('online',load);
+  return()=>window.removeEventListener('online',load);
+ },[]);
+ function importPractice(){
+  if(!practice||!ready||syncBlocked)return;
+  const read={...progress.read},answers={...progress.answers};
+  for(const lesson of lessons)if(practice.read[lesson.id])read[lesson.id]=true;
+  for(const q of questions){
+   const choice=practice.answers[q.id];
+   if(answers[q.id]===undefined&&Number.isInteger(choice)&&choice>=0&&choice<q.options.length)answers[q.id]=choice;
+  }
+  if(update({...progress,read,answers})){
+   localStorage.removeItem('pem-offline-practice');
+   setPractice(null);
+  }
+ }
  useEffect(()=>{
   if(user.kind!=='turma')return;
   let last=Date.now();
@@ -89,7 +114,11 @@ export function Portal({section,user:initialUser,initialLesson}:{section:string;
  function exportProgress(){baixarJson('meus-estudos-pem.json',{format:'pem-progress-v1',exportedAt:new Date().toISOString(),progress});}
  function exportAll(){let redacoes:Draft[]=[];try{redacoes=parseDrafts(JSON.parse(localStorage.getItem(`pem-v2-writing-${user.id}`)||'[]'));}catch{/* cópia ilegível */}baixarJson('meus-estudos-pem.json',{format:'pem-progress-v1',exportedAt:new Date().toISOString(),progress,...(redacoes.length?{redacoes}:{})});}
  async function logout(apagar:boolean,all=false){if(user.kind!=='demo'&&!(await fetch(all?'/api/logout?all':'/api/logout',{method:'POST'})).ok)throw Error('Saída recusada.');apagarConversa(user);if(apagar)apagarCopiaLocal(user);location.href='/';}
- return <div className="app-shell"><aside id="portal-menu" ref={sidebar} className={`sidebar ${menu?'open':''}`}><Link className="brand" href={base}><Image src="/monarcas.webp" alt="MONARCAS" width={48} height={48}/><span>P.E.M<small>MONARCAS</small></span></Link><p className="nav-caption">SEU CAMINHO</p><nav aria-label="Navegação principal">{nav.map(([id,label,Icon])=><Link key={id} className={section===id?'active':''} aria-current={section===id?"page":undefined} href={`${base}/${id}`} onClick={()=>{setMenu(false);}}><Icon size={19}/>{label}{id==='tutor'&&<span className="soon">IA</span>}</Link>)}</nav><div className="sidebar-bottom">{user.kind==='student'&&<Link href="/estudar/perfil">Meu perfil</Link>}{user.role==='admin'&&<Link href="/admin"><GraduationCap size={17}/> Administração</Link>}<Link href={`${base}/flashcards`}><Layers size={17}/> Flashcards</Link><Link href={`${base}/ordem`}><ScrollText size={17}/> Ordem da Fênix</Link>{user.kind==='demo'&&<Link href={`${base}/professor`}><GraduationCap size={17}/> Visão do professor</Link>}<Link href="/privacidade"><ShieldCheck size={17}/> Privacidade</Link><button onClick={()=>{if(user.kind==='demo')void logout(false);else setLeaving(true);}}><LogOut size={17}/> {user.kind==='demo'?'Sair da demonstração':'Sair'}</button><small>3º A DS · Preparação para o ENEM 2027<br/>Estudantes ensinando estudantes.</small></div></aside>{leaving&&<Sair all={user.storage?()=>logout(false,true):undefined} conta={user.kind==='student'||!!user.storage} baixar={exportAll} sair={logout} fechar={()=>setLeaving(false)}/>}{menu&&<div className="menu-backdrop" aria-hidden="true" onClick={()=>{setMenu(false);}}/>}<div className="workspace" inert={menu}><header className="topbar"><Button ref={trigger} aria-expanded={menu} aria-controls="portal-menu" className="mobile-menu" variant="ghost" aria-label="Abrir menu" onClick={()=>setMenu(!menu)}><Menu/></Button><span>{user.kind==='demo'?'Você está explorando a demonstração':user.kind==='turma'?`Olá, ${user.label} · 3º A DS`:'Seu espaço de estudo'}</span><small role="status">{saved}</small><span className="avatar" title={user.kind==='student'?avatarView.label:undefined} aria-label={user.kind==='student'?`Avatar: ${avatarView.label}`:undefined}>{user.kind==='demo'?'V':user.kind==='student'?avatarView.symbol:user.kind==='turma'?user.label.charAt(0):'M'}</span></header>{conflict&&<section role="alert" className="paper">
+ return <div className="app-shell"><aside id="portal-menu" ref={sidebar} className={`sidebar ${menu?'open':''}`}><Link className="brand" href={base}><Image src="/monarcas.webp" alt="MONARCAS" width={48} height={48}/><span>P.E.M<small>MONARCAS</small></span></Link><p className="nav-caption">SEU CAMINHO</p><nav aria-label="Navegação principal">{nav.map(([id,label,Icon])=><Link key={id} className={section===id?'active':''} aria-current={section===id?"page":undefined} href={`${base}/${id}`} onClick={()=>{setMenu(false);}}><Icon size={19}/>{label}{id==='tutor'&&<span className="soon">IA</span>}</Link>)}</nav><div className="sidebar-bottom">{user.kind==='student'&&<Link href="/estudar/perfil">Meu perfil</Link>}{user.role==='admin'&&<Link href="/admin"><GraduationCap size={17}/> Administração</Link>}<Link href={`${base}/flashcards`}><Layers size={17}/> Flashcards</Link><Link href={`${base}/ordem`}><ScrollText size={17}/> Ordem da Fênix</Link>{user.kind==='demo'&&<Link href={`${base}/professor`}><GraduationCap size={17}/> Visão do professor</Link>}<Link href="/privacidade"><ShieldCheck size={17}/> Privacidade</Link><button onClick={()=>{if(user.kind==='demo')void logout(false);else setLeaving(true);}}><LogOut size={17}/> {user.kind==='demo'?'Sair da demonstração':'Sair'}</button><small>3º A DS · Preparação para o ENEM 2027<br/>Estudantes ensinando estudantes.</small></div></aside>{leaving&&<Sair all={user.storage?()=>logout(false,true):undefined} conta={user.kind==='student'||!!user.storage} baixar={exportAll} sair={logout} fechar={()=>setLeaving(false)}/>}{menu&&<div className="menu-backdrop" aria-hidden="true" onClick={()=>{setMenu(false);}}/>}<div className="workspace" inert={menu}><header className="topbar"><Button ref={trigger} aria-expanded={menu} aria-controls="portal-menu" className="mobile-menu" variant="ghost" aria-label="Abrir menu" onClick={()=>setMenu(!menu)}><Menu/></Button><span>{user.kind==='demo'?'Você está explorando a demonstração':user.kind==='turma'?`Olá, ${user.label} · 3º A DS`:'Seu espaço de estudo'}</span><small role="status">{saved}</small><span className="avatar" title={user.kind==='student'?avatarView.label:undefined} aria-label={user.kind==='student'?`Avatar: ${avatarView.label}`:undefined}>{user.kind==='demo'?'V':user.kind==='student'?avatarView.symbol:user.kind==='turma'?user.label.charAt(0):'M'}</span></header> {practice&&ready&&!syncBlocked&&<section className="paper">
+ <p>Há atividades offline neste aparelho. Importe apenas se forem suas. Respostas já registradas serão mantidas.</p>
+ <Button onClick={importPractice}>Importar prática offline</Button>
+ <Button variant="ghost" onClick={()=>{localStorage.removeItem('pem-offline-practice');setPractice(null);}}>Descartar prática</Button>
+ </section>}{conflict&&<section role="alert" className="paper">
  <h2>Escolha a nota de {lessons.find(l=>l.id===conflict.id)?.title||conflict.id}</h2>
  <p>Neste aparelho</p><pre>{conflict.local||'Nota vazia'}</pre><Button onClick={()=>choose(true)}>Manter deste aparelho</Button>
  <p>Na conta</p><pre>{conflict.remote||'Nota vazia'}</pre><Button onClick={()=>choose(false)}>Manter da conta</Button>

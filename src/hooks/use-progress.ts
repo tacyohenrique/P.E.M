@@ -41,6 +41,11 @@ export function useProgress(user:Identity){
  },[key,user.kind,sync,attempt]);
  const update=useCallback((p:Progress)=>{try{localStorage.setItem(key,JSON.stringify({progress:p,revision:revision.current,pending:sync,base:baseline.current}));latest.current=p;generation.current++;setProgress(p);changed.current=true;setSaved('Salvo neste navegador');return true;}catch{setSaved('Falha ao salvar. Exporte suas anotações.');return false;}},[key,user.kind,sync]);
  useEffect(()=>{if(!ready||!sync)return;const timer=setInterval(async()=>{if(!changed.current||blocked.current||sending.current)return;sending.current=true;const sentGeneration=generation.current;const sent=latest.current;try{const r=await fetch('/api/progress',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({progress:latest.current,revision:revision.current})});const result=await r.json();if(!r.ok){blocked.current=true;if(r.status===409){retry(n=>n+1);return;}setFailure(r.status===401?'session':'offline');setSaved(result.error||'Sem sincronização · cópia local mantida');return;}baseline.current=sent;revision.current=result.revision;changed.current=sentGeneration!==generation.current;localStorage.setItem(key,JSON.stringify({progress:latest.current,revision:revision.current,pending:changed.current,base:sent}));setSaved(changed.current?'Salvo localmente; sincronização pendente':'Sincronizado com sua conta');}catch{blocked.current=true;setFailure('offline');setSaved('Sem sincronização · cópia local mantida');}finally{sending.current=false;}},1500);return()=>clearInterval(timer);},[ready,sync,key]);
+ useEffect(()=>{
+  const reconnect=()=>{if(failure==='offline')retry(n=>n+1);};
+  window.addEventListener('online',reconnect);
+  return()=>window.removeEventListener('online',reconnect);
+ },[failure]);
  function choose(local:boolean){
   if(!conflict)return;
   const [note,...remaining]=conflict.notes;
