@@ -33,7 +33,7 @@ export function Portal({section,user:initialUser,initialLesson}:{section:string;
  const results=materials.filter(m=>(!format||m.type===format)&&matchesSearch(search,m.title,m.subject));
  const imported=useRef(false);
  useEffect(()=>{const onProfileUpdate=(event:Event)=>{const value=(event as CustomEvent<{avatar:Avatar}>).detail?.avatar;if(value&&value in avatarViews)setProfileAvatar(value);};window.addEventListener('pem:profile-updated',onProfileUpdate);return()=>window.removeEventListener('pem:profile-updated',onProfileUpdate);},[]);
- useEffect(()=>{if(initialUser.kind!=='student')return;const controller=new AbortController();void(async()=>{try{
+ useEffect(()=>{if(initialUser.kind!=='student'&&initialUser.kind!=='turma')return;const controller=new AbortController();void(async()=>{try{
   const candidates=new Set<string>();for(let index=0;index<localStorage.length;index++){const key=localStorage.key(index);if(key?.startsWith('pem-progress-'))candidates.add(key.slice('pem-progress-'.length));}
   for(const lesson of lessons)for(let index=0;index<localStorage.length;index++){const key=localStorage.key(index),suffix=`-${lesson.id}`;if(key?.startsWith('pem-note-')&&key.endsWith(suffix))candidates.add(key.slice('pem-note-'.length,-suffix.length));}
   if(!candidates.size)return;const response=await fetch('/api/legacy-key',{signal:controller.signal});if(!response.ok)return;const data=await response.json();
@@ -46,7 +46,7 @@ export function Portal({section,user:initialUser,initialLesson}:{section:string;
   materials.forEach(m=>{if(done[m.id])next.materials[m.id]=true;});
   if(new TextEncoder().encode(JSON.stringify(next)).length>200000){setSaved('Os dados antigos são grandes demais para importar automaticamente. Os originais foram preservados.');return;}
   if(!update(next)){setSaved('Não foi possível salvar a importação; os originais foram mantidos.');return;}
-  localStorage.setItem(`pem-legacy-imported-${user.id}-${legacyKey}`,'1');imported.current=true;setVerifiedKey(null);setSaved('Dados antigos salvos neste navegador; sincronização pendente.');
+  localStorage.setItem(`pem-legacy-imported-${user.id}-${legacyKey}`,'1');imported.current=true;setVerifiedKey(null);setSaved(user.kind==='turma'?'Dados antigos salvos neste navegador. Baixe uma cópia antes de sair.':'Dados antigos salvos neste navegador; sincronização pendente.');
  }catch{setSaved('Não foi possível importar os dados antigos.');}}
  function exportProgress(){const blob=new Blob([JSON.stringify({format:'pem-progress-v1',exportedAt:new Date().toISOString(),progress},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='meus-estudos-pem.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
  async function logout(){const clearLocal=user.kind==='student'&&confirm('Deseja apagar deste navegador a cópia local do seu progresso, das suas anotações e do seu rascunho? Escolha Cancelar para sair mantendo a cópia local; exporte antes se quiser guardar um arquivo.');if(user.kind!=='demo')await fetch('/api/logout',{method:'POST'});if(clearLocal&&user.kind==='student'){localStorage.removeItem(`pem-v2-writing-draft-${user.id}`);localStorage.removeItem(`pem-v2-progress-${user.id}`);if(user.legacyKey){localStorage.removeItem(`pem-progress-${user.legacyKey}`);for(const lesson of lessons)localStorage.removeItem(`pem-note-${user.legacyKey}-${lesson.id}`);localStorage.removeItem(`pem-legacy-imported-${user.id}-${user.legacyKey}`);}}location.href='/';}
