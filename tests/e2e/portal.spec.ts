@@ -43,7 +43,7 @@ test('caderno preserva seis erros ao refazer e remove apenas dois acertos',async
  await button('Refazer seleção').click();
  await expect(page.locator('.answer-feedback')).toHaveCount(0);
  await page.reload();
- await button('Caderno de erros').click();
+ await expect(button("Caderno de erros")).toHaveAttribute("aria-pressed","true");
  await expect(page.getByText(/Questão 1 de 6/)).toBeVisible();
  for(const [index,answer] of questions.slice(0,2).entries()){
   await options.nth(optionOrder(index,answer).indexOf(answer)).click();
