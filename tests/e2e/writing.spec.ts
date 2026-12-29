@@ -70,3 +70,43 @@ test('public login and professor guide use the demo without private data',async(
  await expect(page).toHaveURL(/\/demonstracao\/professor$/);
  await expect(page.getByRole('link',{name:/Abrir o Drive da Ordem da Fênix 2026.3/})).toBeVisible();
 });
+
+test('PEM-044 protege o rascunho e o histórico no celular',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/demonstracao');
+ await page.evaluate(()=>localStorage.setItem('pem-v2-writing-demo',JSON.stringify(Array.from({length:27},(_,i)=>({
+  id:String(i),theme:'Tema '+i,text:'Texto '+i,date:new Date(Date.now()-i*1000).toISOString()
+ })))));
+ await page.goto('/demonstracao/redacao');
+ const click=(name:string)=>page.getByRole('button',{name,exact:true}).click();
+ const theme=page.getByLabel('Tema da redação');
+ const body=page.getByLabel('Seu texto',{exact:true});
+ await click('Escrever e revisar');
+ await expect(page.getByText(/27 de 30/)).toBeVisible();
+ await theme.fill('Novo');
+ await body.fill('Rascunho');
+ await click('Aprender');
+ await page.reload();
+ await click('Minhas versões');
+ const open=page.getByRole('button',{name:'Abrir',exact:true}).first();
+ page.once('dialog',d=>d.dismiss());
+ await open.click();
+ await click('Escrever e revisar');
+ await expect(theme).toHaveValue('Novo');
+ await expect(body).toHaveValue('Rascunho');
+ for(let i=0;i<3;i++){
+  await click('Salvar versão');
+  await expect(page.getByText(new RegExp(28+i+' de 30'))).toBeVisible();
+ }
+ page.once('dialog',d=>d.dismiss());
+ await click('Salvar versão');
+ await click('Minhas versões');
+ await expect(page.getByText('Tema 26',{exact:true})).toBeVisible();
+ await click('Escrever e revisar');
+ await body.fill('Última');
+ page.once('dialog',d=>d.accept());
+ await click('Salvar versão');
+ await click('Minhas versões');
+ await expect(page.getByText('Tema 26',{exact:true})).toHaveCount(0);
+ await expect(page.getByRole('button',{name:'Abrir',exact:true})).toHaveCount(30);
+});
