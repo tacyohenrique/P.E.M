@@ -2,8 +2,10 @@ import {parseReviews,type Review} from './flashcards';
 export type Position={subject:string;topic:string;index:number;errorsOnly:boolean};
 export type Progress = {reviews?:Record<string,Review>;positions?:Record<string,Position>;read:Record<string,boolean>;notes:Record<string,string>;answers:Record<string,number>;pendingErrors?:Record<string,boolean>;lastLesson?:string;materials:Record<string,boolean>};
 export const emptyProgress:Progress={read:{},notes:{},answers:{},materials:{}};
+/** AAAA-MM-DD no horário de Brasília, que não é o do servidor. */
+export const hojeEmBrasilia=(now=new Date())=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
 export function daysUntil(date:string,now=new Date()){
- const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
+ const today=hojeEmBrasilia(now);
  return Math.max(0,Math.round((Date.parse(date+'T12:00:00Z')-Date.parse(today+'T12:00:00Z'))/86400000));
 }
 export function parseProgress(value:unknown):Progress{
