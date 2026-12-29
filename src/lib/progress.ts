@@ -1,4 +1,5 @@
-export type Progress = {read:Record<string,boolean>;notes:Record<string,string>;answers:Record<string,number>;pendingErrors?:Record<string,boolean>;lastLesson?:string;materials:Record<string,boolean>};
+import {parseReviews,type Review} from './flashcards';
+export type Progress = {reviews?:Record<string,Review>;read:Record<string,boolean>;notes:Record<string,string>;answers:Record<string,number>;pendingErrors?:Record<string,boolean>;lastLesson?:string;materials:Record<string,boolean>};
 export const emptyProgress:Progress={read:{},notes:{},answers:{},materials:{}};
 export function daysUntil(date:string,now=new Date()){
  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
@@ -8,5 +9,5 @@ export function parseProgress(value:unknown):Progress{
  if(!value||typeof value!=='object')return structuredClone(emptyProgress);
  const x=value as Partial<Progress>;
  const record=<T>(v:unknown,type:string):Record<string,T>=>!v||typeof v!=='object'?{}:Object.fromEntries(Object.entries(v).filter(([k,val])=>k.length<150&&typeof val===type));
- return {read:record<boolean>(x.read,'boolean'),notes:record<string>(x.notes,'string'),answers:record<number>(x.answers,'number'),pendingErrors:record<boolean>(x.pendingErrors,'boolean'),materials:record<boolean>(x.materials,'boolean'),lastLesson:typeof x.lastLesson==='string'?x.lastLesson:undefined};
+ return {reviews:parseReviews(x.reviews),read:record<boolean>(x.read,'boolean'),notes:record<string>(x.notes,'string'),answers:record<number>(x.answers,'number'),pendingErrors:record<boolean>(x.pendingErrors,'boolean'),materials:record<boolean>(x.materials,'boolean'),lastLesson:typeof x.lastLesson==='string'?x.lastLesson:undefined};
 }
