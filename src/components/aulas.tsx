@@ -1,13 +1,15 @@
 'use client';
+import {emptySearch,matchesSearch} from '@/lib/search';
 import {useState} from 'react';
+import {Input} from '@/components/ui/input';
 import Link from 'next/link';
 import {Mic,MicOff,Video,MessageSquare,Users,Hand,PhoneOff,Sparkles,PlayCircle,Lock} from 'lucide-react';
 import {aulas} from '@/lib/aulas';
 export function Aulas({base,locked=false}:{base:string;locked?:boolean}){
- const [current,setCurrent]=useState(aulas[0].id),[filter,setFilter]=useState('');
+ const [current,setCurrent]=useState(aulas[0].id),[filter,setFilter]=useState(''),[search,setSearch]=useState('');
  const aula=aulas.find(a=>a.id===current)||aulas[0];
  const others=aulas.filter(a=>a.id!==aula.id).slice(0,3);
- const list=aulas.filter(a=>!filter||a.exam===filter);
+ const list=aulas.filter(a=>(!filter||a.exam===filter)&&matchesSearch(search,a.title,a.subject,a.monitor,a.exam));
  return <><header className="page-heading"><p className="eyebrow">MONITORES DA CASA</p><h1>Aulas dos monitores.</h1><p>Agenda de aulas dos monitores da Casa até 30/12. Cada aula ganha registro aqui e continua com a IA Monarcas sobre o mesmo assunto.</p></header>
  <section className={`call ${locked?'locked':''}`}>
   <div className="call-top"><span className="call-live"><span/>{aula.date}</span><b>{aula.title}</b><small>{aula.subject} · {aula.exam} · {aula.duration}</small></div>
@@ -19,5 +21,7 @@ export function Aulas({base,locked=false}:{base:string;locked?:boolean}){
  </section>
  <div className="call-info"><div><h2>{aula.title}</h2><p>{aula.summary}</p><Link className="primary-link" href={`${base}/tutor`}><Sparkles size={17}/> Tirar dúvida sobre esta aula com o Tutor IA</Link></div></div>
  <div className="filters" style={{marginTop:28}}>{['','SAEPE','CAED','ENEM','Concurso'].map(f=><button key={f||'todas'} className={`chip ${filter===f?'on':''}`} onClick={()=>setFilter(f)}>{f||'Todas'}</button>)}</div>
+ <Input aria-label="Buscar videoaula" placeholder="Buscar aula, matéria ou monitor…" value={search} onChange={e=>setSearch(e.target.value)}/>
+ {!list.length&&<p role="status" className="muted">{emptySearch}</p>}
  <div className="call-list">{list.map(a=><button key={a.id} className={`call-card ${a.id===aula.id?'on':''}`} onClick={()=>{setCurrent(a.id);window.scrollTo({top:0,behavior:'smooth'});}}>{a.image?<img src={a.image} alt=""/>:<div className="call-ph">{a.monitor.split(' ').map(w=>w[0]).join('').slice(0,2)}</div>}<div><small>{a.exam} · {a.subject}</small><h3>{a.title}</h3><p>{a.monitor}</p></div>{locked?<Lock size={20} aria-label="Requer login"/>:<PlayCircle size={22}/>}</button>)}</div></>;
 }
