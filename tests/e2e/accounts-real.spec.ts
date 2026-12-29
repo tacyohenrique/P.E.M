@@ -112,11 +112,12 @@ test('real accounts: activation race, expiry, login, admin, isolation and revoca
   await pd.goto('/');await pd.getByLabel('Matrícula',{exact:true}).fill(a.matricula);
   await pd.getByLabel('Senha',{exact:true}).fill(password);await pd.getByRole('button',{name:'Entrar para estudar'}).click();
   await expect(pd).toHaveURL(/\/estudar$/);await expect(pd.locator('main')).toHaveAttribute('aria-busy','false');
-  const conflictLocal={read:{local:true},notes:{local:'Cópia local preservada'},answers:{},materials:{}};
+  const conflictLocal={read:{local:true},notes:{'aula-1':'Cópia local preservada'},answers:{},materials:{}};
   await pd.evaluate(({key,value})=>localStorage.setItem(key,JSON.stringify({progress:value,revision:0,pending:true})),{key:`pem-v2-progress-${a.id}`,value:conflictLocal});
   await pd.reload();await expect(pd.getByRole('status')).toContainText('Conflito entre cópias');
   const preserved=await pd.evaluate(key=>JSON.parse(localStorage.getItem(key)!),`pem-v2-progress-${a.id}`);
   expect(preserved).toEqual({progress:conflictLocal,revision:0,pending:true});
+  await pd.getByRole('button',{name:'Manter da conta'}).click();
   await pa.goto('/estudar/redacao');await pa.getByRole('button',{name:'Escrever e revisar',exact:true}).click();
   await pa.getByLabel('Tema da redação').fill('Tema sintético');await pa.getByLabel('Seu texto',{exact:true}).fill('Texto privado para testar isolamento.');
   await pa.getByRole('button',{name:'Salvar versão',exact:true}).click();await expect(pa.getByText('Versão salva na sua conta.',{exact:true})).toBeVisible();
