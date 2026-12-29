@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';
+import {optionOrder} from '../../src/lib/answer-order.mjs';
 test('demo: study, notes, questions, flashcards, ENEM and writing stay functional',async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('/');await expect(page.getByRole('heading',{name:'Bom ter você aqui.'})).toBeVisible();await expect(page.locator('.login-form-wrap>.seal')).toHaveText('P');await expect(page.locator('.login-form-wrap>.seal svg')).toHaveCount(0);
@@ -28,7 +29,7 @@ test('caderno preserva seis erros ao refazer e remove apenas dois acertos',async
  await page.goto('/demonstracao/questoes');
  await expect(options.first()).toBeVisible();
  for(const [index,answer] of questions.entries()){
-  await options.nth(answer===0?1:0).click();
+  await options.nth(optionOrder(index,answer).indexOf(answer===0?1:0)).click();
   await expect(page.locator('.answer-feedback')).toBeVisible();
   if(index<5)await button('Próxima questão').click();
  }
@@ -45,11 +46,28 @@ test('caderno preserva seis erros ao refazer e remove apenas dois acertos',async
  await button('Caderno de erros').click();
  await expect(page.getByText(/Questão 1 de 6/)).toBeVisible();
  for(const [index,answer] of questions.slice(0,2).entries()){
-  await options.nth(answer).click();
+  await options.nth(optionOrder(index,answer).indexOf(answer)).click();
   await expect(page.getByText(new RegExp('Questão 1 de '+(5-index)))).toBeVisible();
  }
  await button('Caderno de erros').click();
  page.once('dialog',async dialog=>{expect(dialog.message()).toContain('2 respostas');await dialog.dismiss();});
  await button('Refazer seleção').click();
  await expect(page.locator('.answer-feedback')).toBeVisible();
+});
+
+test('progresso anterior preserva a alternativa original e a correção',async({page})=>{
+ const catalog=JSON.parse(readFileSync('content/catalog.json','utf8'));
+ const lesson=catalog.lessons[14];
+ const original=catalog.quiz[0];
+ await page.addInitScript(({id,answer})=>{
+  localStorage.setItem('pem-v2-progress-demo',JSON.stringify({answers:{'trimestre-0':answer,['lesson-'+id]:0}}));
+ },{id:lesson.id,answer:original[3]});
+ await page.goto('/demonstracao/questoes');
+ await expect(page.locator('.options .correct')).toContainText(original[2][original[3]]);
+ await expect(page.locator('.answer-feedback')).toContainText('Acertou');
+ await page.goto('/demonstracao/materias');
+ await page.getByRole('button',{name:/MATEMÁTICA|Matemática/}).click();
+ await page.locator('.lesson-list button').first().click();
+ await expect(page.locator('.options .wrong')).toContainText(lesson.options[0]);
+ await expect(page.locator('.options .correct')).toContainText(lesson.options[lesson.answer]);
 });
