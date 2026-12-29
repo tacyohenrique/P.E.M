@@ -1,4 +1,5 @@
 'use client';
+import {cardKey,reviewDay,schedule} from '@/lib/flashcards';
 import {useState} from 'react';
 import {Button} from '@/components/ui/button';
 import {questions,cards,subjectName,type Question} from '@/lib/content';
@@ -59,4 +60,17 @@ export function Training({progress,update,bank=questions}:{progress:Progress;upd
   </>:<div className="empty"><h2>{errorsOnly?'Nenhum erro registrado nessa seleção.':'Nenhuma questão encontrada.'}</h2><p>Escolha outra matéria ou volte ao treino completo.</p></div>}
  </>;
 }
-export function Flashcards(){const [subject,setSubject]=useState(''),[index,setIndex]=useState(0),[flipped,setFlipped]=useState(false);const filtered=cards.filter(c=>!subject||c[0]===subject),card=filtered[index%filtered.length];return <><div className="filters"><select aria-label="Matéria dos flashcards" value={subject} onChange={e=>{setSubject(e.target.value);setIndex(0);setFlipped(false);}}><option value="">Todas as matérias</option>{[...new Set(cards.map(c=>c[0]))].map(s=><option key={s}>{s}</option>)}</select></div><p className="eyebrow">{subjectName(card[0])} · {index%filtered.length+1}/{filtered.length}</p><button className="flashcard" onClick={()=>setFlipped(!flipped)}><span>{flipped?'RESPOSTA':'TENTE LEMBRAR'}</span><h2>{flipped?card[2]:card[1]}</h2><small>{flipped?'Clique para voltar':'Pense antes de clicar para revelar'}</small></button><div className="controls"><Button variant="outline" onClick={()=>{setIndex(Math.max(0,index-1));setFlipped(false);}}>Anterior</Button><Button onClick={()=>setFlipped(!flipped)}>{flipped?'Ver pergunta':'Revelar resposta'}</Button><Button variant="outline" onClick={()=>{setIndex(index+1);setFlipped(false);}}>Próximo</Button></div></>;}
+export function Flashcards({progress,update}:{progress:Progress;update:(p:Progress)=>void}){const [subject,setSubject]=useState(''),[index,setIndex]=useState(0),[flipped,setFlipped]=useState(false);const today=reviewDay();
+ const due=(c:string[])=>(progress.reviews?.[cardKey(c)]?.due??Infinity)<=today;
+ const filtered=cards.filter(c=>!subject||c[0]===subject).sort((a,b)=>Number(due(b))-Number(due(a)));
+ const card=filtered[index%filtered.length];
+ function mark(remembered:boolean){
+  const key=cardKey(card);
+  const review=schedule(progress.reviews?.[key],remembered,today);
+  update({...progress,reviews:{...progress.reviews,[key]:review}});
+  setIndex(due(card)?0:(index+1)%filtered.length);
+  setFlipped(false);
+ }
+ return <><div className="filters"><select aria-label="Matéria dos flashcards" value={subject} onChange={e=>{setSubject(e.target.value);setIndex(0);setFlipped(false);}}><option value="">Todas as matérias</option>{[...new Set(cards.map(c=>c[0]))].map(s=><option key={s}>{s}</option>)}</select></div><p className="eyebrow">{subjectName(card[0])} · {index%filtered.length+1}/{filtered.length}</p><button className="flashcard" onClick={()=>setFlipped(!flipped)}><span>{flipped?'RESPOSTA':'TENTE LEMBRAR'}</span><h2>{flipped?card[2]:card[1]}</h2><small>{flipped?'Clique para voltar':'Pense antes de clicar para revelar'}</small></button><div className="controls"><Button variant="outline" onClick={()=>{setIndex(Math.max(0,index-1));setFlipped(false);}}>Anterior</Button><Button onClick={()=>setFlipped(!flipped)}>{flipped?'Ver pergunta':'Revelar resposta'}</Button><Button variant="outline" onClick={()=>{setIndex(index+1);setFlipped(false);}}>Próximo</Button></div>
+ {flipped&&<div className="controls"><Button onClick={()=>mark(true)}>Lembrei</Button><Button variant="outline" onClick={()=>mark(false)}>Ainda não</Button></div>}
+ </>;}
