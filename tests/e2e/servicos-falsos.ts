@@ -33,7 +33,7 @@ function match(row:Row,query:URLSearchParams){
  for(const [column,filter] of query){
   if(['select','order','limit','on_conflict','columns'].includes(column))continue;
   const value=row[column]??null,text=String(value);
-  if(filter==='is.null'?value!==null:filter==='not.is.null'?value===null:filter.startsWith('eq.')?text!==filter.slice(3):filter.startsWith('gt.')?!(text>filter.slice(3)):(()=>{throw Error(`Filtro não previsto: ${column}=${filter}`);})())return false;
+  if(filter.startsWith('in.')?!filter.slice(4,-1).split(',').includes(text):filter==='is.null'?value!==null:filter==='not.is.null'?value===null:filter.startsWith('eq.')?text!==filter.slice(3):filter.startsWith('gt.')?!(text>filter.slice(3)):(()=>{throw Error(`Filtro não previsto: ${column}=${filter}`);})())return false;
  }
  return true;
 }
@@ -52,6 +52,8 @@ function rest(req:IncomingMessage,name:string,query:URLSearchParams,body:unknown
   for(const row of rows){if(name==='essays'){row.id??=randomUUID();row.created_at??=new Date().toISOString();}const old=key?table.find(item=>item[key]===row[key]):undefined;if(old)Object.assign(old,row);else table.push(row);}
  }else{
   rows=table.filter(row=>match(row,query));
+  const user=owner(req);
+  if(name==='essays'&&user)rows=rows.filter(row=>row.user_id===user.id||tables.essay_shares.some(s=>s.essay_id===row.id&&s.recipient===user.id));
   if(req.method==='PATCH')rows.forEach(row=>{Object.assign(row,body);});
   if(req.method==='DELETE')tables[name]=table.filter(row=>!rows.includes(row));
  }

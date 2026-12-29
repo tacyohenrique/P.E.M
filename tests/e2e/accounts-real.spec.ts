@@ -127,9 +127,9 @@ test('real accounts: activation race, expiry, login, admin, isolation and revoca
   const essayId=(await (await ca.request.get('/api/essays')).json()).essays[0].id;
   expect((await (await cb.request.get('/api/essays')).json()).essays).toHaveLength(0);
   await pa.getByRole('button',{name:'Compartilhar ou revogar'}).click();await pa.getByLabel('Matrícula do destinatário').fill(b.matricula);
-  await pa.getByRole('button',{name:'Compartilhar versão',exact:true}).click();await expect(pa.getByText('Versão compartilhada com o destinatário.')).toBeVisible();
+  await pa.getByRole('button',{name:'Compartilhar versão',exact:true}).click();await expect(pa.getByText('Pedido de compartilhamento processado. Confira a lista de acessos.')).toBeVisible();
   expect((await (await cb.request.get('/api/essays')).json()).essays).toHaveLength(1);
-  await pb.goto('/estudar/redacao');await pb.getByRole('button',{name:'Minhas versões',exact:true}).click();await expect(pb.getByText('Compartilhada com você')).toBeVisible();
+  await pb.goto('/estudar/redacao');await pb.getByRole('button',{name:'Minhas versões',exact:true}).click();await expect(pb.getByText(/Compartilhada por/)).toBeVisible();
   await expect(pb.getByRole('button',{name:'Excluir',exact:true})).toHaveCount(0);
   // A recipient cannot delete the owner's essay.
   expect((await cb.request.delete(`/api/essays?id=${essayId}`,{headers})).status()).toBe(404);
