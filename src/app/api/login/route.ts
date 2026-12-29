@@ -36,7 +36,19 @@ export async function POST(req:Request){
    let found;
    try{found=await findStudent(matricula,senha);}catch{return json({error:DOWN},503);}
    if(!found)return refuse();
-   await attempt.right();await dropOther('turma');(await cookies()).set(TURMA_COOKIE,sessionToken(found),cookieOptions);
+   let epoch:string|undefined;
+   if(process.env.PEM_TURMA_STORAGE==='true'&&configured()){
+    const db=adminDb();
+    const result=await db.from('turma_sessions').select('epoch').eq('user_id',found.id).maybeSingle();
+    if(result.error)return json({error:DOWN},503);
+    epoch=result.data?.epoch;
+    if(!epoch){
+     const created=await db.from('turma_sessions').insert({user_id:found.id,epoch:crypto.randomUUID()}).select('epoch').single();
+     if(created.error)return json({error:DOWN},503);
+     epoch=created.data.epoch;
+    }
+   }
+   await attempt.right();await dropOther('turma');(await cookies()).set(TURMA_COOKIE,sessionToken({...found,epoch}),cookieOptions);
    return json({ok:true});
   }
   if(configured()){

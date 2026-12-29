@@ -2,8 +2,10 @@ import {test,expect} from '@playwright/test';
 import {SENHA_ALUNO} from '../ambiente';
 
 test('PEM-061: decide entre duas notas e volta a sincronizar',async({page,baseURL})=>{
- const login=await page.request.post('/api/login',{headers:{origin:baseURL!},data:{matricula:'9900001',senha:SENHA_ALUNO}});
+ const login=await page.request.post('/api/login',{headers:{origin:baseURL!},data:{matricula:'9900007',senha:SENHA_ALUNO}});
  expect(login.ok()).toBe(true);
+ const initial=await page.request.put('/api/progress',{headers:{origin:baseURL!},data:{revision:0,progress:{notes:{'aula-1':'Anotação da conta pessoal.'}}}});
+ expect(initial.ok()).toBe(true);
  await page.goto('/estudar');
  await expect(page.getByText('Sincronizado com sua conta')).toBeVisible();
  await page.evaluate(()=>{

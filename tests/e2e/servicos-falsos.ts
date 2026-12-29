@@ -9,8 +9,8 @@ const hash=(value:string)=>createHmac('sha256',CHAVES.IDENTITY_HMAC_KEY).update(
 type Row=Record<string,unknown>;
 type User={id:string;email:string;password:string};
 const users:User[]=[];
-const tables:Record<string,Row[]>={profiles:[],roster:[],admin_access:[],reset_requests:[],progress:[],essays:[],essay_shares:[],rate_limits:[]};
-const keys:Record<string,string>={reset_requests:'identifier',progress:'user_id',essays:'id'};
+const tables:Record<string,Row[]>={turma_progress:[],turma_essays:[],turma_sessions:[],profiles:[],roster:[],admin_access:[],reset_requests:[],progress:[],essays:[],essay_shares:[],rate_limits:[]};
+const keys:Record<string,string>={reset_requests:'identifier',progress:'user_id',turma_progress:'user_id',turma_essays:'id',turma_sessions:'user_id',essays:'id'};
 function account(matricula:string,nome:string,area:'aluno'|'admin',activated:boolean){
  const id=randomUUID(),admin=area==='admin',identifier=hash(admin?`admin:${matricula}`:matricula);
  users.push({id,email:`${identifier}@${admin?'admin':'alunos'}.pem.invalid`,password:admin?SENHA_ADMIN:SENHA_ALUNO});
@@ -49,7 +49,7 @@ function rest(req:IncomingMessage,name:string,query:URLSearchParams,body:unknown
  let rows:Row[];
  if(req.method==='POST'){
   rows=[body].flat() as Row[];const key=keys[name];
-  for(const row of rows){if(name==='essays'){row.id??=randomUUID();row.created_at??=new Date().toISOString();}const old=key?table.find(item=>item[key]===row[key]):undefined;if(old)Object.assign(old,row);else table.push(row);}
+  for(const row of rows){if(name==='essays'||name==='turma_essays'){row.id??=randomUUID();row.created_at??=new Date().toISOString();}const old=key?table.find(item=>item[key]===row[key]):undefined;if(old)Object.assign(old,row);else table.push(row);}
  }else{
   rows=table.filter(row=>match(row,query));
   const user=owner(req);

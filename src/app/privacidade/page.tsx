@@ -9,9 +9,9 @@ export default function Privacidade(){
   <h2>Quando você entra</h2>
   <p>Com a data de nascimento: o P.E.M confere sua matrícula e a data no cadastro da ETE Conectada. Ele só lê esse cadastro. A data não é copiada para o P.E.M.</p>
   <p>Com senha pessoal: a conta fica no banco do P.E.M, com sua matrícula, o nome que aparece no perfil e o desenho escolhido. A senha é guardada embaralhada, e ninguém da turma consegue ler.</p>
-  <p>Para manter você dentro, o navegador guarda um cookie de acesso. Na conta da turma ele vale 30 dias ou até você sair.</p>
+  <p>Para manter você dentro, o navegador guarda um cookie de acesso. Na conta da turma ele vale 30 minutos e pode ser renovado durante o uso.</p>
   <h2>O que você estuda</h2>
-  <p>Progresso, anotações e redações ficam neste navegador até você apagar. Na conta da turma e na demonstração, ficam só aqui.</p>
+  <p>Progresso, anotações e redações ficam neste navegador até você apagar. Na demonstração ficam só aqui. Na conta da turma, quando a sincronização estiver disponível, também ficam no banco do P.E.M.</p>
   <p>Na conta com senha pessoal, o progresso, as anotações e as redações que você enviar também ficam no banco do P.E.M enquanto a conta existir. Uma redação só é vista por outra pessoa se você compartilhar.</p>
   <h2>Quando você usa a IA</h2>
   <p>Sua pergunta e as últimas mensagens da conversa vão para a Groq, uma empresa dos Estados Unidos que roda a IA. Seu nome e sua matrícula não vão junto. Por isso, <strong>não escreva nome, telefone, endereço nem outro dado pessoal na pergunta</strong>, seu ou de outra pessoa.</p>
@@ -19,7 +19,7 @@ export default function Privacidade(){
   <p>Se você pedir a revisão de uma redação com IA, o texto vai para a Cloudflare, outra empresa de fora.</p>
   <p>O P.E.M não guarda a conversa no servidor. Ela fica na aba do navegador e some quando você fecha a aba ou sai da conta.</p>
   <h2>Limite de uso</h2>
-  <p>Para ninguém adivinhar senha nem gastar a IA de todo mundo, o P.E.M conta os pedidos por conta, por aparelho e por rede. No banco, essa contagem fica com um código no lugar da matrícula e do endereço da rede. Quem visita recebe um número sorteado, que fica no aparelho por 30 dias.</p>
+  <p>Para ninguém adivinhar senha nem gastar a IA de todo mundo, o P.E.M conta os pedidos por conta e por rede. No banco, essa contagem fica com um código no lugar da matrícula e do endereço da rede. A IA é exclusiva para alunos.</p>
   <h2>Como apagar</h2>
   <ul>
    <li>Neste navegador: toque em <strong>Sair</strong> e depois em <strong>Apagar e sair</strong>. Dá para baixar seus dados antes.</li>

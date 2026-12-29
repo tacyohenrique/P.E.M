@@ -7,7 +7,7 @@ import type {Identity} from '../identity';
 // Somente leitura: matrícula + data de nascimento. Nada é gravado no banco da ETE Conectada.
 export const TURMA='TDS3IN-A';
 export const TURMA_COOKIE='pem_turma';
-const MAX_AGE=60*60*24*30;
+const MAX_AGE=60*30;
 
 export const turmaConfigured=()=>Boolean(process.env.ETE_DATABASE_URL&&process.env.PEM_SESSION_SECRET);
 
@@ -68,12 +68,12 @@ export async function activeRegistration(id:string){
  return rows[0]?.school_registration??null;
 }
 
-export function sessionToken(student:{id:string;name:string}){
- const payload=Buffer.from(JSON.stringify({id:student.id,name:student.name,exp:Math.floor(Date.now()/1000)+MAX_AGE})).toString('base64url');
+export function sessionToken(student:{id:string;name:string;epoch?:string}){
+ const payload=Buffer.from(JSON.stringify({id:student.id,name:student.name,epoch:student.epoch,exp:Math.floor(Date.now()/1000)+MAX_AGE})).toString('base64url');
  return `${payload}.${sign(payload)}`;
 }
 
-export function readSession(token:string|undefined):Identity|null{
+export function readSession(token:string|undefined):(Identity&{epoch?:string})|null{
  if(!token||!process.env.PEM_SESSION_SECRET)return null;
  const [payload,mac]=token.split('.');
  if(!payload||!mac)return null;
@@ -82,7 +82,7 @@ export function readSession(token:string|undefined):Identity|null{
  try{
   const data=JSON.parse(Buffer.from(payload,'base64url').toString());
   if(typeof data.id!=='string'||typeof data.name!=='string'||typeof data.exp!=='number'||data.exp<Date.now()/1000)return null;
-  return {id:`turma-${data.id}`,kind:'turma',label:data.name};
+  return {id:`turma-${data.id}`,kind:'turma',label:data.name,...(data.epoch?{epoch:data.epoch}:{})};
  }catch{return null;}
 }
 
