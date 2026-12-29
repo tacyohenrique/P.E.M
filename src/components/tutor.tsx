@@ -1,5 +1,5 @@
 'use client';
-import {useState} from 'react';
+import {useEffect,useState} from 'react';
 import {Button} from '@/components/ui/button';
 import {Textarea} from '@/components/ui/textarea';
 import {Input} from '@/components/ui/input';
@@ -11,6 +11,10 @@ async function ask(payload:Record<string,unknown>){const r=await fetch('/api/ia'
 export function Tutor({user:_user}:{user:Identity}){
  const [mode,setMode]=useState<(typeof modes)[number][0]>('tutor');
  const [text,setText]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[messages,setMessages]=useState<Msg[]>([]);
+ useEffect(()=>{
+  const assunto=new URLSearchParams(window.location.search).get('assunto');
+  if(assunto)setText(`Pode me explicar o tema da aula “${assunto.slice(0,160)}”?`);
+ },[]);
  const [goal,setGoal]=useState('ENEM 2027'),[date,setDate]=useState(''),[hours,setHours]=useState('10'),[weak,setWeak]=useState(''),[plan,setPlan]=useState('');
  const [topic,setTopic]=useState(''),[quiz,setQuiz]=useState('');
  async function run(fn:()=>Promise<void>){if(busy)return;setBusy(true);setError('');try{await fn();}catch(e){setError(e instanceof Error?e.message:'Tente novamente.');}finally{setBusy(false);}}
