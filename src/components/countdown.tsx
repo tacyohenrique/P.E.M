@@ -2,12 +2,32 @@
 import {useEffect,useState} from 'react';
 import {daysUntil} from '@/lib/progress';
 import {INEP} from '@/lib/content';
-// Datas oficiais do Inep. Quando o edital do ENEM 2027 sair, preencha ENEM_2027 com os dois dias de prova.
-const RESULTADO_2026='2027-01-18';
-const ENEM_2027:[string,string]|null=null;
-const fmt=(d:string)=>new Date(d+'T12:00:00-03:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long'});
-export function Countdown(){const [days,setDays]=useState<number[]>([]);useEffect(()=>{const tick=()=>setDays([daysUntil(RESULTADO_2026),...(ENEM_2027?[daysUntil(ENEM_2027[0])]:[])]);tick();const id=setInterval(tick,60000);return()=>clearInterval(id);},[]);
-return <section className="countdown" aria-label="Contagem para o ENEM 2027"><div><span className="eyebrow">RUMO AO ENEM 2027</span><h2>Um dia de cada vez.</h2><a href={INEP} target="_blank" rel="noopener noreferrer">Cronograma oficial · fonte: Inep ↗</a></div>
-<div className="count-item"><strong>{days[0]??'—'}</strong><span>dias para o resultado<br/><b>do ENEM 2026 · 18 de janeiro</b></span></div>
-{ENEM_2027?<div className="count-item"><strong>{days[1]??'—'}</strong><span>dias para o ENEM 2027<br/><b>{fmt(ENEM_2027[0])} e {fmt(ENEM_2027[1])}</b></span></div>:<div className="count-item"><strong style={{fontSize:28}}>2027</strong><span>provas do ENEM 2027<br/><b>data ainda não divulgada pelo Inep</b></span></div>}
-<small>Horário de Brasília. As datas do ENEM 2027 entram aqui assim que o Inep publicar o edital; até lá, estude pela base, que ela não muda.</small></section>;}
+import {result,examDays} from '@/lib/enem-calendar';
+
+const fmt=(date:string)=>new Date(date+'T12:00:00Z').toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo',day:'numeric',month:'long'});
+
+export function Countdown(){
+ const [now,setNow]=useState<Date>();
+ useEffect(()=>{
+  const tick=()=>setNow(new Date());
+  tick();
+  const id=setInterval(tick,60000);
+  return()=>clearInterval(id);
+ },[]);
+ const remaining=now?daysUntil(result.date,now):null;
+ const next=now&&examDays.find(day=>daysUntil(day,now)>0);
+ return <section className="countdown" aria-label="Contagem para o ENEM 2027">
+  <div><span className="eyebrow">RUMO AO ENEM 2027</span><h2>Um dia de cada vez.</h2>
+   <a href={INEP} target="_blank" rel="noopener noreferrer">Cronograma oficial · fonte: Inep ↗</a>
+  </div>
+  <div className="count-item" role="status">
+   {remaining===0?<a href={result.url} target="_blank" rel="noopener noreferrer">Resultado disponível · {result.label} ↗</a>:
+    <><strong>{remaining??'—'}</strong><span>{remaining===1?'dia':'dias'} para o resultado<br/><b>do {result.label} · {fmt(result.date)}</b></span></>}
+  </div>
+  <div className="count-item">
+   <strong style={{fontSize:28}}>{next&&now?daysUntil(next,now):'2027'}</strong>
+   <span>{next?'dias até a próxima prova':'Provas do ENEM 2027'}<br/><b>{examDays.length?examDays.map(fmt).join(' e '):'Data ainda não divulgada pelo Inep'}</b></span>
+  </div>
+  <small>Horário de Brasília. As datas do ENEM 2027 entram aqui assim que o Inep publicar o edital.</small>
+ </section>;
+}
