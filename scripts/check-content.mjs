@@ -1,3 +1,5 @@
+import {checkAssets} from './check-assets.mjs';
+checkAssets();
 import fs from 'node:fs';
 import {optionOrder} from '../src/lib/answer-order.mjs';
 import assert from 'node:assert/strict';

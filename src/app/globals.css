@@ -116,3 +116,14 @@ html,body{background:var(--ink)}
 }
 
 .menu-backdrop{position:fixed;inset:0;z-index:45}
+
+.plan-print [role=region]:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.plan-help{font-size:14px;margin-block:12px}
+@media print{
+ body:has(.plan-print) *:not(:has(.plan-print)):not(.plan-print):not(.plan-print *){display:none!important}
+ body:has(.plan-print),.plan-print,.plan-print *{color:black!important;background:white!important}
+ .plan-print .plan-help{display:none}
+ .plan-print,.plan-print div:has(>table),.plan-print table{width:100%!important;min-width:0!important;overflow:visible!important}
+ .plan-print tr{break-inside:avoid}
+ .workspace:has(.plan-print){margin:0;width:100%}
+}
