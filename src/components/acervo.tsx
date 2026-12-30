@@ -5,6 +5,7 @@ import {FileText,Image as ImageIcon,Sparkles,ArrowUpRight} from 'lucide-react';
 import {MessageResponse} from '@/components/ai-elements/message';
 import acervo from '../../content/acervo.json';
 import {DRIVE_FOLDERS,ORDER} from '@/lib/content';
+const guiaProfessor='https://drive.google.com/file/d/18tlStdHZ4N-s8awoIT1GspRSZpE-ygVu/view';
 function ButtonPrint(){
  return <button className="text-link plan-help" onClick={()=>window.print()}>Imprimir ou salvar em PDF</button>;
 }
@@ -41,7 +42,13 @@ export function Acervo({base,initial}:{base:string;initial?:string}){
  <p style={{margin:"14px 0 0"}}><a className="text-link" href={ORDER} target="_blank" rel="noopener noreferrer">Abrir o Drive completo da Ordem da Fênix 2026.3 <ArrowUpRight size={16}/></a></p>
  <section className="folder-body"><h2>{pasta.n} · {pasta.title}</h2>
  <a className="text-link" href={DRIVE_FOLDERS[pasta.id]} target="_blank" rel="noopener noreferrer" style={{marginBottom:14}}>Abrir esta pasta no Drive <ArrowUpRight size={16}/></a>
- {pasta.files.length>0&&<div className="resource-list">{pasta.files.map(([t,k])=><div key={t}><a href={DRIVE_FOLDERS[pasta.id]} target="_blank" rel="noopener noreferrer"><span><small>{k==='pdf'?'PDF':'Resumo visual'} · Abrir pasta no Drive</small><h2>{k==='pdf'?<FileText size={18}/>:<ImageIcon size={18}/>} {t}</h2></span><ArrowUpRight size={20}/></a></div>)}</div>}
+ {pasta.files.length>0&&<div className="resource-list">{pasta.files.map(([t,k])=>{
+  const titulo=<span><small>{k==='pdf'?'PDF':'Resumo visual'} · {pasta.id==='enem'?'Abrir no Drive':'Aguardando confirmação dos monitores'}</small>
+   <h2>{k==='pdf'?<FileText size={18}/>:<ImageIcon size={18}/>} {t}</h2></span>;
+  return pasta.id==='enem'
+   ? <a key={t} href={guiaProfessor} target="_blank" rel="noopener noreferrer">{titulo}<ArrowUpRight size={20}/></a>
+   : <div key={t}>{titulo}</div>;
+ })}</div>}
  {plan&&<article ref={schedule} className="chat-message assistant plan-print" style={{marginTop:20}}><p className="eyebrow"><Sparkles size={14}/> Cronograma gerado pela IA Monarcas</p><p className="plan-help">Para ver todas as colunas, deslize para os lados ou use as setas com a tabela em foco.</p>
  <ButtonPrint/><MessageResponse>{plan}</MessageResponse></article>}
  <Link className="primary-link" href={`${base}/tutor`} style={{marginTop:20}}>Gerar um cronograma do seu jeito <ArrowUpRight size={18}/></Link></section></>;

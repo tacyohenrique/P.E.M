@@ -9,7 +9,10 @@ export function citados(){
  }
  return [...paths].sort();
 }
-const faltando=(paths)=>paths.filter(path=>!existsSync(`public${path}`));
+const faltando=(paths)=>paths.filter(path=>{
+ const file=`public${path}`;
+ return !existsSync(file)||!statSync(file).isFile()||statSync(file).size===0;
+});
 export function checkAssets(){
  const paths=citados();
  assert.ok(paths.includes('/monarcas.webp'));
