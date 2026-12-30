@@ -5,7 +5,7 @@ import {getIdentity} from '@/lib/server/session';
 export const metadata = { title: 'Administração' };
 export default async function AdminPage(){
  const user=await admin();
- if(!user){const identity=await getIdentity();redirect(identity?.role==='student'?'/estudar':'/');}
+ if(!user){const identity=await getIdentity();redirect(identity?.role==='student'?'/estudar':'/?area=admin');}
  if(user.role!=='admin')redirect('/estudar');
  return <Admin/>;
 }

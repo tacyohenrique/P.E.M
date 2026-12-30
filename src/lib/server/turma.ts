@@ -7,30 +7,41 @@ import type {Identity} from '../identity';
 // Somente leitura: matrícula + data de nascimento. Nada é gravado no banco da ETE Conectada.
 export const TURMA='TDS3IN-A';
 export const TURMA_COOKIE='pem_turma';
-const MAX_AGE=60*60*24*30;
+const MAX_AGE=60*30;
 
 export const turmaConfigured=()=>Boolean(process.env.ETE_DATABASE_URL&&process.env.PEM_SESSION_SECRET);
 
 let pool:Pool|null=null;
+/** Sempre confere o certificado do banco. O `sslmode` do endereço é ignorado, porque ele poderia desligar essa conferência. */
+export function poolConfig(address:string){
+ const url=new URL(address);url.searchParams.delete('sslmode');url.searchParams.delete('uselibpqcompat');
+ return {connectionString:url.href,ssl:!['localhost','127.0.0.1'].includes(url.hostname),max:3,idleTimeoutMillis:10000,connectionTimeoutMillis:8000,query_timeout:8000};
+}
 function db(){
  if(!pool){
-  const url=new URL(process.env.ETE_DATABASE_URL!);
-  // O pg prioriza os parâmetros da URL sobre as opções do Pool.
-  url.searchParams.set('sslmode','verify-full');
-  url.searchParams.delete('ssl');
-  url.searchParams.delete('uselibpqcompat');
-  pool=new Pool({connectionString:url.toString(),max:3,idleTimeoutMillis:10000,connectionTimeoutMillis:8000});
+  pool=new Pool(poolConfig(process.env.ETE_DATABASE_URL!));
+  // O Neon desliga quando fica parado e derruba as conexões abertas. Sem isto, o erro derrubaria o servidor junto.
+  pool.on('error',error=>console.warn('Conexão com o banco da turma encerrada:',error.message));
  }
  return pool;
 }
 
 /** Aceita DD/MM/AAAA, DD-MM-AAAA, DD.MM.AAAA ou DDMMAAAA. */
-export function birthDigits(value:string){const match=/^(\d{2})([.\/-]?)(\d{2})\2(\d{4})$/.exec(value.trim());
- return match?match[1]+match[3]+match[4]:null;}
+export function birthDigits(value:string){const d=value.trim();return /^\d{8}$|^\d{2}([/.-])\d{2}\1\d{4}$/.test(d)?d.replace(/\D/g,''):null;}
 
-export async function findStudent(matricula:string,senha:string):Promise<{id:string;name:string}|null>{
- const birth=birthDigits(senha);
- const {rows}=await db().query<{id:string;full_name:string|null;social_name:string|null;birth:string}>(
+type Row={id:string;full_name:string|null;social_name:string|null;birth:string|null};
+/** Só entra quem tem nome e data de nascimento no cadastro da escola e digitou essa data. */
+export function matchStudent(row:Row|undefined,senha:string):{id:string;name:string}|null{
+ const birth=birthDigits(senha),complete=Boolean(row?.birth&&/^\d{8}$/.test(row.birth)&&(row.full_name||row.social_name)?.trim());
+ // Compara mesmo quando a matrícula não existe, para o tempo de resposta não revelar quais matrículas são válidas.
+ const same=timingSafeEqual(Buffer.from(complete?row!.birth!:'00000000'),Buffer.from(birth||'xxxxxxxx'));
+ if(!row||!complete||!birth||!same)return null;
+ const first=(row.social_name?.trim()||row.full_name!.trim()).split(/\s+/)[0];
+ return {id:row.id,name:first.charAt(0).toLocaleUpperCase('pt-BR')+first.slice(1).toLocaleLowerCase('pt-BR')};
+}
+
+export async function findStudent(matricula:string,senha:string){
+ const {rows}=await db().query<Row>(
   `select s.id, s.full_name, d.social_name, to_char(s.birth_date,'DDMMYYYY') as birth
      from students s
      join enrollments e on e.student_id=s.id and e.class_name=$2
@@ -40,14 +51,7 @@ export async function findStudent(matricula:string,senha:string):Promise<{id:str
       and (e.valid_from is null or e.valid_from<=current_date)
       and (e.valid_until is null or e.valid_until>=current_date)
     limit 1`,[matricula,TURMA]);
- const row=rows[0];
- // Compara mesmo quando a matrícula não existe, para não revelar quais matrículas são válidas pelo tempo de resposta.
- const expected=Buffer.from(row?.birth?.length===8?row.birth:'00000000'),given=Buffer.from(birth||'xxxxxxxx');
- const ok=timingSafeEqual(expected,given);
- if(!row||!birth||row.birth.length!==8||!ok)return null;
- const full=(row.social_name||row.full_name||'Estudante').trim();
- const first=full.split(/\s+/)[0];
- return {id:row.id,name:first.charAt(0).toLocaleUpperCase('pt-BR')+first.slice(1).toLocaleLowerCase('pt-BR')};
+ return matchStudent(rows[0],senha);
 }
 
 const sign=(data:string)=>createHmac('sha256',process.env.PEM_SESSION_SECRET!).update(data).digest('base64url');
@@ -64,12 +68,12 @@ export async function activeRegistration(id:string){
  return rows[0]?.school_registration??null;
 }
 
-export function sessionToken(student:{id:string;name:string}){
- const payload=Buffer.from(JSON.stringify({id:student.id,name:student.name,exp:Math.floor(Date.now()/1000)+MAX_AGE})).toString('base64url');
+export function sessionToken(student:{id:string;name:string;epoch?:string}){
+ const payload=Buffer.from(JSON.stringify({id:student.id,name:student.name,epoch:student.epoch,exp:Math.floor(Date.now()/1000)+MAX_AGE})).toString('base64url');
  return `${payload}.${sign(payload)}`;
 }
 
-export function readSession(token:string|undefined):Identity|null{
+export function readSession(token:string|undefined):(Identity&{epoch?:string})|null{
  if(!token||!process.env.PEM_SESSION_SECRET)return null;
  const [payload,mac]=token.split('.');
  if(!payload||!mac)return null;
@@ -78,16 +82,8 @@ export function readSession(token:string|undefined):Identity|null{
  try{
   const data=JSON.parse(Buffer.from(payload,'base64url').toString());
   if(typeof data.id!=='string'||typeof data.name!=='string'||typeof data.exp!=='number'||data.exp<Date.now()/1000)return null;
-  return {id:`turma-${data.id}`,kind:'turma',label:data.name};
+  return {id:`turma-${data.id}`,kind:'turma',label:data.name,...(data.epoch?{epoch:data.epoch}:{})};
  }catch{return null;}
 }
 
 export const cookieOptions={httpOnly:true,secure:process.env.NODE_ENV==='production',sameSite:'lax' as const,path:'/',maxAge:MAX_AGE};
-
-// Limite simples em memória contra tentativa e erro de datas.
-const attempts=new Map<string,{n:number;until:number}>();
-export function tooManyAttempts(key:string,max=8,windowMs=15*60*1000){
- const now=Date.now();const cur=attempts.get(key);
- if(!cur||cur.until<now){attempts.set(key,{n:1,until:now+windowMs});return false;}
- cur.n++;return cur.n>max;
-}

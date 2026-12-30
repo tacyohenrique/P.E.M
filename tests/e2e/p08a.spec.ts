@@ -37,7 +37,7 @@ for (const width of [1280, 390]) {
   await expect(page.getByRole('checkbox').first()).toBeChecked();
   await page.goto('/demonstracao');
   await page.reload();
-  await expect(page.locator('.home-stats')).toContainText('1 etapas revisadas por você');
+  await expect(page.locator('.home-stats')).toContainText(/1 de [0-9]+ etapas revisadas por você/);
   await page.getByRole('link',{name:/Continuar:/}).click();
   await expect(page).toHaveURL(/\/demonstracao\/materias\?aula=/);
   await expect(page.getByLabel('Suas anotações')).toHaveValue(note);
@@ -75,7 +75,7 @@ for (const width of [1280, 390]) {
    const fresh=await isolated.newPage();
    await fresh.goto(new URL('/demonstracao',page.url()).href);
    await expect(fresh.locator('main')).toHaveAttribute('aria-busy','false');
-   await expect(fresh.locator('.home-stats')).toContainText('0 etapas revisadas por você');
+   await expect(fresh.locator('.home-stats')).toContainText(/0 de [0-9]+ etapas revisadas por você/);
    await expect(fresh.getByRole('link',{name:/Continuar:/})).toHaveCount(0);
    expect(await fresh.evaluate(()=>localStorage.getItem('pem-v2-progress-demo'))).toBeNull();
   } finally {await isolated.close();}

@@ -81,7 +81,7 @@ test('real accounts: activation race, expiry, login, admin, isolation and revoca
   await pc.getByLabel('Matrícula',{exact:true}).fill(a.matricula);await pc.getByLabel('Senha',{exact:true}).fill(password);
   await pc.getByRole('button',{name:'Entrar na administração'}).click();await expect(pc).toHaveURL(/\/admin$/);
   await expect(pc.getByRole('heading',{name:'Acompanhar os acessos.'})).toBeVisible();
-  await expect(pc.getByRole('heading',{name:`Matrícula ${b.matricula}`,exact:true})).toBeVisible();
+  await expect(pc.getByText(`Matrícula ${b.matricula} ·`)).toBeVisible();
   const adminResponse=await cc.request.get('/api/admin');expect(adminResponse.status()).toBe(200);
   const adminData=await adminResponse.json();expect(adminData.roster).toHaveLength(43);
   expect(adminData.roster.every((entry:{nome:string;turma:string})=>entry.nome.trim()&&entry.turma==='3A DS')).toBe(true);
@@ -112,11 +112,12 @@ test('real accounts: activation race, expiry, login, admin, isolation and revoca
   await pd.goto('/');await pd.getByLabel('Matrícula',{exact:true}).fill(a.matricula);
   await pd.getByLabel('Senha',{exact:true}).fill(password);await pd.getByRole('button',{name:'Entrar para estudar'}).click();
   await expect(pd).toHaveURL(/\/estudar$/);await expect(pd.locator('main')).toHaveAttribute('aria-busy','false');
-  const conflictLocal={read:{local:true},notes:{local:'Cópia local preservada'},answers:{},materials:{}};
+  const conflictLocal={read:{local:true},notes:{'aula-1':'Cópia local preservada'},answers:{},materials:{}};
   await pd.evaluate(({key,value})=>localStorage.setItem(key,JSON.stringify({progress:value,revision:0,pending:true})),{key:`pem-v2-progress-${a.id}`,value:conflictLocal});
   await pd.reload();await expect(pd.getByRole('status')).toContainText('Conflito entre cópias');
   const preserved=await pd.evaluate(key=>JSON.parse(localStorage.getItem(key)!),`pem-v2-progress-${a.id}`);
   expect(preserved).toEqual({progress:conflictLocal,revision:0,pending:true});
+  await pd.getByRole('button',{name:'Manter da conta'}).click();
   await pa.goto('/estudar/redacao');await pa.getByRole('button',{name:'Escrever e revisar',exact:true}).click();
   await pa.getByLabel('Tema da redação').fill('Tema sintético');await pa.getByLabel('Seu texto',{exact:true}).fill('Texto privado para testar isolamento.');
   await pa.getByRole('button',{name:'Salvar versão',exact:true}).click();await expect(pa.getByText('Versão salva na sua conta.',{exact:true})).toBeVisible();
@@ -127,9 +128,9 @@ test('real accounts: activation race, expiry, login, admin, isolation and revoca
   const essayId=(await (await ca.request.get('/api/essays')).json()).essays[0].id;
   expect((await (await cb.request.get('/api/essays')).json()).essays).toHaveLength(0);
   await pa.getByRole('button',{name:'Compartilhar ou revogar'}).click();await pa.getByLabel('Matrícula do destinatário').fill(b.matricula);
-  await pa.getByRole('button',{name:'Compartilhar versão',exact:true}).click();await expect(pa.getByText('Versão compartilhada com o destinatário.')).toBeVisible();
+  await pa.getByRole('button',{name:'Compartilhar versão',exact:true}).click();await expect(pa.getByText('Pedido de compartilhamento processado. Confira a lista de acessos.')).toBeVisible();
   expect((await (await cb.request.get('/api/essays')).json()).essays).toHaveLength(1);
-  await pb.goto('/estudar/redacao');await pb.getByRole('button',{name:'Minhas versões',exact:true}).click();await expect(pb.getByText('Compartilhada com você')).toBeVisible();
+  await pb.goto('/estudar/redacao');await pb.getByRole('button',{name:'Minhas versões',exact:true}).click();await expect(pb.getByText(/Compartilhada por/)).toBeVisible();
   await expect(pb.getByRole('button',{name:'Excluir',exact:true})).toHaveCount(0);
   // A recipient cannot delete the owner's essay.
   expect((await cb.request.delete(`/api/essays?id=${essayId}`,{headers})).status()).toBe(404);
@@ -161,7 +162,7 @@ test('real accounts: activation race, expiry, login, admin, isolation and revoca
   expect(afterLimit.data).toEqual(beforeLimit.data);
   await pc.goto('/admin');
   await pc.getByRole('button',{name:'Atualizar turma'}).click();
-  const row=pc.locator('.resource-list>div').filter({has:pc.getByRole('heading',{name:`Matrícula ${b.matricula}`,exact:true})});
+  const row=pc.locator('.resource-list>div').filter({hasText:`Matrícula ${b.matricula} ·`});
   await expect(row).toContainText('Recuperação solicitada');
   const resetResponse=pc.waitForResponse(response=>response.url().endsWith('/api/admin')&&response.request().method()==='POST');
   await row.getByRole('button',{name:'Gerar código de recuperação'}).click();
@@ -215,7 +216,7 @@ test('real accounts: activation race, expiry, login, admin, isolation and revoca
   expect((await cb.request.get('/api/progress')).status()).toBe(401);
   await pb.goto('/estudar');await expect(pb).toHaveURL(/\/$/);
   await pa.goto('/estudar');await expect(pa.locator('main')).toHaveAttribute('aria-busy','false');
-  pa.once('dialog',dialog=>dialog.accept());await pa.getByRole('button',{name:'Sair',exact:true}).click();
+  await pa.getByRole('button',{name:'Sair',exact:true}).click();await pa.getByRole('button',{name:'Apagar e sair',exact:true}).click();
   await expect(pa).toHaveURL(/\/$/);
   expect(await pa.evaluate(key=>localStorage.getItem(key),`pem-v2-progress-${a.id}`)).toBeNull();
   expect((await ca.request.get('/api/progress')).status()).toBe(401);

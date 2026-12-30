@@ -1,4 +1,4 @@
-export type Draft = {id:string; theme:string; text:string; date:string; shared?:boolean};
+export type Draft = {id:string; theme:string; text:string; date:string; shared?:boolean;author?:string};
 
 export function parseDrafts(value:unknown):Draft[] {
  if(!Array.isArray(value)) return [];
