@@ -1,5 +1,7 @@
 import {questions} from './content';
 
+export const letra=(ordem:number[]|undefined,valor:number)=>String.fromCharCode(65+(ordem?ordem.indexOf(valor):valor));
+
 const exatas = new Set(['MATEMÁTICA','FÍSICA','QUÍMICA','BIOLOGIA']);
 export const provas = [
   questions.filter(q=>!exatas.has(q.subject)),
