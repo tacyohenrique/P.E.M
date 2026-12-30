@@ -45,7 +45,7 @@ async function measure(origin) {
         bodies.set(response.url(), response.body().then(body => body.byteLength));
       }
     });
-    await page.goto(new URL(path, url), { waitUntil: 'networkidle' });
+    await page.goto(new URL(path, url).href, { waitUntil: 'networkidle' });
     await page.locator('#main[aria-busy=false]').waitFor();
     await page.waitForLoadState('networkidle');
     const initial = [...bodies.keys()];
@@ -56,7 +56,7 @@ async function measure(origin) {
     }, initial);
     const measured = sizes.every(size => size.encoded !== null && size.encoded > 0);
     assert.ok(initial.length > 0 && decoded.every(bytes => bytes > 0), 'No scripts captured');
-    await page.goto(new URL('/demonstracao/acervo', url), { waitUntil: 'networkidle' });
+    await page.goto(new URL('/demonstracao/acervo', url).href, { waitUntil: 'networkidle' });
     await page.getByRole('heading', { name: 'Acervo organizado.' }).waitFor();
     await page.waitForLoadState('networkidle');
     const extra = [...bodies.keys()].filter(name => !initial.includes(name));
