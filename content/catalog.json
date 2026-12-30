@@ -1227,6 +1227,234 @@
       "answer": 1,
       "feedback": "Uma conquista individual não elimina práticas discriminatórias nem desigualdades estruturais.",
       "reference": "Base da disciplina: TEXTO DIDÁTICO FUTEBOL 2026.pdf. Explicação de revisão elaborada para o portal."
+    },
+    {
+      "id": "aula-47",
+      "subject": "HISTÓRIA",
+      "title": "Brasil Colonial: economia e sociedade",
+      "text": [
+        "A colonização portuguesa integrou o território americano a circuitos atlânticos de comércio. A produção variou no tempo e no espaço: açúcar ganhou destaque em áreas litorâneas, enquanto outras regiões combinaram pecuária, mineração e abastecimento interno.",
+        "Essa economia se organizou sob domínio colonial e com trabalho compulsório, sobretudo de africanos escravizados, além da violência contra povos indígenas. A sociedade era hierárquica, mas não uniforme: ocupações, riqueza e poder variavam entre regiões e grupos."
+      ],
+      "example": "Um engenho açucareiro articulava terra, produção, trabalho escravizado e exportação pelo Atlântico.",
+      "trap": "Não reduza todo o período colonial à monocultura açucareira; atividades e ritmos mudaram conforme a região e a época.",
+      "question": "Qual característica marcou grande parte da economia colonial?",
+      "options": [
+        "Integração ao comércio atlântico e uso amplo de trabalho compulsório",
+        "Industrialização autônoma em todas as capitanias",
+        "Predomínio exclusivo de pequenas propriedades assalariadas"
+      ],
+      "answer": 0,
+      "feedback": "A colonização conectou atividades locais ao comércio atlântico e se apoiou extensamente no trabalho compulsório."
+    },
+    {
+      "id": "aula-48",
+      "subject": "GEOGRAFIA",
+      "title": "Urbanização e produção do espaço",
+      "text": [
+        "Urbanização é o crescimento da proporção da população que vive em cidades e a expansão das formas urbanas. Ela pode ocorrer rapidamente quando empregos, serviços e investimentos se concentram nos centros urbanos, atraindo migrações e transformando o uso do solo.",
+        "O crescimento urbano não distribui automaticamente infraestrutura e oportunidades. Transporte, moradia, saneamento e áreas verdes podem se concentrar de modo desigual, produzindo longos deslocamentos e segregação socioespacial. Políticas de planejamento influenciam quem acessa os benefícios da cidade."
+      ],
+      "example": "Quando moradias populares ficam distantes dos empregos e o transporte é escasso, moradores enfrentam viagens mais longas.",
+      "trap": "Urbanização não significa apenas aumento da população total da cidade: importa a proporção urbana e a organização do espaço.",
+      "question": "O que pode intensificar a segregação socioespacial?",
+      "options": [
+        "A distribuição desigual de moradia, serviços e transporte",
+        "Acesso equilibrado a equipamentos públicos",
+        "Redução das distâncias entre casa e trabalho"
+      ],
+      "answer": 0,
+      "feedback": "A desigualdade no acesso a moradia e serviços separa grupos no espaço urbano."
+    },
+    {
+      "id": "aula-49",
+      "subject": "PORTUGUÊS",
+      "title": "Coesão textual: conexões de sentido",
+      "text": [
+        "Coesão é o conjunto de recursos linguísticos que conecta partes do texto. Pronomes podem retomar referentes; conjunções e expressões organizam relações como causa, oposição, conclusão e sequência. O leitor acompanha essas pistas para construir continuidade.",
+        "A escolha do conectivo precisa corresponder à relação pretendida. Repetições também podem ser usadas para dar ênfase, mas retomadas variadas evitam ambiguidades quando o referente permanece claro. Um texto coeso liga frases sem obrigar o leitor a adivinhar o vínculo entre elas."
+      ],
+      "example": "‘Choveu muito; por isso, o jogo foi adiado’: ‘por isso’ apresenta consequência.",
+      "trap": "Não escolha conectivos apenas pelo ritmo: ‘porém’ indica contraste, enquanto ‘portanto’ introduz conclusão.",
+      "question": "Em ‘O ônibus atrasou; portanto, chegamos depois’, que relação ‘portanto’ marca?",
+      "options": [
+        "Conclusão ou consequência",
+        "Oposição",
+        "Explicação da causa do atraso"
+      ],
+      "answer": 0,
+      "feedback": "‘Portanto’ conecta a primeira informação à consequência apresentada em seguida."
+    },
+    {
+      "id": "aula-50",
+      "subject": "FILOSOFIA",
+      "title": "Aristóteles: virtude e vida boa",
+      "text": [
+        "Para Aristóteles, a ética investiga como viver bem e agir de modo virtuoso. A virtude se forma pelo hábito: aprendemos a agir justamente praticando ações justas. A finalidade humana envolve desenvolver capacidades e orientar escolhas com razão.",
+        "A chamada mediania não é uma média matemática nem uma regra idêntica para todos. É uma medida adequada à situação, discernida pela prudência. Coragem, por exemplo, evita tanto a temeridade quanto a covardia, considerando circunstâncias e finalidade da ação."
+      ],
+      "example": "Diante de um risco, avaliar se agir protege alguém ou apenas expõe pessoas sem necessidade ajuda a distinguir coragem de imprudência.",
+      "trap": "O meio-termo aristotélico não manda escolher sempre uma quantidade intermediária; exige julgamento contextual.",
+      "question": "Como se desenvolve a virtude, nessa perspectiva?",
+      "options": [
+        "Pela prática habitual de ações orientadas pela razão",
+        "Por conhecer definições sem agir",
+        "Por evitar toda decisão difícil"
+      ],
+      "answer": 0,
+      "feedback": "A virtude se consolida pelo hábito e pela escolha orientada pela razão prática."
+    },
+    {
+      "id": "aula-51",
+      "subject": "SOCIOLOGIA",
+      "title": "Socialização e vida em sociedade",
+      "text": [
+        "Socialização é o processo pelo qual pessoas aprendem linguagens, normas, valores e modos de agir compartilhados. Ela começa nas relações próximas da infância e continua em diferentes ambientes, como escola, trabalho, grupos de amizade e instituições.",
+        "Esse aprendizado não transforma indivíduos em cópias idênticas. Pessoas interpretam regras, negociam pertencimentos e podem questionar expectativas. Família, mídia e escola são agentes de socialização, mas seus efeitos dependem das relações e contextos em que atuam."
+      ],
+      "example": "Aprender turnos de fala em uma conversa é adquirir uma convenção social que pode variar entre contextos.",
+      "trap": "Socialização não termina na infância nem significa aceitar passivamente todas as normas.",
+      "question": "Qual afirmação descreve melhor a socialização?",
+      "options": [
+        "Aprendizagem contínua de referências sociais em diferentes relações",
+        "Processo restrito aos primeiros anos de vida",
+        "Transmissão que elimina toda capacidade de escolha"
+      ],
+      "answer": 0,
+      "feedback": "A socialização ocorre ao longo da vida e convive com interpretação e agência individual."
+    },
+    {
+      "id": "aula-52",
+      "subject": "INGLÊS",
+      "title": "Falsos cognatos em contexto",
+      "text": [
+        "Falsos cognatos são palavras parecidas em inglês e português que têm sentidos diferentes. A semelhança visual pode induzir a uma tradução automática, por isso o contexto da frase e a função da palavra ajudam a identificar o significado adequado.",
+        "Entre exemplos comuns, ‘actually’ significa ‘na verdade’, e ‘pretend’ significa ‘fingir’. Já ‘college’ costuma designar uma instituição de ensino superior, embora o uso varie conforme o país. Ler a frase inteira reduz erros de interpretação."
+      ],
+      "example": "‘She actually called me’ significa ‘Ela na verdade me ligou’, não ‘Ela atualmente me ligou’.",
+      "trap": "Não traduza ‘pretend’ como ‘pretender’: em geral, significa ‘fingir’.",
+      "question": "Na frase ‘He pretended to be asleep’, o que ele fez?",
+      "options": [
+        "Fingiu estar dormindo",
+        "Planejou dormir mais tarde",
+        "Preferiu dormir"
+      ],
+      "answer": 0,
+      "feedback": "‘Pretended’ é o passado de ‘pretend’, que neste contexto significa ‘fingir’."
+    },
+    {
+      "id": "aula-53",
+      "subject": "ARTES",
+      "title": "Perspectiva",
+      "text": [
+        "A perspectiva representa profundidade em uma superfície plana. Na perspectiva linear, linhas paralelas que se afastam do observador parecem convergir para um ponto de fuga situado na linha do horizonte.",
+        "A posição do horizonte depende da altura dos olhos de quem observa. Objetos mais distantes costumam ser desenhados menores, e elementos alinhados ao espaço ajudam a criar uma sensação coerente de distância."
+      ],
+      "example": "Ao desenhar uma rua, trace as bordas da calçada convergindo para um ponto de fuga e reduza o tamanho das casas ao fundo.",
+      "trap": "O ponto de fuga não é necessariamente o centro do papel: ele depende da direção das linhas e do enquadramento.",
+      "question": "Em uma rua desenhada em perspectiva linear, o que ocorre com as bordas paralelas da calçada ao se afastarem?",
+      "options": [
+        "Parecem convergir para um ponto de fuga",
+        "Ficam cada vez mais separadas",
+        "Tornam-se curvas obrigatoriamente"
+      ],
+      "answer": 0,
+      "feedback": "Linhas paralelas recuadas parecem convergir para o ponto de fuga."
+    },
+    {
+      "id": "aula-54",
+      "subject": "EDUCAÇÃO FÍSICA",
+      "title": "Práticas corporais e saúde",
+      "text": [
+        "Práticas corporais incluem atividades como caminhar, dançar, jogar e andar de bicicleta. Elas podem contribuir para o condicionamento físico, o bem-estar e a convivência, considerando as possibilidades e preferências de cada pessoa.",
+        "Saúde envolve também descanso, alimentação, segurança e condições de vida. Uma rotina ativa pode começar gradualmente, com intensidade adequada e atenção a sinais do corpo; adaptar a atividade favorece participação e continuidade."
+      ],
+      "example": "Uma pessoa iniciante pode começar com caminhadas confortáveis em dias regulares e aumentar o tempo aos poucos, conforme se sente bem.",
+      "trap": "Não existe uma única prática adequada para todos: limitações, contexto e prazer também importam.",
+      "question": "Qual atitude favorece uma rotina ativa segura para iniciantes?",
+      "options": [
+        "Aumentar gradualmente a atividade e observar o corpo",
+        "Ignorar desconfortos para acelerar resultados",
+        "Repetir sempre a atividade mais intensa"
+      ],
+      "answer": 0,
+      "feedback": "Progressão gradual e atenção ao corpo ajudam a ajustar a prática."
+    },
+    {
+      "id": "aula-55",
+      "subject": "MATEMÁTICA",
+      "title": "Função afim",
+      "text": [
+        "Uma função afim pode ser escrita como f(x)=ax+b, com a e b reais. O coeficiente a indica a taxa de variação: quando x aumenta uma unidade, o valor da função muda em a unidades.",
+        "O coeficiente b é o valor da função quando x=0, isto é, o ponto onde a reta cruza o eixo vertical. Se a é positivo, a reta cresce; se negativo, decresce; se zero, é constante."
+      ],
+      "example": "Para f(x)=3x+2, temos f(4)=3·4+2=14; a taxa de variação é 3 e o valor inicial é 2.",
+      "trap": "Não confunda b, o valor inicial, com a taxa de variação, que é a.",
+      "question": "Na função f(x)=−2x+5, qual é a taxa de variação?",
+      "options": [
+        "−2",
+        "5",
+        "3"
+      ],
+      "answer": 0,
+      "feedback": "O coeficiente de x é a taxa de variação: −2."
+    },
+    {
+      "id": "aula-56",
+      "subject": "QUÍMICA",
+      "title": "Soluções",
+      "text": [
+        "Solução é uma mistura homogênea formada por soluto e solvente. O soluto é a substância dispersa; o solvente é o componente que dissolve e, em geral, aparece em maior proporção. Água com sal dissolvido é um exemplo comum.",
+        "A concentração relaciona a quantidade de soluto ao volume ou à quantidade de solução, conforme a unidade adotada. Adicionar solvente sem acrescentar soluto dilui a solução: a quantidade de soluto permanece, mas sua proporção diminui."
+      ],
+      "example": "Se uma bebida concentrada recebe água, o sabor fica menos intenso porque o mesmo soluto passa a ocupar maior volume de solução.",
+      "trap": "Dissolver não significa eliminar o soluto: suas partículas continuam presentes na mistura.",
+      "question": "Ao adicionar água a uma solução sem perder soluto, o que ocorre com a concentração?",
+      "options": [
+        "Diminui",
+        "Aumenta necessariamente",
+        "O soluto desaparece"
+      ],
+      "answer": 0,
+      "feedback": "O volume aumenta e a quantidade de soluto se mantém, reduzindo a concentração."
+    },
+    {
+      "id": "aula-57",
+      "subject": "FÍSICA",
+      "title": "Termologia",
+      "text": [
+        "Termologia estuda fenômenos ligados à temperatura e ao calor. Temperatura está associada ao estado térmico de um corpo; calor é energia transferida entre corpos devido a uma diferença de temperatura.",
+        "A energia térmica flui espontaneamente do corpo de maior temperatura para o de menor temperatura, até o equilíbrio térmico. A transferência pode ocorrer por condução, convecção ou radiação, dependendo da situação."
+      ],
+      "example": "Uma colher metálica em uma bebida quente recebe energia por condução, e sua temperatura aumenta.",
+      "trap": "Calor não é algo armazenado como propriedade do corpo; é energia em trânsito durante uma transferência térmica.",
+      "question": "Em que direção ocorre espontaneamente a transferência de calor?",
+      "options": [
+        "Do corpo de maior temperatura para o de menor",
+        "Do corpo frio para o quente, sempre",
+        "Apenas entre corpos de mesma temperatura"
+      ],
+      "answer": 0,
+      "feedback": "A transferência espontânea ocorre do mais quente para o mais frio."
+    },
+    {
+      "id": "aula-58",
+      "subject": "BIOLOGIA",
+      "title": "Citologia",
+      "text": [
+        "Citologia é o estudo das células, unidades básicas dos seres vivos. A membrana plasmática delimita a célula e participa das trocas com o ambiente; o citoplasma abriga estruturas celulares e diversas reações.",
+        "Células procarióticas não possuem núcleo delimitado por membrana, enquanto eucarióticas possuem núcleo. Em ambos os tipos, o material genético contém informações importantes para o funcionamento e a reprodução celular."
+      ],
+      "example": "Bactérias são procarióticas: seu material genético não fica dentro de um núcleo membranoso.",
+      "trap": "Procariótica não significa sem material genético; significa sem núcleo delimitado por membrana.",
+      "question": "Qual característica distingue células eucarióticas das procarióticas?",
+      "options": [
+        "Possuem núcleo delimitado por membrana",
+        "Não apresentam material genético",
+        "Não possuem membrana plasmática"
+      ],
+      "answer": 0,
+      "feedback": "Eucarióticas têm núcleo delimitado; procarióticas não."
     }
   ],
   "quiz": [
@@ -2574,6 +2802,646 @@
         ],
         "answer": 1,
         "feedback": "O carro a álcool fornece 40×6.300×0,30=75.600 Wh úteis. Cada litro de bateria fornece 700×0,90=630 Wh úteis. O volume é 75.600/630=120 L."
+      },
+      {
+        "subject": "MATEMÁTICA",
+        "number": 20,
+        "exam": "ENEM PPL 2017",
+        "page": 7,
+        "question": "Duas amigas irão fazer um curso no exterior durante 60 dias e usarão a mesma marca de xampu. Uma delas gasta um frasco desse xampu em 10 dias enquanto que a outra leva 20 dias para gastar um frasco com o mesmo volume. Elas combinam de usar, conjuntamente, cada frasco de xampu que levarem. O número mínimo de frascos de xampu que deverão levar nessa viagem é:",
+        "options": [
+          "2.",
+          "4.",
+          "6.",
+          "8.",
+          "9."
+        ],
+        "answer": 4,
+        "feedback": "Em 60 dias, a primeira amiga usa 60 ÷ 10 = 6 frascos e a segunda usa 60 ÷ 20 = 3. Juntas precisam de 9."
+      },
+      {
+        "subject": "MATEMÁTICA",
+        "number": 21,
+        "exam": "ENEM 2022 PPL",
+        "page": 8,
+        "question": "Uma escola realizou uma pesquisa entre todos os seus estudantes e constatou que três em cada dez deles estão matriculados em algum curso extracurricular de língua estrangeira. Em relação ao número total de estudantes dessa escola, qual porcentagem representa o número de alunos matriculados em algum curso extracurricular de língua estrangeira?",
+        "options": [
+          "0,30%",
+          "0,33%",
+          "3%",
+          "30%",
+          "33%"
+        ],
+        "answer": 3,
+        "feedback": "Três em cada dez equivalem a 3 ÷ 10 = 0,3. Multiplicando por 100, obtemos 30%."
+      },
+      {
+        "subject": "MATEMÁTICA",
+        "number": 22,
+        "exam": "ENEM PPL 2015",
+        "page": 8,
+        "question": "Uma pesquisa recente aponta que 8 em cada 10 homens brasileiros dizem cuidar de sua beleza, não apenas de sua higiene pessoal. CAETANO, M.; SOEIRO, R.; DAVINO, R. Cosméticos. Superinteressante, n. 304, maio 2012 (adaptado). Outra maneira de representar esse resultado é exibindo o valor percentual dos homens brasileiros que dizem cuidar de sua beleza. Qual é o valor percentual que faz essa representação?",
+        "options": [
+          "80%",
+          "8%",
+          "0,80%",
+          "0,08%",
+          "0,01%"
+        ],
+        "answer": 0,
+        "feedback": "Oito décimos correspondem a 80 centésimos, ou 80%."
+      },
+      {
+        "subject": "MATEMÁTICA",
+        "number": 34,
+        "exam": "ENEM 2010",
+        "page": 11,
+        "question": "Em 2006, a produção mundial de etanol foi de 40 bilhões de litros e a de biodiesel, de 6,5 bilhões. Neste mesmo ano, a produção brasileira de etanol correspondeu a 43% da produção mundial, ao passo que a produção dos Estados Unidos da América, usando milho, foi de 45%. Disponível em: planetasustentavel.abril.com.br. Acesso em: 02 maio 2009. Considerando que, em 2009, a produção mundial de etanol seja a mesma de 2006 e que os Estados Unidos produzirão somente a metade de sua produção de 2006, para que o total produzido pelo Brasil e pelos Estados Unidos continue correspondendo a 88% da produção mundial, o Brasil deve aumentar sua produção em, aproximadamente,",
+        "options": [
+          "22,5%.",
+          "50,0%.",
+          "52,3%",
+          "65,5%.",
+          "77,5%."
+        ],
+        "answer": 2,
+        "feedback": "A produção americana cai para 22,5% do total. O Brasil precisa chegar a 65,5%. O aumento relativo é 22,5 ÷ 43, cerca de 52,3%."
+      },
+      {
+        "subject": "MATEMÁTICA",
+        "number": 37,
+        "exam": "ENEM 2010 PPL",
+        "page": 12,
+        "question": "Em março de 2010, o Conselho Nacional de Desenvolvimento Científico e Tecnológico (CNPq) reajustou os valores de bolsas de estudo concedidas a alunos de iniciação científica, que passaram a receber R$ 360,00 mensais, um aumento de 20% com relação ao que era pago até então. O órgão concedia 29 mil bolsas de iniciação científica até 2009, e esse número aumentou em 48% em 2010. Caso o CNPq decidisse não aumentar o valor dos pagamentos dos bolsistas, utilizando o montante destinado a tal aumento para incrementar ainda mais o número de bolsas de iniciação científica no país, quantas bolsas a mais que em 2009, aproximadamente, poderiam ser oferecidas em 2010?",
+        "options": [
+          "5,8 mil.",
+          "13,9 mil.",
+          "22,5 mil.",
+          "51,5 mil.",
+          "94,4 mil."
+        ],
+        "answer": 2,
+        "feedback": "O orçamento de 2010 equivale a 29 mil × 1,48 × 1,20 bolsas no valor antigo. Subtraindo as 29 mil originais, sobram aproximadamente 22,5 mil."
+      },
+      {
+        "subject": "MATEMÁTICA",
+        "number": 38,
+        "exam": "ENEM 2015 PPL",
+        "page": 12,
+        "question": "Um fornecedor vendia caixas de leite a um supermercado por R$ 1,50 a unidade. O supermercado costumava comprar 3 000 caixas de leite por mês desse fornecedor. Uma forte seca, ocorrida na região onde o leite é produzido, forçou o fornecedor a encarecer o preço de venda em 40%. O supermercado decidiu então cortar em 20% a compra mensal dessas caixas de leite. Após essas mudanças, o fornecedor verificou que sua receita nas vendas ao supermercado tinha aumentado. O aumento da receita nas vendas do fornecedor, em reais, foi de",
+        "options": [
+          "540.",
+          "600.",
+          "900.",
+          "1 260.",
+          "1 500."
+        ],
+        "answer": 0,
+        "feedback": "A receita inicial era R$ 4.500. Depois, 2.400 caixas a R$ 2,10 geram R$ 5.040. A diferença é R$ 540."
+      },
+      {
+        "subject": "MATEMÁTICA",
+        "number": 39,
+        "exam": "ENEM 2010",
+        "page": 12,
+        "question": "Um grupo de pacientes com Hepatite C foi submetido a um tratamento tradicional em que 40% desses pacientes foram completamente curados. Os pacientes que não obtiveram cura foram distribuídos em dois grupos de mesma quantidade e submetidos a dois tratamentos inovadores. No primeiro tratamento inovador, 35% dos pacientes foram curados e, no segundo, 45%. Em relação aos pacientes submetidos inicialmente, os tratamentos inovadores proporcionaram cura de",
+        "options": [
+          "16%",
+          "24%",
+          "32%",
+          "48%",
+          "64%"
+        ],
+        "answer": 1,
+        "feedback": "Cada grupo inovador representa 30% do total inicial. A fração curada é 0,30 × 0,35 + 0,30 × 0,45 = 0,24."
+      },
+      {
+        "subject": "MATEMÁTICA",
+        "number": 44,
+        "exam": "ENEM PPL 2016",
+        "page": 13,
+        "question": "O ato de medir consiste em comparar duas grandezas de mesma espécie. Para medir comprimentos existem diversos sistemas de medidas. O pé, a polegada e a jarda, por exemplo, são unidades de comprimento utilizadas no Reino Unido e nos Estados Unidos. Um pé corresponde a 1200/3937 metros ou doze polegadas, e três pés são uma jarda. Uma haste com 3 jardas, 2 pés e 6 polegadas tem comprimento, em metro, mais próximo de:",
+        "options": [
+          "1,0.",
+          "3,5.",
+          "10,0.",
+          "22,9.",
+          "25,3."
+        ],
+        "answer": 1,
+        "feedback": "São 9 pés das jardas, mais 2 pés e meio. Multiplicando 11,5 por 1200/3937, obtemos cerca de 3,5 m."
+      },
+      {
+        "subject": "MATEMÁTICA",
+        "number": 76,
+        "exam": "ENEM PPL 2023",
+        "page": 23,
+        "question": "Um estudante de arquitetura projetou um prédio de 32 m de altura a ser construído em uma maquete, em papel-cartão, na escala 1 : 50. Nesse caso, na maquete, a altura do prédio mede:",
+        "options": [
+          "0,32 m.",
+          "0,50 m.",
+          "0,64 m.",
+          "1,00 m.",
+          "1,32 m."
+        ],
+        "answer": 2,
+        "feedback": "A escala 1 : 50 reduz cada dimensão a um cinquenta avos. A altura é 32 ÷ 50 = 0,64 m."
+      },
+      {
+        "subject": "MATEMÁTICA",
+        "number": 85,
+        "exam": "ENEM 2011",
+        "page": 25,
+        "question": "Sabe-se que a distância real, em linha reta, de uma cidade A, localizada no estado de São Paulo, a uma cidade B, localizada no estado de Alagoas, é igual a 2 000 km. Um estudante, ao analisar um mapa, verificou com sua régua que a distância entre essas duas cidades, A e B, era 8 cm. Os dados nos indicam que o mapa observado pelo estudante está na escala de:",
+        "options": [
+          "1 : 250.",
+          "1 : 2 500.",
+          "1 : 25 000.",
+          "1 : 250 000.",
+          "1 : 25 000 000."
+        ],
+        "answer": 4,
+        "feedback": "Dois mil quilômetros equivalem a 200 milhões de centímetros. Dividindo por 8 cm, a escala é 1 : 25.000.000."
+      },
+      {
+        "subject": "BIOLOGIA",
+        "number": 14,
+        "exam": "ENEM 2017 PPL",
+        "page": 122,
+        "question": "O Conselho Nacional do Meio Ambiente (Conama) estabelece os limites máximos de chumbo, cádmio e mercúrio para as familiares pilhas e baterias portáteis comercializadas no território nacional e os critérios e padrões para o seu gerenciamento ambientalmente adequado. Os estabelecimentos que comercializam esses produtos, bem como a rede de assistência técnica autorizada, devem receber dos usuários as pilhas e baterias usadas para repasse aos respectivos fabricantes ou importadores. Resolução Conama n. 401, de 4 de novembro de 2008. Disponível em: www.mma.gov.br. Acesso em: 14 maio 2013 (adaptado). Do ponto de vista ambiental, a destinação final apropriada para esses produtos é",
+        "options": [
+          "direcionar as pilhas e baterias para compostagem.",
+          "colocar as pilhas e baterias em um coletor de lixo seletivo.",
+          "enviar as pilhas e baterias usadas para firmas de recarga.",
+          "acumular as pilhas e baterias em armazéns de estocagem.",
+          "destinar as pilhas e baterias à reutilização de seus componentes."
+        ],
+        "answer": 4,
+        "feedback": "A logística reversa permite recuperar componentes e evita a disposição de metais tóxicos no ambiente."
+      },
+      {
+        "subject": "BIOLOGIA",
+        "number": 26,
+        "exam": "ENEM 2019",
+        "page": 125,
+        "question": "Um alimento orgânico deve apresentar em sua embalagem o selo de uma instituição certificadora, garantindo ao consumidor que, além de ser um alimento isento de agrotóxicos, também é produzido com técnicas planejadas e controladas. A técnica de produção desses alimentos causa menor impacto aos recursos naturais, contribuindo para melhorar a qualidade de vida das pessoas. Nesse sistema de produção de alimentos vegetais, o controle de insetos é manejado por meio do(a)",
+        "options": [
+          "prática de adubação verde.",
+          "emprego da compostagem.",
+          "controle da irrigação do solo.",
+          "utilização de predadores naturais.",
+          "uso de sementes inoculadas com Rhizobium."
+        ],
+        "answer": 3,
+        "feedback": "O controle biológico usa predadores naturais para reduzir a população dos insetos que atacam a cultura."
+      },
+      {
+        "subject": "BIOLOGIA",
+        "number": 31,
+        "exam": "ENEM 2017",
+        "page": 126,
+        "question": "Uma grande virada na moderna história da agricultura ocorreu depois da Segunda Guerra Mundial. Após a guerra, os governos haviam se deparado com um enorme excedente de nitrato de amônio, ingrediente usado na fabricação de explosivos. A partir daí as fábricas de munição foram adaptadas para começar a produzir fertilizantes tendo como componente principal os nitratos. SOUZA, F. A. Agricultura natural/orgânica como instrumento de fixação biológica e manutenção do nitrogênio no solo: um modelo sustentável de MDL. Disponível em: www.planetaorganico.com.br. Acesso em: 17 jul. 2015 (adaptado). No ciclo natural do nitrogênio, o equivalente ao principal componente desses fertilizantes industriais é produzido na etapa de",
+        "options": [
+          "nitratação.",
+          "nitrosação.",
+          "amonificação.",
+          "desnitrificação.",
+          "fixação biológica do N2 ."
+        ],
+        "answer": 0,
+        "feedback": "O nitrato é formado na nitratação, etapa em que bactérias oxidam nitrito a nitrato; esse nutriente pode ser absorvido pelas plantas."
+      },
+      {
+        "subject": "BIOLOGIA",
+        "number": 37,
+        "exam": "ENEM 2018",
+        "page": 128,
+        "question": "Corredores ecológicos visam mitigar os efeitos da fragmentação dos ecossistemas promovendo a ligação entre diferentes áreas, com o objetivo de proporcionar o deslocamento de animais, a dispersão de sementes e o aumento da cobertura vegetal. São instituídos com base em informações como estudos sobre o deslocamento de espécies, sua área de vida (área necessária para o suprimento de suas necessidades vitais e reprodutivas) e a distribuição de suas populações. Disponível em: www.mma.gov.br. Acesso em: 30 nov. 2017 (adaptado). Nessa estratégia, a recuperação da biodiversidade é efetiva porque",
+        "options": [
+          "propicia o fluxo gênico.",
+          "intensifica o manejo de espécies.",
+          "amplia o processo de ocupação humana.",
+          "aumenta o número de indivíduos nas populações.",
+          "favorece a formação de ilhas de proteção integral."
+        ],
+        "answer": 0,
+        "feedback": "A ligação entre áreas permite o deslocamento e o cruzamento de indivíduos de populações distintas, favorecendo o fluxo gênico."
+      },
+      {
+        "subject": "BIOLOGIA",
+        "number": 38,
+        "exam": "ENEM 2018",
+        "page": 128,
+        "question": "O deserto é um bioma que se localiza em regiões de pouca umidade. A fauna é, predominantemente, composta por animais roedores, aves, répteis e artrópodes. Uma adaptação, associada a esse bioma, presente nos seres vivos dos grupos citados é o(a)",
+        "options": [
+          "existência de numerosas glândulas sudoríparas na epiderme.",
+          "eliminação de excretas nitrogenadas de forma concentrada.",
+          "desenvolvimento do embrião no interior de ovo com casca.",
+          "capacidade de controlar a temperatura corporal.",
+          "respiração realizada por pulmões foliáceos."
+        ],
+        "answer": 1,
+        "feedback": "Excretas nitrogenadas concentradas permitem eliminar resíduos com menor perda de água, uma adaptação à aridez."
+      },
+      {
+        "subject": "BIOLOGIA",
+        "number": 48,
+        "exam": "ENEM 2020 PPL",
+        "page": 130,
+        "question": "Gralha-do-cerrado (Cyanocorax cristatellus) é uma espécie de ave que tem um característico topete frontal alongado, plumagem azul-escura, parte posterior do pescoço e garganta pretos, barriga e ponta da cauda brancas. Alcança até 35 centímetros de comprimento. A espécie é onívora e sua ampla dieta inclui frutos, insetos, sementes, pequenos répteis e ovos de outras espécies de aves. SICK, H. Ornitologia brasileira. Rio de Janeiro: Nova Fronteira, 1997 (adaptado). Além das características morfológicas do animal, a descrição da gralha-do-cerrado diz respeito a seu",
+        "options": [
+          "hábitat.",
+          "ecótopo.",
+          "nível trófico.",
+          "nicho ecológico.",
+          "ecossistema."
+        ],
+        "answer": 3,
+        "feedback": "Nicho ecológico reúne hábitos alimentares, relações e modo de vida da espécie; o enunciado descreve esses aspectos."
+      },
+      {
+        "subject": "BIOLOGIA",
+        "number": 51,
+        "exam": "ENEM PPL 2016",
+        "page": 132,
+        "question": "Um pesquisador preparou um fragmento do caule de uma flor de margarida para que pudesse ser observado em microscopia óptica. Também preparou um fragmento de pele de rato com a mesma finalidade. Infelizmente, após algum descuido, as amostras foram misturadas. Que estruturas celulares permitiriam a separação das amostras, se reconhecidas?",
+        "options": [
+          "Ribossomos e mitocôndrias, ausentes nas células animais.",
+          "Centríolos e lisossomos, organelas muito numerosas nas plantas.",
+          "Envoltório nuclear e nucléolo, característicos das células eucarióticas.",
+          "Lisossomos e peroxissomos, organelas exclusivas de células vegetais.",
+          "Parede celular e cloroplastos, estruturas características de células vegetais."
+        ],
+        "answer": 4,
+        "feedback": "Parede celular e cloroplastos são estruturas de células vegetais, ausentes na pele animal."
+      },
+      {
+        "subject": "BIOLOGIA",
+        "number": 54,
+        "exam": "ENEM 2017",
+        "page": 132,
+        "question": "Os medicamentos são rotineiramente utilizados pelo ser humano com o intuito de diminuir ou, por muitas vezes, curar possíveis transtornos de saúde. Os antibióticos são grupos de fármacos inseridos no tratamento de doenças causadas por bactérias. Na terapêutica das doenças mencionadas, alguns desses fármacos atuam",
+        "options": [
+          "ativando o sistema imunológico do hospedeiro.",
+          "interferindo na cascata bioquímica da inflamação.",
+          "removendo as toxinas sintetizadas pelas bactérias.",
+          "combatendo as células hospedeiras das bactérias.",
+          "danificando estruturas específicas da célula bacteriana."
+        ],
+        "answer": 4,
+        "feedback": "Antibióticos atuam sobre alvos bacterianos específicos, como estruturas celulares, inibindo ou eliminando as bactérias."
+      },
+      {
+        "subject": "BIOLOGIA",
+        "number": 167,
+        "exam": "ENEM 2023",
+        "page": 160,
+        "question": "Durante a evolução das plantas, ocorreu uma transição do ambiente aquático para o ambiente terrestre graças ao surgimento de algumas estruturas que as tornaram independentes da água. Esse fato permitiu maior dispersão desse grupo de seres vivos, sendo possível observá-los em diferentes ambientes na atualidade. Qual estrutura possibilitou a independência da água para a fecundação dos seres vivos citados acima?",
+        "options": [
+          "Fruto.",
+          "Esporo.",
+          "Semente.",
+          "Tubo polínico.",
+          "Vaso condutor."
+        ],
+        "answer": 3,
+        "feedback": "O tubo polínico leva os gametas masculinos até o óvulo, viabilizando fecundação sem água externa."
+      },
+      {
+        "subject": "BIOLOGIA",
+        "number": 171,
+        "exam": "ENEM 2015",
+        "page": 161,
+        "question": "Os anfíbios representam o primeiro grupo de vertebrados que, evolutivamente, conquistou o ambiente terrestre. Apesar disso, a sobrevivência do grupo ainda permanece restrita a ambientes úmidos ou aquáticos, devido à manutenção de algumas características fisiológicas relacionadas à água. Uma das características a que o texto se refere é a",
+        "options": [
+          "reprodução por viviparidade.",
+          "respiração pulmonar nos adultos.",
+          "regulação térmica por endotermia.",
+          "cobertura corporal delgada e altamente permeável.",
+          "locomoção por membros anteriores e posteriores desenvolvidos."
+        ],
+        "answer": 3,
+        "feedback": "A pele fina e permeável dos anfíbios facilita trocas gasosas, mas também causa perda de água, restringindo-os a locais úmidos."
+      },
+      {
+        "subject": "QUÍMICA",
+        "number": 17,
+        "exam": "ENEM 2015 PPL",
+        "page": 174,
+        "question": "O acúmulo de plásticos na natureza pode levar a impactos ambientais negativos, tanto em ambientes terrestres quanto aquáticos. Uma das formas de minimizar esse problema é a reciclagem, para a qual é necessária a separação dos diferentes tipos de plásticos. Em um processo de separação foi proposto o seguinte procedimento: I. Coloque a mistura de plásticos picados em um tanque e acrescente água até a metade da sua capacidade. II. Mantenha essa mistura em repouso por cerca de 10 minutos. III. Retire os pedaços que flutuaram e transfira-os para outro tanque com uma solução de álcool. IV. Coloque os pedaços sedimentados em outro tanque com solução de sal e agite bem. Qual propriedade da matéria possibilita a utilização do procedimento descrito?",
+        "options": [
+          "Massa.",
+          "Volume.",
+          "Densidade.",
+          "Porosidade.",
+          "Maleabilidade."
+        ],
+        "answer": 2,
+        "feedback": "A flutuação ou sedimentação dos plásticos depende da densidade relativa ao líquido."
+      },
+      {
+        "subject": "QUÍMICA",
+        "number": 18,
+        "exam": "ENEM 2015",
+        "page": 174,
+        "question": "Um grupo de pesquisadores desenvolveu um método simples, barato e eficaz de remoção de petróleo contaminante na água, que utiliza um plástico produzido a partir do líquido da castanha-de-caju (LCC). A composição química do LCC é muito parecida com a do petróleo e suas moléculas, por suas características, interagem formando agregados com o petróleo. Para retirar os agregados da água, os pesquisadores misturam ao LCC nanopartículas magnéticas. KIFFER, D. Novo método para remoção de petróleo usa óleo de mamona e castanha-de-caju. Disponível em: www.faperj.br. Acesso em: 31 jul. 2012 (adaptado). Essa técnica considera dois processos de separação de misturas, sendo eles, respectivamente,",
+        "options": [
+          "flotação e decantação.",
+          "decomposição e centrifugação.",
+          "floculação e separação magnética.",
+          "destilação fracionada e peneiração.",
+          "dissolução fracionada e magnetização."
+        ],
+        "answer": 2,
+        "feedback": "O LCC agrega o petróleo (floculação); nanopartículas magnéticas permitem separação magnética."
+      },
+      {
+        "subject": "QUÍMICA",
+        "number": 19,
+        "exam": "ENEM 2017",
+        "page": 174,
+        "question": "As centrífugas são equipamentos utilizados em laboratórios, clínicas e indústrias. Seu funcionamento faz uso da aceleração centrífuga obtida pela rotação de um recipiente e que serve para a separação de sólidos em suspensão em líquidos ou de líquidos misturados entre si. RODITI, I. Dicionário Houaiss de física. Rio de Janeiro: Objetiva, 2005 (adaptado). Nesse aparelho, a separação das substâncias ocorre em função",
+        "options": [
+          "das diferentes densidades.",
+          "dos diferentes raios de rotação.",
+          "das diferentes velocidades angulares.",
+          "das diferentes quantidades de cada substância.",
+          "da diferente coesão molecular de cada substância."
+        ],
+        "answer": 0,
+        "feedback": "A centrifugação separa fases ou partículas conforme suas diferentes densidades."
+      },
+      {
+        "subject": "QUÍMICA",
+        "number": 23,
+        "exam": "ENEM 2014",
+        "page": 175,
+        "question": "Para impedir a contaminação microbiana do suprimento de água, deve-se eliminar as emissões de efluentes e, quando necessário, tratá-lo com desinfetante. O ácido hipocloroso (HClO), produzido pela reação entre cloro e água, é um dos compostos mais empregados como desinfetante. Contudo, ele não atua somente como oxidante, mas também como um ativo agente de cloração. A presença de matéria orgânica dissolvida no suprimento de água clorada pode levar à formação de clorofórmio (CHCl3) e outras espécies orgânicas cloradas tóxicas. SPIRO, T. G.; STIGLIANI, W. M. Química ambiental. São Paulo: Pearson, 2009 (adaptado). Visando eliminar da água o clorofórmio e outras moléculas orgânicas, o tratamento adequado é a",
+        "options": [
+          "filtração, com o uso de filtros de carvão ativo.",
+          "fluoretação, pela adição de fluoreto de sódio.",
+          "coagulação, pela adição de sulfato de alumínio.",
+          "correção do pH, pela adição de carbonato de sódio.",
+          "floculação, em tanques de concreto com a água em movimento."
+        ],
+        "answer": 0,
+        "feedback": "Carvão ativado adsorve compostos orgânicos dissolvidos, como clorofórmio."
+      },
+      {
+        "subject": "QUÍMICA",
+        "number": 26,
+        "exam": "ENEM 2024",
+        "page": 176,
+        "question": "O magnésio metálico utilizado em ligas leves é produzido em um processo que envolve várias etapas e utiliza água do mar como matéria-prima. A primeira etapa desse processo consiste na reação entre o íon Mg ₂ e hidróxido de cálcio, Ca(OH) , obtendo uma mistura que contém hidróxido de magnésio, pouco solúvel, e íons Ca , de acordo com a equação química: O método adequado para separar o Mg(OH)2 dessa mistura é a:",
+        "options": [
+          "filtração.",
+          "catação.",
+          "destilação.",
+          "dissolução.",
+          "evaporação."
+        ],
+        "answer": 0,
+        "feedback": "O hidróxido de magnésio é pouco solúvel e pode ser separado do líquido por filtração."
+      },
+      {
+        "subject": "QUÍMICA",
+        "number": 27,
+        "exam": "ENEM 2011",
+        "page": 176,
+        "question": "Belém é cercada por 39 ilhas, e suas populações convivem com ameaças de doenças. O motivo, apontado por especialistas, é a poluição da água do rio, principal fonte de sobrevivência dos ribeirinhos. A diarreia é frequente nas crianças e ocorre como consequência da falta de saneamento básico, já que a população não tem acesso à água de boa qualidade. Como não há água potável, a alternativa é consumir a do rio. O Liberal. 8 jul. 2008. Disponível em: http://www.oliberal.com.br. O procedimento adequado para tratar a água dos rios, a fim de atenuar os problemas de saúde causados por microrganismos a essas populações ribeirinhas é a:",
+        "options": [
+          "filtração.",
+          "cloração.",
+          "coagulação.",
+          "fluoretação.",
+          "decantação."
+        ],
+        "answer": 1,
+        "feedback": "A cloração desinfeta a água ao inativar microrganismos."
+      },
+      {
+        "subject": "QUÍMICA",
+        "number": 41,
+        "exam": "ENEM PPL 2015",
+        "page": 181,
+        "question": "Além de ser uma prática ilegal, a adulteração de combustíveis é prejudicial ao meio ambiente, ao governo e, especialmente, ao consumidor final. Em geral, essa adulteração é feita utilizando compostos com propriedades físicas semelhantes às do combustível, mas de menor valor agregado. Considerando um combustível com 20% de adulterante, a mistura em que a adulteração seria identificada visualmente é:",
+        "options": [
+          "etanol e água.",
+          "etanol e acetona.",
+          "gasolina e água.",
+          "gasolina e benzeno.",
+          "gasolina e querosene."
+        ],
+        "answer": 2,
+        "feedback": "A água é polar e a gasolina é predominantemente apolar. A mistura forma duas fases visíveis."
+      },
+      {
+        "subject": "QUÍMICA",
+        "number": 44,
+        "exam": "ENEM 2014 PPL",
+        "page": 181,
+        "question": "Um método para determinação do teor de etanol na gasolina consiste em misturar volumes conhecidos de água e de gasolina em um frasco específico. Após agitar o frasco e aguardar um período de tempo, medem-se os volumes das duas fases imiscíveis que são obtidas: uma orgânica e outra aquosa. O etanol, antes miscível com a gasolina, encontra-se agora miscível com a água. Para explicar o comportamento do etanol antes e depois da adição de água, é necessário conhecer",
+        "options": [
+          "a densidade dos líquidos.",
+          "o tamanho das moléculas.",
+          "o ponto de ebulição dos líquidos.",
+          "os átomos presentes nas moléculas.",
+          "o tipo de interação entre as moléculas."
+        ],
+        "answer": 4,
+        "feedback": "A afinidade do etanol por água e gasolina é explicada pelas interações intermoleculares."
+      },
+      {
+        "subject": "QUÍMICA",
+        "number": 62,
+        "exam": "ENEM PPL 2018",
+        "page": 186,
+        "question": "As indústrias de cerâmica utilizam argila para produzir artefatos como tijolos e telhas. Uma amostra de argila contém 45% em massa de sílica (SiO2) e 10% em massa de água (H2O). Durante a secagem por aquecimento em uma estufa, somente a umidade é removida. Após o processo de secagem, o teor de sílica na argila seca será de",
+        "options": [
+          "45%.",
+          "50%.",
+          "55%.",
+          "90%.",
+          "100%."
+        ],
+        "answer": 1,
+        "feedback": "Em 100 g há 45 g de sílica. Após retirar 10 g de água restam 90 g. A fração de sílica passa a 45 ÷ 90 = 50%."
+      },
+      {
+        "subject": "QUÍMICA",
+        "number": 166,
+        "exam": "ENEM 2020 PPL",
+        "page": 215,
+        "question": "O Protocolo de Montreal é um tratado internacional que diz respeito à defesa do meio ambiente. Uma de suas recomendações é a redução da utilização de substâncias propelentes, como os CFCs (Cloro-Flúor-Carbono), em aerossóis e aparelhos de refrigeração. Essa recomendação visa",
+        "options": [
+          "evitar a chuva ácida.",
+          "prevenir a inversão térmica.",
+          "preservar a camada de ozônio.",
+          "controlar o aquecimento global.",
+          "impedir a formação de ilhas de calor."
+        ],
+        "answer": 2,
+        "feedback": "CFCs liberam espécies que catalisam a destruição do ozônio estratosférico."
+      },
+      {
+        "subject": "FÍSICA",
+        "number": 5,
+        "exam": "ENEM 2013",
+        "page": 228,
+        "question": "Química Verde pode ser definida como a criação, o desenvolvimento e a aplicação de produtos e processos químicos para reduzir ou eliminar o uso e a geração de substâncias nocivas à saúde humana e ao ambiente. Sabe-se que algumas fontes energéticas desenvolvidas pelo homem exercem, ou têm potencial para exercer, em algum nível, impactos ambientais negativos. CORRÊA, A. G.; ZUIN, V. G. (Orgs.). Química Verde: fundamentos e aplicações.São Carlos: EdUFSCar, 2009. À luz da Química Verde, métodos devem ser desenvolvidos para eliminar ou reduzir a poluição do ar causada especialmente pelas:",
+        "options": [
+          "hidrelétricas.",
+          "termelétricas.",
+          "usinas geotérmicas.",
+          "fontes de energia solar.",
+          "fontes de energia eólica."
+        ],
+        "answer": 1,
+        "feedback": "Termelétricas que queimam combustíveis liberam gases e partículas na atmosfera. A redução dessas emissões é uma aplicação da Química Verde."
+      },
+      {
+        "subject": "FÍSICA",
+        "number": 14,
+        "exam": "ENEM 2013 PPL",
+        "page": 230,
+        "question": "É comum nos referirmos a dias quentes como dias “de calor”. Muitas vezes ouvimos expressões como “hoje está calor” ou “hoje o calor está muito forte” quando a temperatura ambiente está alta. No contexto científico, é correto o significado de “calor” usado nessas expressões?",
+        "options": [
+          "Sim, pois o calor de um corpo depende de sua temperatura.",
+          "Sim, pois calor é sinônimo de alta temperatura.",
+          "Não, pois calor é energia térmica em trânsito.",
+          "Não, pois calor é a quantidade de energia térmica contida em um corpo.",
+          "Não, pois o calor é diretamente proporcional à temperatura, mas são conceitos diferentes."
+        ],
+        "answer": 2,
+        "feedback": "Temperatura indica o estado térmico. Calor é energia transferida entre corpos por diferença de temperatura."
+      },
+      {
+        "subject": "FÍSICA",
+        "number": 15,
+        "exam": "ENEM 2013",
+        "page": 230,
+        "question": "Aquecedores solares usados em residências têm o objetivo de elevar a temperatura da água até 70 °C. No entanto, a temperatura ideal da água para um banho é de 30 °C. Por isso, deve-se misturar a água aquecida com a água à temperatura ambiente de um outro reservatório, que se encontra a 25 °C. Qual a razão entre a massa de água quente e a massa de água fria na mistura para um banho à temperatura ideal?",
+        "options": [
+          "0,111.",
+          "0,125.",
+          "0,357.",
+          "0,428.",
+          "0,833."
+        ],
+        "answer": 1,
+        "feedback": "Sem perdas, a água quente cede o calor que a fria recebe. A razão entre massas é (30 − 25) ÷ (70 − 30) = 0,125."
+      },
+      {
+        "subject": "FÍSICA",
+        "number": 24,
+        "exam": "ENEM 2011 PPL",
+        "page": 233,
+        "question": "Uma opção não usual, para o cozimento do feijão, é o uso de uma garrafa térmica. Em uma panela, coloca-se uma parte de feijão e três partes de água e deixa-se ferver o conjunto por cerca de 5 minutos, logo após transfere-se todo o material para uma garrafa térmica. Aproximadamente 8 horas depois, o feijão estará cozido. O cozimento do feijão ocorre dentro da garrafa térmica, pois:",
+        "options": [
+          "a água reage com o feijão, e essa reação é exotérmica.",
+          "o feijão continua absorvendo calor da água que o envolve, por ser um processo endotérmico.",
+          "o sistema considerado é praticamente isolado, não permitindo que o feijão ganhe ou perca energia.",
+          "a garrafa térmica fornece energia suficiente para o cozimento do feijão, uma vez iniciada a reação.",
+          "a energia envolvida na reação aquece a água, que mantém constante a temperatura, por ser um processo exotérmico."
+        ],
+        "answer": 1,
+        "feedback": "A garrafa reduz a perda de energia para o ambiente. A água ainda quente transfere energia ao feijão durante o cozimento."
+      },
+      {
+        "subject": "FÍSICA",
+        "number": 35,
+        "exam": "ENEM 2011",
+        "page": 236,
+        "question": "Um motor só poderá realizar trabalho se receber uma quantidade de energia de outro sistema. No caso, a energia armazenada no combustível é, em parte, liberada durante a combustão para que o aparelho possa funcionar. Quando o motor funciona, parte da energia convertida ou transformada na combustão não pode ser utilizada para a realização de trabalho. Isso significa dizer que há vazamento da energia em outra forma. CARVALHO, A. X. Z. Física Térmica. Belo Horizonte: Pax, 2009 (adaptado). De acordo com o texto, as transformações de energia que ocorrem durante o funcionamento do motor são decorrentes de a",
+        "options": [
+          "liberação de calor dentro do motor ser impossível.",
+          "realização de trabalho pelo motor ser incontrolável.",
+          "conversão integral de calor em trabalho ser impossível.",
+          "transformação de energia térmica em cinética ser impossível.",
+          "utilização de energia potencial do combustível ser incontrolável."
+        ],
+        "answer": 2,
+        "feedback": "Pela segunda lei da termodinâmica, um motor térmico cíclico precisa rejeitar parte do calor recebido. A conversão integral em trabalho é impossível."
+      },
+      {
+        "subject": "FÍSICA",
+        "number": 36,
+        "exam": "ENEM PPL 2017",
+        "page": 236,
+        "question": "O aproveitamento da luz solar como fonte de energia renovável tem aumentado significativamente nos últimos anos. Uma das aplicações é o aquecimento de água (ρágua= 1 kg/L) para uso residencial. Em um local, a intensidade da radiação solar efetivamente captada por um painel solar com área de 1 m² é de 0,03 kW/m2 . O valor do calor específico da água é igual 4,2 kJ/(kg °C). Nessa situação, em quanto tempo é possível aquecer 1 litro de água de 20 °C até 70 °C?",
+        "options": [
+          "490 s",
+          "2 800 s",
+          "6 300 s",
+          "7 000 s",
+          "9 800 s"
+        ],
+        "answer": 3,
+        "feedback": "A energia necessária é 1 × 4,2 × 50 = 210 kJ. A potência captada é 0,03 kJ/s. O tempo é 210 ÷ 0,03 = 7.000 s."
+      },
+      {
+        "subject": "FÍSICA",
+        "number": 42,
+        "exam": "ENEM 2015",
+        "page": 238,
+        "question": "Ao ouvir uma flauta e um piano emitindo a mesma nota musical, consegue-se diferenciar esses instrumentos um do outro. Essa diferenciação se deve principalmente ao(à)",
+        "options": [
+          "intensidade sonora do som de cada instrumento musical.",
+          "potência sonora do som emitido pelos diferentes instrumentos musicais.",
+          "diferente velocidade de propagação do som emitido por cada instrumento musical.",
+          "timbre do som, que faz com que os formatos das ondas de cada instrumento sejam diferentes.",
+          "altura do som, que possui diferentes frequências para diferentes instrumentos musicais."
+        ],
+        "answer": 3,
+        "feedback": "A mesma nota tem a mesma frequência fundamental. A composição de harmônicos e o formato da onda caracterizam o timbre de cada instrumento."
+      },
+      {
+        "subject": "FÍSICA",
+        "number": 46,
+        "exam": "ENEM 2017 PPL",
+        "page": 239,
+        "question": "Ao sintonizar uma estação de rádio AM, o ouvinte está selecionando apenas uma dentre as inúmeras ondas que chegam à antena receptora do aparelho. Essa seleção acontece em razão da ressonância do circuito receptor com a onda que se propaga. O fenômeno físico abordado no texto é dependente de qual característica da onda?",
+        "options": [
+          "Amplitude.",
+          "Polarização.",
+          "Frequência.",
+          "Intensidade.",
+          "Velocidade"
+        ],
+        "answer": 2,
+        "feedback": "O circuito entra em ressonância quando a frequência da onda coincide com a frequência de sintonia do receptor."
+      },
+      {
+        "subject": "FÍSICA",
+        "number": 51,
+        "exam": "ENEM 2019 PPL",
+        "page": 240,
+        "question": "Um professor percebeu que seu apontador a laser, de luz monocromática, estava com o brilho pouco intenso. Ele trocou as baterias do apontador e notou que a intensidade luminosa aumentou sem que a cor do laser se alterasse. Sabe-se que a luz é uma onda eletromagnética e apresenta propriedades como amplitude, comprimento de onda, fase, frequência e velocidade. Dentre as propriedades de ondas citadas, aquela associada ao aumento do brilho do laser é o(a)",
+        "options": [
+          "amplitude.",
+          "frequência.",
+          "fase da onda.",
+          "velocidade da onda.",
+          "comprimento de onda."
+        ],
+        "answer": 0,
+        "feedback": "A intensidade cresce com o quadrado da amplitude. A cor permanece porque a frequência não mudou."
+      },
+      {
+        "subject": "FÍSICA",
+        "number": 66,
+        "exam": "ENEM 2013 PPL",
+        "page": 244,
+        "question": "Em um violão afinado, quando se toca a corda Lá com seu comprimento efetivo (harmônico fundamental), o som produzido tem frequência de 440 Hz. Se a mesma corda do violão é comprimida na metade do seu comprimento, a frequência do novo harmônico",
+        "options": [
+          "se reduz à metade, porque o comprimento de onda dobrou.",
+          "dobra, porque o comprimento de onda foi reduzido à metade.",
+          "quadruplica, porque o comprimento de onda foi reduzido à metade.",
+          "quadruplica, porque o comprimento de onda foi reduzido à quarta parte.",
+          "não se modifica, porque é uma característica independente do comprimento da corda que vibra."
+        ],
+        "answer": 1,
+        "feedback": "Com a mesma velocidade de propagação, reduzir o comprimento da corda à metade reduz também o comprimento de onda fundamental à metade. A frequência dobra para 880 Hz."
       }
     ],
     "videos": [

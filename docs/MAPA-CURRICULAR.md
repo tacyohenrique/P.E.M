@@ -1,5 +1,7 @@
 # P16 — mapa curricular do acervo (rascunho verificável)
 
+A reconstrução local confirmou 183 PDFs de estudo e 22 capturas. Entre os 37 sem correspondência direta nas capturas, 29 têm referências complementares no mapa de progresso e oito têm tópicos confirmados pelo texto do próprio PDF. A sequência complementar de Interpretação começa pela introdução e termina com exercícios. A coletânea de redações entra como leitura após autocorreção. A ordem e os pré-requisitos são propostas pendentes de aprovação pedagógica. O inventário registra zero documentos sem tópico e mantém os PDFs e seus textos fora do Git.
+
 O script `node scripts/build-curriculum.mjs` leu as 22 capturas privadas de organização, os títulos dos 183 PDFs de estudo, o gráfico de incidência e o mapa de progresso do Assad. Gerou `../analise/acervo/curriculum-map.json`, fora do Git, com 165 grupos de curso observados, disciplina, assunto, **ordem visível de estudo**, fonte da captura, área do ENEM e ligação de cada PDF. O arquivo registra 30 correspondências diretas com percentuais do Assad, sempre com fonte e período (`até ENEM 2025`). Duas execuções deram o mesmo SHA-256: `95b28d27ebba6dc1bd85ed6b4c9119d1fe3527bd3378fbada06394f81ca1e304`. Nenhum PDF, trecho ou imagem original entrou no repositório.
 
 | Disciplina | PDFs ligados a um grupo visto nas capturas | PDFs no inventário |
