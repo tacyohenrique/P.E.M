@@ -7,17 +7,7 @@ const data=JSON.parse(fs.readFileSync('content/catalog.json','utf8')),base=JSON.
 for(const key of ['lessons','quiz','cards','materials'])assert.ok(data[key].length>=base[key],`${key}: conteúdo perdido`);
 assert.equal(data.enemLearning.units.length,base.enemUnits);assert.ok(data.enemLearning.videos.length>=base.videos);assert.ok(data.enemLearning.questions.length>=base.enemQuestions);
 for(const url of base.materialLinks)assert.ok(data.materials.some(m=>m.url===url),`Link perdido: ${url}`);
-const aulas=new Set();
-for(const q of data.lessons){
- assert.ok(q.options[q.answer]);
- assert.ok(q.text.length>=2&&q.text.every(p=>p.trim()),q.id);
- assert.ok([q.title,q.example,q.trap,q.question,q.feedback].every(t=>t.trim()),q.id);
- assert.ok(!aulas.has(q.id),q.id);
- aulas.add(q.id);
-}
-for(const subject of Object.keys(data.context.syllabus)){
- assert.ok(data.lessons.slice(base.lessons).some(q=>q.subject===subject),subject);
-}
+for(const q of data.lessons){assert.ok(q.options[q.answer]);assert.equal(q.text.length>=2,true);}
 for(const q of data.enemLearning.questions){assert.equal(q.options.length,5);assert.ok(q.options[q.answer]);assert.ok(q.feedback&&q.exam&&q.page);}
 function checkDistribution(name, questions) {
  const counts=[0,0,0];
@@ -34,6 +24,18 @@ function checkDistribution(name, questions) {
 }
 checkDistribution('Questões autorais',data.quiz.map(row=>({options:row[2],answer:row[3]})));
 checkDistribution('Aulas',data.lessons);
+const aulas=new Set();
+for(const q of data.lessons){
+ assert.ok(q.options[q.answer]);
+ assert.ok(q.text.length>=2&&q.text.every(p=>p.trim()),q.id);
+ assert.ok([q.title,q.example,q.trap,q.question,q.feedback].every(t=>t.trim()),q.id);
+ assert.ok(!aulas.has(q.id),q.id);
+ aulas.add(q.id);
+}
+for(const subject of Object.keys(data.context.syllabus)){
+ assert.ok(data.lessons.slice(base.lessons).some(q=>q.subject===subject),subject);
+}
+
 const forbidden=[/CASA MONARCAS/i,/oráculo gil/i,/ete gamificada/i,/C:\\Users\\/i];
 for(const dir of ['src','content','public'])for(const file of fs.readdirSync(dir,{recursive:true})){const full=`${dir}/${file}`;if(!fs.statSync(full).isFile()||! /\.(json|tsx?|css|md)$/.test(full))continue;const text=fs.readFileSync(full,'utf8');for(const pattern of forbidden)assert.ok(!pattern.test(text),`Referência proibida em ${full}`);}
 console.log('PASS: baseline integral, 25 links, alternativas, origem ENEM e identidade MONARCAS.');
