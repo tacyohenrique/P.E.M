@@ -8,7 +8,7 @@ import lessons from '../../content/writing.json';
 import type {Identity} from '@/lib/identity';
 import {parseDrafts,type Draft} from '@/lib/writing';
 const source='https://www.gov.br/inep/pt-br/centrais-de-conteudo/acervo-linha-editorial/publicacoes-institucionais/avaliacoes-e-exames-da-educacao-basica/a-redacao-do-enem-2026-cartilha-do-a-participante';
-async function loadAccountEssays(userId:string,signal?:AbortSignal):Promise<Draft[]>{
+export async function loadAccountEssays(userId:string,signal?:AbortSignal):Promise<Draft[]>{
  const versions:Draft[]=[],seen=new Set<string>();let cursor:string|null=null;
  do{const endpoint:string=`/api/essays${cursor?`?after=${encodeURIComponent(cursor)}`:''}`;const response:Response=await fetch(endpoint,{signal});const data:{essays:{id:string;theme:string;body:string;created_at:string;user_id:string;author?:string}[];next:string|null;error?:string}=await response.json();if(!response.ok)throw Error(data.error||'Não foi possível carregar todas as versões.');
   for(const essay of data.essays as {id:string;theme:string;body:string;created_at:string;user_id:string;author?:string}[]){if(seen.has(essay.id))throw Error('A lista mudou durante a exportação. Tente novamente.');seen.add(essay.id);versions.push({id:essay.id,theme:essay.theme,text:essay.body,date:essay.created_at,shared:essay.user_id!==userId,author:essay.author});}
