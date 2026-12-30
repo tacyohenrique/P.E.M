@@ -4,8 +4,11 @@ import {SERVICOS} from '../ambiente';
 test.beforeEach(async({page,request})=>{
  await request.post(`${SERVICOS}/controle`,{data:{}});
  await page.goto('/');await page.getByLabel('Matrícula',{exact:true}).fill('9900001');await page.getByLabel('Senha',{exact:true}).fill('01/02/2009');await page.getByRole('button',{name:'Entrar para estudar'}).click();await expect(page).toHaveURL(/\/estudar$/);
- await page.goto('/estudar/materias?aula=aula-1');await page.getByLabel('Suas anotações').fill('Anotação que não pode ficar no laboratório.');
- await page.goto('/estudar/redacao');await page.getByRole('button',{name:'Escrever e revisar'}).click();await page.getByLabel('Tema da redação').fill('Tema fictício');await page.getByLabel('Seu texto',{exact:true}).fill('Texto fictício.');await page.getByRole('button',{name:'Salvar versão'}).click();await expect(page.getByText('Versão salva neste navegador.')).toBeVisible();
+ await page.goto('/estudar/materias?aula=aula-1');await expect(page.locator('#main')).toHaveAttribute('aria-busy','false');await page.getByLabel('Suas anotações').fill('Anotação que não pode ficar no laboratório.');
+ if(process.env.PEM_TURMA_STORAGE==='true'){
+  await expect.poll(async()=> (await (await page.request.get('/api/progress')).json()).progress?.notes?.['aula-1']??'').toContain('laboratório');
+ }
+ await page.goto('/estudar/redacao');await page.getByRole('button',{name:'Escrever e revisar'}).click();await page.getByLabel('Tema da redação').fill('Tema fictício');await page.getByLabel('Seu texto',{exact:true}).fill('Texto fictício.');await page.getByRole('button',{name:'Salvar versão'}).click();await expect(page.getByText(process.env.PEM_TURMA_STORAGE === 'true' ? 'Versão salva na sua conta.' : 'Versão salva neste navegador.', {exact:true})).toBeVisible();
  await page.goto('/estudar/tutor');await page.getByLabel('Sua dúvida').fill('Pergunta particular');await page.getByRole('button',{name:'Enviar pergunta'}).click();await expect(page.locator('.chat-message.assistant')).toBeVisible();
 });
 const guardado=(page:Page)=>page.evaluate(()=>JSON.stringify([{...localStorage},{...sessionStorage}]));
