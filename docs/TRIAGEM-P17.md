@@ -27,3 +27,5 @@ Com WSL Ubuntu e `tesseract-ocr`, `tesseract-ocr-por` e `poppler-utils` instalad
 | **Total** | **323** |
 
 O sinal inicial (`menos de 80 caracteres`) **não prova** necessidade de OCR: páginas vazias, capa ou figuras sem texto exigem revisão visual. P17 permanece aberta até concluir a revisão das 311 páginas, corrigir os trechos com fórmulas e validar a reexecução integral sem retrabalho.
+
+Veja também [Ingestão de OCR revisado](INGESTAO-OCR.md) para processamento local transacional em lote.
