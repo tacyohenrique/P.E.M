@@ -1,14 +1,15 @@
 import {test,expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import {optionOrder} from '../../src/lib/answer-order.mjs';
+const catalog=JSON.parse(readFileSync('content/catalog.json','utf8'));
 test('demo: study, notes, questions, flashcards, ENEM and writing stay functional',async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('/');await expect(page.getByRole('heading',{name:'Bom ter você aqui.'})).toBeVisible();await expect(page.locator('.login-form-wrap>.seal')).toHaveText('P');await expect(page.locator('.login-form-wrap>.seal svg')).toHaveCount(0);
  await page.getByRole('link',{name:'Explorar demonstração'}).click();await expect(page.locator('.home-hero')).toBeVisible();
  await page.getByRole('link',{name:'Matérias',exact:true}).click();await expect(page.locator('.subject-tile')).toHaveCount(12);
- await page.getByRole('button',{name:/MATEMÁTICA|Matemática/}).click();await expect(page.locator('.lesson-list button')).toHaveCount(4);
- await page.locator('.lesson-list button').first().click();await page.getByLabel('Suas anotações').fill('Revisar radianos no próximo estudo.');await page.getByLabel('Consigo explicar este assunto').check();
- await page.getByRole('button',{name:'Voltar aos assuntos'}).click();await page.locator('.lesson-list button').first().click();await expect(page.getByLabel('Suas anotações')).toHaveValue('Revisar radianos no próximo estudo.');
+ await page.getByRole('button',{name:/MATEMÁTICA|Matemática/}).click();await expect(page.locator('.lesson-list button')).toHaveCount(catalog.lessons.filter((item:{subject:string})=>item.subject==='MATEMÁTICA').length);
+ await page.locator('.lesson-list button').filter({hasText:'Funções circulares: seno e cosseno'}).click();await page.getByLabel('Suas anotações').fill('Revisar radianos no próximo estudo.');await page.getByLabel('Consigo explicar este assunto').check();
+ await page.getByRole('button',{name:'Voltar aos assuntos'}).click();await page.locator('.lesson-list button').filter({hasText:'Funções circulares: seno e cosseno'}).click();await expect(page.getByLabel('Suas anotações')).toHaveValue('Revisar radianos no próximo estudo.');
  await page.getByRole('link',{name:'Questões',exact:true}).click();await page.getByLabel('Matéria das questões').selectOption('FÍSICA');await page.locator('.options button').first().click();await expect(page.locator('.answer-feedback')).toBeVisible();page.once('dialog',dialog=>dialog.accept());await page.getByRole('button',{name:'Refazer seleção'}).click();await expect(page.locator('.answer-feedback')).toHaveCount(0);
  await page.getByRole('link',{name:'Flashcards',exact:true}).click();await page.getByRole('button',{name:'Revelar resposta',exact:true}).click();await expect(page.locator('.flashcard>span')).toHaveText('RESPOSTA');
  await page.getByRole('link',{name:'Biblioteca',exact:true}).click();await expect(page.locator('.resource-list>div')).toHaveCount(25);
@@ -22,7 +23,6 @@ test('mobile pages have no horizontal overflow',async({page})=>{await page.setVi
 test('demo cannot call AI endpoints even with a same-origin request',async({request,baseURL})=>{const origin=new URL(baseURL!).origin;for(const path of ['/api/chat','/api/essays/review']){const response=await request.post(path,{headers:{origin},data:{message:'teste'}});expect(response.status()).toBe(401);}});
 
 test('caderno preserva seis erros ao refazer e remove apenas dois acertos',async({page})=>{
- const catalog=JSON.parse(readFileSync('content/catalog.json','utf8'));
  const questions: number[]=catalog.quiz.slice(0,6).map((row:unknown[])=>Number(row[3]));
  const button=(name:string)=>page.getByRole('button',{name,exact:true});
  const options=page.locator('.options button');
@@ -56,8 +56,7 @@ test('caderno preserva seis erros ao refazer e remove apenas dois acertos',async
 });
 
 test('progresso anterior preserva a alternativa original e a correção',async({page})=>{
- const catalog=JSON.parse(readFileSync('content/catalog.json','utf8'));
- const lesson=catalog.lessons[14];
+ const lesson=catalog.lessons.find((item:{id:string})=>item.id==='aula-15');
  const original=catalog.quiz[0];
  await page.addInitScript(({id,answer})=>{
   localStorage.setItem('pem-v2-progress-demo',JSON.stringify({answers:{'trimestre-0':answer,['lesson-'+id]:0}}));
@@ -67,7 +66,7 @@ test('progresso anterior preserva a alternativa original e a correção',async({
  await expect(page.locator('.answer-feedback')).toContainText('Acertou');
  await page.goto('/demonstracao/materias');
  await page.getByRole('button',{name:/MATEMÁTICA|Matemática/}).click();
- await page.locator('.lesson-list button').first().click();
+ await page.locator('.lesson-list button').filter({hasText:'Funções circulares: seno e cosseno'}).click();
  await expect(page.locator('.options .wrong')).toContainText(lesson.options[0]);
  await expect(page.locator('.options .correct')).toContainText(lesson.options[lesson.answer]);
 });

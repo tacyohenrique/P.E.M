@@ -18,7 +18,7 @@ export function validateTutor(value:unknown,sources:Source[]){
 export const essayResult=z.object({summary:z.string().min(1).max(700),priorities:z.array(z.object({competency:z.number().int().min(1).max(5),evidence:z.string().min(1).max(350),suggestion:z.string().min(1).max(700)}).strict()).length(3)}).strict();
 export function validateEssay(value:unknown,text:string){
  const result=essayResult.parse(value);
- if(result.priorities.some(priority=>!text.includes(priority.evidence)))throw Error('O feedback contém um trecho que não está no texto.');
+ if(result.priorities.some(priority=>!priority.evidence.trim()||!priority.suggestion.trim()||!text.includes(priority.evidence)))throw Error('O feedback contém um trecho que não está no texto.');
  if(/(?:nota|pontua[cç][aã]o|score)\s*(?:final|total|estimada|de|:|é|seria|=)*\s*\d|\d\s*pontos/i.test(JSON.stringify(result)))throw Error('Pontuação não habilitada.');
  return {feedback:`${result.summary}\n\n${result.priorities.map((priority,index)=>`${index+1}. **Competência ${priority.competency}**\n\n> ${priority.evidence}\n\n${priority.suggestion}`).join('\n\n')}\n\nFeedback formativo; nenhuma nota foi atribuída. Referência: Cartilha do Participante Inep 2026.`};
 }
