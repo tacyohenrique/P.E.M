@@ -37,12 +37,12 @@ export async function conferir(page:Page,a:Auditoria,rotulo:string){
    if(el.classList.contains('skip-link')&&el!==document.activeElement)continue;
    const r=el.getBoundingClientRect();targets++;
    if(r.width>=24&&r.height>=24)continue;
-   const label=`${el.tagName.toLowerCase()} "${(el.textContent?.trim()||el.getAttribute('aria-label')||'controle').slice(0,40)}": ${r.width.toFixed(1)}x${r.height.toFixed(1)}px`;
+   const label=`${el.tagName.toLowerCase()} "${(el.textContent?.trim()||el.getAttribute('aria-label')||el.getAttribute('title')||'controle').slice(0,40)}": ${r.width.toFixed(1)}x${r.height.toFixed(1)}px`;
    if(el.tagName==='A'&&getComputedStyle(el).display==='inline'&&el.closest('p,li')&&el.parentElement?.textContent?.trim()!==el.textContent?.trim())inline.push(label);
    else issues.push(label);
   }
   const ax=await (window as Window & {axe:typeof axe}).axe.run(document,{runOnly:['color-contrast']});
-  return {texts,targets,inline,overflow:document.documentElement.scrollWidth>window.innerWidth,textFailures:[...textFailures],issues,contrast:ax.violations.flatMap(v=>v.nodes.map(n=>n.target.join(' '))),incomplete:ax.incomplete.flatMap(v=>v.nodes.map(n=>n.target.join(' ')))};
+  return {texts,targets,inline,overflow:document.documentElement.scrollWidth>window.innerWidth,textFailures:[...textFailures],issues,contrast:ax.violations.flatMap(v=>v.nodes.map(n=>n.target.join(' ')+' / '+n.any.map(check=>check.message).join('; '))),incomplete:ax.incomplete.flatMap(v=>v.nodes.map(n=>n.target.join(' ')))};
  });
  a.estados++;a.textos+=measures.texts;a.alvos+=measures.targets;
  expect(measures.texts,rotulo+' texto renderizado').toBeGreaterThan(0);

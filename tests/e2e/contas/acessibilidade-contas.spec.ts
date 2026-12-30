@@ -14,9 +14,10 @@ for(const width of [360,1280]){
   const login=await page.request.post('/api/login',{headers:{origin:baseURL!},data:{matricula:'9900001',senha,area:role==='admin'?'admin':'student'}});
   expect(login.status()).toBe(200);
   if(role==='admin'){
+   expect((await request.post(`${SERVICOS}/controle/admin`,{data:{matriculas:['9900007']}})).ok()).toBe(true);
    expect((await request.post('/api/recovery',{headers:{origin:baseURL!},data:{matricula:'9900007'}})).ok()).toBe(true);
    await abrir(page,'/admin');await expect(page.getByRole('heading',{name:'Acompanhar os acessos.'})).toBeVisible();await expect(page.locator('.resource-list>div').first()).toBeVisible();await conferir(page,a,'painel admin');
-   await page.getByLabel('Mostrar').selectOption('recuperar');await expect(page.locator('.resource-list>div').first()).toBeVisible();await conferir(page,a,'admin recuperação');
+   await page.getByLabel('Mostrar').selectOption('recuperar');await page.getByLabel('Buscar aluno').fill('9900007');await expect(page.locator('.resource-list>div')).toHaveCount(1);await expect(page.locator('.resource-list>div').first()).not.toContainText('Código válido');await conferir(page,a,'admin recuperação');
    await page.locator('.resource-list>div').first().getByRole('button').click();await expect(page.getByRole('region',{name:'Código individual gerado'})).toBeVisible();await conferir(page,a,'admin código fictício');
   }else{
    for(const route of ['/estudar',...areas.filter(area=>area!=='professor').map(area=>'/estudar/'+area)]){

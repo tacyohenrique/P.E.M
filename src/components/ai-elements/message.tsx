@@ -319,6 +319,23 @@ export type MessageResponseProps = ComponentProps<typeof Streamdown>;
 
 type Plugins = NonNullable<MessageResponseProps["plugins"]>;
 
+// Esses nomes alimentam os títulos acessíveis e os controles do Streamdown.
+const responseTranslations = {
+  copyTable: "Copiar tabela",
+  copyTableAsMarkdown: "Copiar tabela como Markdown",
+  copyTableAsCsv: "Copiar tabela como CSV",
+  copyTableAsTsv: "Copiar tabela como TSV",
+  downloadTable: "Baixar tabela",
+  downloadTableAsCsv: "Baixar tabela como CSV",
+  downloadTableAsMarkdown: "Baixar tabela como Markdown",
+  viewFullscreen: "Abrir em tela cheia",
+  exitFullscreen: "Sair da tela cheia",
+  close: "Fechar",
+  copied: "Copiado",
+  copyCode: "Copiar código",
+  downloadFile: "Baixar arquivo",
+} satisfies NonNullable<MessageResponseProps["translations"]>;
+
 // Fórmula, diagrama e código colorido pesam muito: cada um só é baixado quando o texto tem um.
 const loaders: [RegExp, () => Promise<Plugins>][] = [
   [/\$\$|\\\(|\\\[/, async () => ({ math: (await import("@streamdown/math")).math })],
@@ -353,6 +370,7 @@ export const MessageResponse = memo(
           className
         )}
         plugins={plugins}
+        translations={responseTranslations}
         {...props}
       >
         {children}

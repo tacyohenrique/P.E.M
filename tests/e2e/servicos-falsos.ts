@@ -72,6 +72,16 @@ createServer(async(req,res)=>{
  try{
   let raw='';for await(const chunk of req)raw+=chunk;const body=raw?JSON.parse(raw):undefined;
   if(path==='/controle'){if(req.method==='POST'){groq={modo:'normal',texto:'Resposta de teste.',atraso:0,...body};pedidos=[];tables.rate_limits=[];}return send(200,{pedidos});}
+  if(path==='/controle/admin'&&req.method==='POST'){
+   // Cada cenário de administração começa sem código/pedido emitido por outro teste.
+   // Apenas os dois cadastros fictícios usados pelos testes de recuperação.
+   const matriculas=body?.matriculas;
+   if(!Array.isArray(matriculas)||!matriculas.length||matriculas.some(value=>!['9900001','9900007'].includes(value)))return send(400,{ok:false});
+   const alvos=new Set(matriculas.map(value=>hash(value)));
+   for(const row of tables.roster)if(alvos.has(String(row.identifier)))Object.assign(row,{code_hash:null,code_expires_at:null,code_consumed_at:null});
+   tables.reset_requests=tables.reset_requests.filter(row=>!alvos.has(String(row.identifier)));
+   return send(200,{ok:true});
+  }
   if(path==='/controle/turma'&&req.method==='POST'){
    // Somente a matrícula sintética de sessão. Nunca recebe dados reais.
    if(body?.matricula!=='9900002'||typeof body.bloqueada!=='boolean')return send(400,{ok:false});

@@ -77,7 +77,7 @@ for(const width of [390,1280]){
    const close=card.getByRole('button',{name:'Fechar vídeo'});
    await close.click();
    await expect(page.locator('.video-grid iframe')).toHaveCount(0);
-   await expect.poll(()=>card.getByRole('button',{name:'▶ Assistir'}).evaluate(e=>Math.abs(e.getBoundingClientRect().top-previous))).toBeLessThan(3);
+   await expect.poll(()=>card.getByRole('button',{name:'▶ Assistir'}).evaluate((e,previousTop)=>Math.abs(e.getBoundingClientRect().top-previousTop),previous)).toBeLessThan(3);
   }
  });
 }
