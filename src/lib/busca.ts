@@ -23,7 +23,14 @@ export function criarBusca(materiais:Material[]){
  };
 }
 /** Só as fontes que a resposta citou, com o mesmo número que aparece no texto. */
+function referencias(texto:string){
+ return new Set([...texto.matchAll(/\[(\d+(?:\s*,\s*\d+)*)\]/g)].flatMap(m=>m[1].split(',').map(Number)));
+}
+export function referenciasValidas(texto:string,fontes:Material[]){
+ const numeros=referencias(texto);
+ return numeros.size>0&&[...numeros].every(n=>n>0&&n<=fontes.length);
+}
 export function citadas(texto:string,fontes:Material[]){
- const numeros=new Set([...texto.matchAll(/\[(\d{1,2}(?:\s*,\s*\d{1,2})*)\]/g)].flatMap(m=>m[1].split(',').map(Number)));
+ const numeros=referencias(texto);
  return fontes.map((f,i)=>({number:i+1,title:`${f.title} · ${f.subject}`})).filter(f=>numeros.has(f.number));
 }
