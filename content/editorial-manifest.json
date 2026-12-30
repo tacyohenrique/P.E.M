@@ -9,8 +9,8 @@
       "pedagogicalReviewed": false,
       "permissions": {
         "link": {
-          "approved": false,
-          "evidence": null
+          "approved": true,
+          "evidence": "Autorização do responsável em 30/12/2026 para link do material didático. Acesso anônimo HTTP 200 e SHA-256 do PDF conferido com o exemplar aprovado; registro detalhado privado."
         },
         "download": {
           "approved": false,
@@ -20,7 +20,8 @@
           "approved": false,
           "evidence": null
         }
-      }
+      },
+      "href": "https://drive.google.com/file/d/1LpvG79uPIKzb_DpxOeFLpEahBYpWrYTR/view"
     },
     {
       "id": "clarice-teatro",
@@ -30,8 +31,8 @@
       "pedagogicalReviewed": false,
       "permissions": {
         "link": {
-          "approved": false,
-          "evidence": null
+          "approved": true,
+          "evidence": "Autorização do responsável em 30/12/2026 para link do material didático. Acesso anônimo HTTP 200 e SHA-256 do PDF conferido com o exemplar aprovado; registro detalhado privado."
         },
         "download": {
           "approved": false,
@@ -41,7 +42,8 @@
           "approved": false,
           "evidence": null
         }
-      }
+      },
+      "href": "https://drive.google.com/file/d/1fvslVK6KV9pn2KgQrBRcyC_q2t8fD0Mm/view"
     },
     {
       "id": "futebol-2026",
@@ -51,8 +53,8 @@
       "pedagogicalReviewed": false,
       "permissions": {
         "link": {
-          "approved": false,
-          "evidence": null
+          "approved": true,
+          "evidence": "Autorização do responsável em 30/12/2026 para link do material didático. Acesso anônimo HTTP 200 e SHA-256 do PDF conferido com o exemplar aprovado; registro detalhado privado."
         },
         "download": {
           "approved": false,
@@ -62,7 +64,8 @@
           "approved": false,
           "evidence": null
         }
-      }
+      },
+      "href": "https://drive.google.com/file/d/1UBC2SMoqKIUK9H4jb6U70ennB5LKNOwy/view"
     },
     {
       "id": "guia-professor",
@@ -89,13 +92,13 @@
     {
       "id": "revolucao-russa",
       "folder": "acervo",
-      "title": "História – Revolução Russa",
-      "kind": "img",
+      "title": "História – Revolução Russa (recorte: contexto e causas)",
+      "kind": "pdf",
       "pedagogicalReviewed": false,
       "permissions": {
         "link": {
-          "approved": false,
-          "evidence": null
+          "approved": true,
+          "evidence": "Autorização do responsável em 30/12/2026 para link do material didático. Acesso anônimo HTTP 200 e SHA-256 do PDF conferido com o exemplar aprovado; registro detalhado privado."
         },
         "download": {
           "approved": false,
@@ -105,18 +108,19 @@
           "approved": false,
           "evidence": null
         }
-      }
+      },
+      "href": "https://drive.google.com/file/d/1y_vlFbrEoybCe-mnHf3-vup6xjvoYd-L/view"
     },
     {
       "id": "reported-speech",
       "folder": "acervo",
       "title": "Inglês – Reported speech",
-      "kind": "img",
+      "kind": "pdf",
       "pedagogicalReviewed": false,
       "permissions": {
         "link": {
-          "approved": false,
-          "evidence": null
+          "approved": true,
+          "evidence": "Autorização do responsável em 30/12/2026 para link do material didático. Acesso anônimo HTTP 200 e SHA-256 do PDF conferido com o exemplar aprovado; registro detalhado privado."
         },
         "download": {
           "approved": false,
@@ -126,18 +130,19 @@
           "approved": false,
           "evidence": null
         }
-      }
+      },
+      "href": "https://drive.google.com/file/d/1ozfpbXVV-8NAFNFM0b53JYowsetJZhsS/view"
     },
     {
       "id": "direct-speech",
       "folder": "acervo",
       "title": "Inglês – Direct speech",
-      "kind": "img",
+      "kind": "pdf",
       "pedagogicalReviewed": false,
       "permissions": {
         "link": {
-          "approved": false,
-          "evidence": null
+          "approved": true,
+          "evidence": "Autorização do responsável em 30/12/2026 para link do material didático. Acesso anônimo HTTP 200 e SHA-256 do PDF conferido com o exemplar aprovado; registro detalhado privado."
         },
         "download": {
           "approved": false,
@@ -147,18 +152,19 @@
           "approved": false,
           "evidence": null
         }
-      }
+      },
+      "href": "https://drive.google.com/file/d/1QN7kGsbob3A2EFtIdxO-rMKrm9jonrDG/view"
     },
     {
       "id": "mutacoes",
       "folder": "acervo",
       "title": "Biologia – Mutações",
-      "kind": "img",
+      "kind": "pdf",
       "pedagogicalReviewed": false,
       "permissions": {
         "link": {
-          "approved": false,
-          "evidence": null
+          "approved": true,
+          "evidence": "Autorização do responsável em 30/12/2026 para link do material didático. Acesso anônimo HTTP 200 e SHA-256 do PDF conferido com o exemplar aprovado; registro detalhado privado."
         },
         "download": {
           "approved": false,
@@ -168,18 +174,19 @@
           "approved": false,
           "evidence": null
         }
-      }
+      },
+      "href": "https://drive.google.com/file/d/1s-P79P28bD05a8UePaEj8TKOyig1RfN4/view"
     },
     {
       "id": "mutacoes-causas",
       "folder": "acervo",
       "title": "Biologia – Mutações: causas",
-      "kind": "img",
+      "kind": "pdf",
       "pedagogicalReviewed": false,
       "permissions": {
         "link": {
-          "approved": false,
-          "evidence": null
+          "approved": true,
+          "evidence": "Autorização do responsável em 30/12/2026 para link do material didático. Acesso anônimo HTTP 200 e SHA-256 do PDF conferido com o exemplar aprovado; registro detalhado privado."
         },
         "download": {
           "approved": false,
@@ -189,7 +196,8 @@
           "approved": false,
           "evidence": null
         }
-      }
+      },
+      "href": "https://drive.google.com/file/d/1Q0fr3uhgKEeCr-DRH7eb4yP7LzNM08l6/view"
     }
   ]
 }

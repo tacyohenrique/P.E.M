@@ -10,6 +10,13 @@ test('a página de privacidade abre pelo login, pelo menu e pela IA',async({page
 
 test('PEM-055: distingue estudos locais, armazenamento opcional, fornecedores e pedido de exclusão',async({page})=>{
  await page.goto('/privacidade');
+ await expect(page).toHaveTitle('Privacidade · P.E.M');
+ await expect(page.getByText(/o Supabase é o serviço de autenticação/)).toBeVisible();
+ await expect(page.getByText(/o identificador técnico da conta, o primeiro nome/)).toBeVisible();
+ await expect(page.getByText(/Esse cookie não contém matrícula, data de nascimento nem senha/)).toBeVisible();
+ await expect(page.getByText(/Não há prazo automático de exclusão divulgado para a conta, o perfil e os registros de recuperação/)).toBeVisible();
+ await expect(page.getByText(/Na demonstração, sair não apaga os estudos do navegador/)).toBeVisible();
+ await expect(page.getByText(/Essa opção não apaga o que já foi sincronizado nem as cópias em outros aparelhos/)).toBeVisible();
  await expect(page.getByText(/somente quando a sincronização estiver habilitada/)).toBeVisible();
  await expect(page.getByText(/A prática sem internet fica separada neste aparelho/)).toBeVisible();
  await expect(page.getByRole('link',{name:'política de dados da Groq'})).toBeVisible();

@@ -15,10 +15,16 @@ export function approvedEditorialChunks(chunks:EditorialChunk[],resources:Source
  });
 }
 // As aulas autorais já publicadas no catálogo são a base disponível. Nenhum PDF ou chunk legado é empacotado.
+const aulasPublicas=lessons.map(l=>({title:l.title,subject:l.subject,text:[...l.text,l.example,l.trap].join(' ').slice(0,2000)}));
+/** Acesso visitante nunca inclui chunks de turma, mesmo quando autorizados para alunos. */
+export const buscarMaterialPublico=criarBusca(aulasPublicas);
 export function criarBuscaEditorial(chunks:EditorialChunk[]=[],resources:Source[]=manifest.resources){
- return criarBusca([
-  ...lessons.map(l=>({title:l.title,subject:l.subject,text:[...l.text,l.example,l.trap].join(' ').slice(0,2000)})),
-  ...approvedEditorialChunks(chunks,resources),
- ]);
+ const trechos=approvedEditorialChunks(chunks,resources);
+ return trechos.length?criarBusca([...aulasPublicas,...trechos]):buscarMaterialPublico;
 }
 export const buscarMaterial=criarBuscaEditorial();
+
+/** O público usa somente o catálogo público, inclusive quando o navegador tem sessão de aluno. */
+export function fontesDaIa(pergunta:string,publico:boolean,buscaAluno=buscarMaterial){
+ return (publico?buscarMaterialPublico:buscaAluno)(pergunta);
+}
