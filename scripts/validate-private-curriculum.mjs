@@ -29,7 +29,7 @@ export function validatePrivateCurriculum(map){
   if(doc.assadProgress){
    indirect++;
    const link=doc.assadProgress;
-   assert.ok(label(link.title)&&label(link.source)&&integer(link.page)&&['same_topic','broader_topic','proposed_from_pdf_title'].includes(link.matchType),'Referência complementar sem evidência');
+   assert.ok(label(link.title)&&label(link.source)&&integer(link.page)&&['exact','same_topic','broader_topic','proposed_from_pdf_title'].includes(link.matchType),'Referência complementar sem evidência');
   }
   if(doc.supplemental){
    supplemental++;

@@ -49,12 +49,23 @@ export async function conferir(page:Page,a:Auditoria,rotulo:string){
  if(measures.overflow)a.falhas.push(rotulo+' rolagem horizontal do documento');
  a.falhas.push(...measures.textFailures.map(x=>rotulo+' fonte '+x),...measures.issues.map(x=>rotulo+' toque '+x),...measures.contrast.map(x=>rotulo+' contraste '+x));
  a.avisos.push(...measures.inline.map(x=>rotulo+' toque inline (exceção a revisar) '+x),...measures.incomplete.map(x=>rotulo+' contraste inconclusivo '+x));
- // Probe sequential keyboard focus without pretending to be a physical screen-reader test.
- const tabbables=await page.evaluate(()=>Array.from(document.querySelectorAll<HTMLElement>('a[href],button,input,select,textarea,[tabindex]')).filter(el=>el.tabIndex>=0&&!el.matches(':disabled')&&!el.closest('[inert],[hidden],[aria-hidden="true"]')&&getComputedStyle(el).visibility==='visible'&&el.getBoundingClientRect().width>0).length);
- for(let i=0;i<Math.min(tabbables,3);i++){
+ // Start at the first naturally tabbable element rather than wherever a previous click left focus.
+ // No tabindex or disabled/inert state changes: the remainder of the probe uses real Tab presses.
+ const first=await page.evaluate(()=>{
+  const candidates=Array.from(document.querySelectorAll<HTMLElement>('a[href],button,input,select,textarea,[tabindex]')).filter(el=>{
+   const r=el.getBoundingClientRect(),style=getComputedStyle(el);
+   return el.tabIndex>=0&&!el.matches(':disabled')&&!el.closest('[inert],[hidden],[aria-hidden="true"]')&&style.visibility==='visible'&&style.display!=='none'&&r.width>0&&r.height>0;
+  });
+  // Positive tabindex precedes normal document order, per the browser's tab sequence.
+  candidates.sort((a,b)=>(a.tabIndex||Number.MAX_SAFE_INTEGER)-(b.tabIndex||Number.MAX_SAFE_INTEGER));
+  const el=candidates[0];el?.focus();
+  return {count:candidates.length,focused:!!el&&document.activeElement===el};
+ });
+ if(!first.focused)a.falhas.push(rotulo+' tab: primeiro controle não recebe foco');
+ for(let i=0;i<Math.min(Math.max(first.count-1,0),3);i++){
   await page.keyboard.press('Tab');
   const focus=await page.evaluate(()=>{const el=document.activeElement;if(!el||el===document.body)return {ok:false,tag:'body'};const r=el.getBoundingClientRect(),s=getComputedStyle(el);return {ok:!el.closest('[hidden],[aria-hidden="true"],[inert]')&&s.visibility==='visible'&&s.display!=='none'&&r.width>0&&r.height>0,tag:el.tagName.toLowerCase()};});
-  if(!focus.ok){if(focus.tag==='body')a.avisos.push(rotulo+' tab saiu da página; revisar ordem');else a.falhas.push(rotulo+' tab: '+focus.tag+' invisível/inativo');}
+  if(!focus.ok)a.falhas.push(rotulo+' tab: '+focus.tag+' invisível/inativo antes do fim da sonda');
  }
 }
 

@@ -41,8 +41,15 @@ const privateFixture={
  summary:{courseGroups:1,documents:3,matchedDocuments:1,unmatchedDocuments:2,assadProgressDocumentLinks:1,supplementalLinks:1,withoutTopic:0}
 };
 assert.equal(validatePrivateCurriculum(privateFixture).approval,'pending');
+// Os quatro tipos são produzidos pelo gerador, inclusive a correspondência exata de tópicos.
+for(const matchType of ['exact','same_topic','broader_topic','proposed_from_pdf_title']){
+ const sample=structuredClone(privateFixture);
+ sample.documents[1].assadProgress.matchType=matchType;
+ assert.equal(validatePrivateCurriculum(sample).assadProgressDocumentLinks,1);
+}
 for(const [change,message] of [
  [m=>{m.documents[1].assadProgress.page=0;},/sem evidência/],
+ [m=>{m.documents[1].assadProgress.matchType='unsupported';},/sem evidência/],
  [m=>{m.documents[2].supplemental.approval='approved';},/aprovação não comprovada/],
  [m=>{m.documents[0].publication='public';},/Publicação não autorizada/],
  [m=>{m.groups[0].studyOrder.position=0;},/Ordem de estudo/],
