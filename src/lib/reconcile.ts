@@ -14,6 +14,8 @@ export function reconcile(local:Progress,remote:Progress,base?:Progress){
    else if(old)delete target[id];
   }
  }
+ merged.simulado={...remote.simulado};
+ combine(merged.simulado,local.simulado??{},remote.simulado??{},base?.simulado);
  combine(merged.read,local.read,remote.read,base?.read);
  combine(merged.answers,local.answers,remote.answers,base?.answers);
  combine(merged.materials,local.materials,remote.materials,base?.materials);
