@@ -13,8 +13,7 @@ const faltando=(paths)=>paths.filter(path=>{
  const file=`public${path}`;
  return !existsSync(file)||!statSync(file).isFile()||statSync(file).size===0;
 });
-export function checkAssets(){
- const paths=citados();
+export function checkAssets(paths=citados()){
  assert.ok(paths.includes('/monarcas.webp'));
  assert.deepEqual(faltando(paths),[],'Arquivos locais citados e ausentes');
 }

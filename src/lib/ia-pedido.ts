@@ -22,3 +22,13 @@ export function lerPedido(value:unknown):{pedido:Pedido}|{erro:string}{
  const result=pedido.safeParse(value);if(result.success)return {pedido:result.data};
  const issue=result.error.issues[0];return {erro:issue.path[0]==='mode'||!issue.path.length?'Escolha tutor, cronograma ou questões.':issue.message};
 }
+
+/** Prazo calculado no servidor pelo calendário de Brasília, sem depender da interpretação do modelo. */
+export function contextoPrazo(data:string|undefined,hoje=hojeEmBrasilia()){
+ if(!data)return 'Data da prova: não informada (assuma 8 semanas; deixe esta suposição explícita).';
+ const dias=Math.max(0,Math.round((Date.parse(data)-Date.parse(hoje))/86400000));
+ const semanas=Math.ceil(dias/7);
+ const janela=dias===0?'A prova é hoje: sugira apenas revisão breve antes da prova, sem criar semanas futuras.':
+  `Prazo disponível: ${dias} dia(s) até a prova, distribuído em ${semanas} semana(s) (a última pode ser parcial).`;
+ return `Hoje (calendário de Brasília): ${hoje}\nData da prova: ${data}\n${janela}\nO cronograma deve terminar até a data da prova. Não inclua tarefas posteriores; em prazos longos, agrupe semanas consecutivas deixando claros seus intervalos.`;
+}

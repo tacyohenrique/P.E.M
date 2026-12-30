@@ -21,16 +21,19 @@ Abra http://localhost:4180/demonstracao ou selecione **Explorar demonstração**
 
 Use `.env.local` fora do Git. Consulte `.env.example` para os nomes. Mantenha credenciais no servidor.
 
-- A demonstração guarda o progresso neste navegador. Com `PEM_TURMA_STORAGE=true`, a turma sincroniza progresso e redações no Supabase. Sem essa opção, a cópia da turma fica local. A turma usa matrícula e nascimento com `ETE_DATABASE_URL` (somente leitura, TLS verificado) e `PEM_SESSION_SECRET` para assinar sessões.
-- Quando a integração da turma está ausente, o acesso individual usa matrícula e senha. A conta de aluno sincroniza progresso e anotações com o Supabase. Em conflito, exporte a cópia local antes de reconciliar.
+- A demonstração não exige conta e guarda o progresso neste navegador.
+- O aluno da turma usa matrícula e nascimento pela integração ETE com `ETE_DATABASE_URL` (usuário somente leitura, TLS verificado) e `PEM_SESSION_SECRET` para assinar as sessões. Sem a sincronização da turma, o progresso fica local. A opção `PEM_TURMA_STORAGE` só deve ser ativada depois de aplicar e verificar a migração de tabelas da turma no banco do P.E.M.; não grava no banco da ETE.
+- O aluno com conta pessoal ativada usa matrícula e senha pessoal. Sua conta sincroniza progresso, perfil e redações no Supabase. Em conflito, exporte a cópia local antes de reconciliar.
 - Contas individuais e administração usam `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` e `IDENTITY_HMAC_KEY`. Administradores usam a área própria e precisam de ativação.
-- `LEGACY_AUTH_ENABLED` controla o acesso legado. `GROQ_API_KEY`, `GROQ_MODEL` e `AI_TUTOR_ENABLED` configuram a IA Monarcas. `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` e `AI_ESSAY_ENABLED` atendem à avaliação de redação. Mantenha a IA desativada até concluir a avaliação de qualidade.
+- `LEGACY_AUTH_ENABLED` controla o acesso legado; a transição/importação de dados antigos exige vínculo verificável e não deve ser encerrada sem confirmar que ninguém depende do fluxo anterior. `GROQ_API_KEY`, `GROQ_MODEL` e `AI_TUTOR_ENABLED` configuram a IA Monarcas; `AI_DAILY_LIMIT` controla a cota diária. `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` e `AI_ESSAY_ENABLED` atendem à avaliação de redação. Mantenha a IA desativada até concluir a avaliação de qualidade.
 
 ## Disponibilidade da IA
 
 A decisão do PEM-019 é aguardar o teste de qualidade. Mantenha `AI_TUTOR_ENABLED=false`, `AI_ESSAY_ENABLED=false` e `AI_SCORES_ENABLED=false` na publicação. O PR #7 trouxe a integração do tutor. O servidor exige ativação explícita e chave do provedor.
 
 Antes de habilitar o tutor, confira as fontes autorizadas, as respostas sem base e as cotas no ambiente de teste. O tutor aceita alunos da turma ou com conta pessoal de aluno. O feedback de redação exige conta pessoal e validação própria. A pontuação fica desativada até avaliação de qualidade.
+
+Visitantes não chamam o provedor nem consomem cota. O tutor tem cota de 25 pedidos por conta a cada 10 minutos, teto de 200 por rede a cada 10 minutos e teto diário do projeto definido por `AI_DAILY_LIMIT` (padrão: 900). Em produção, a IA deve recusar pedidos quando o contador persistente do Supabase estiver indisponível ou o teto diário for inválido. Testes sintéticos não autorizam ativação. O piloto autorizado deve avaliar a rota Groq `/api/ia` atualmente usada no tutor; a rota Cloudflare legada `/api/chat` usa uma reserva separada e compartilha `AI_TUTOR_ENABLED`; isole credenciais e ambiente no piloto. Os limites do Groq contam pedidos lógicos, não cada tentativa de provedor.
 
 ## Testar e publicar
 
@@ -42,14 +45,16 @@ npm run typecheck
 npm run check:content
 npm run check:curriculum
 npm test
+python -m unittest discover -s tests -p 'test_*.py'
+npm audit --audit-level=high
 npm run build
 npx playwright install chromium
-npm run test:e2e
+CI=true npm run test:e2e
 ```
 
-O [CI](docs/CI.md) também executa testes Python e auditoria. Testes com contas reais exigem ambiente controlado e autorização explícita.
+O [CI](docs/CI.md) usa Node.js 22 e Python 3.12. No Linux, os navegadores podem exigir dependências do sistema (`npx playwright install --with-deps chromium`). A execução com `CI=true` inicia servidores locais de demonstração e serviços fictícios; no PowerShell, use `$env:CI='true'` antes do comando de testes. Testes com contas reais e provedores externos exigem ambiente controlado e autorização explícita; não são substituídos por uma suíte simulada.
 
-Abra um PR para `main`, confira a prévia da Vercel e aguarde o job `quality`. Após aprovação, o merge publica no projeto existente com preset Next.js e Node 22. Confira a demonstração e o login no domínio oficial. Em regressão, restaure o último deployment validado na Vercel.
+Abra um PR para `main`, confira a prévia da Vercel e aguarde o job `quality`. Após aprovação e decisão de publicação, use o projeto existente com preset Next.js e Node 22. Confira a demonstração, o login autorizado e a prévia de compartilhamento no domínio oficial. Em regressão, restaure o último deployment validado na Vercel.
 
 Veja [estado atual](docs/STATUS.md), [checkpoint](CHECKPOINT.md) e [guia do professor](docs/GUIA-PROFESSOR.txt).
 
@@ -57,8 +62,13 @@ Veja [estado atual](docs/STATUS.md), [checkpoint](CHECKPOINT.md) e [guia do prof
 
 - 58 explicações em 12 disciplinas, com exemplos e exercícios.
 - 52 questões autorais por matéria e 61 flashcards.
-- 25 materiais de monitoria com seus links originais.
+- 25 registros de materiais de monitoria; visibilidade sujeita à autorização individual.
 - ENEM: 9 etapas de fundamentos, 29 links de videoaulas de Pedro Assaad e 55 questões selecionadas do caderno fornecido pela turma, com resoluções do portal.
+
+## Calendário e acervo
+
+O [Inep](https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enem/resultados-do-enem-serao-divulgados-em-18-de-janeiro) informa o resultado do ENEM 2026 em 18/01/2027. As datas das provas de 2027 ficam em aberto até o edital. Os materiais da Ordem da Fênix 2026.3 só podem ser disponibilizados quando a fonte e a autorização forem verificadas; a presença de uma pasta no Drive não garante acesso público a todos os arquivos.
+
 ## Validação do mapa curricular · P16 (#5)
 
 Após `npm ci`, execute `npm run check:curriculum` com Node.js 22. A amostra sintética tem um grupo, um documento vinculado e um pendente. O teste também rejeita duplicatas, identificadores vazios, referências inválidas e totais divergentes. Só os totais aparecem na saída. Os originais ficam fora do Git e a revisão pedagógica de P16 segue aberta.

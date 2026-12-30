@@ -50,11 +50,22 @@ export async function loginAttempt(area:'student'|'admin',matricula:string,ip:st
 // e o projeto tem um teto por dia, porque a chave da IA é uma só e a cota gratuita acaba.
 const IA_JANELA=10*60;
 export const IA_POR_PESSOA=25;
-const IA_POR_REDE=200,iaPorDia=()=>Number(process.env.AI_DAILY_LIMIT)||900;
+const IA_POR_REDE=200;
+function iaPorDia(){
+ const valor=process.env.AI_DAILY_LIMIT?.trim();
+ const limite=valor?Number(valor):900;
+ // O RPC recebe um inteiro PostgreSQL. Configuração inválida não deve liberar pedidos.
+ if(!Number.isInteger(limite)||limite<1||limite>2147483647)throw Error('Teto diário da IA inválido.');
+ return limite;
+}
 export async function cotaDaIa(pessoa:string,ip:string,dia:string):Promise<{status:number;error:string}|null>{
+ // As funções públicas podem rodar em várias instâncias. Sem contador persistente não chame o provedor.
+ // A memória existe apenas para desenvolvimento e testes isolados.
+ if(process.env.NODE_ENV==='production'&&!useDb())throw Error('Banco do contador da IA indisponível.');
+ const limiteDiario=iaPorDia();
  const cheio=async(scope:string,key:string,max:number,seconds:number)=>{const state=await hit(scope,key,max,seconds);if(state==='down')throw Error('Contador indisponível.');return state==='full';};
  if(await cheio('ia:pessoa',pessoa,IA_POR_PESSOA,IA_JANELA))return {status:429,error:`Você usou os ${IA_POR_PESSOA} pedidos dos últimos 10 minutos. Espere um pouco e continue.`};
  if(await cheio('ia:rede',ip,IA_POR_REDE,IA_JANELA))return {status:429,error:'Muita gente usando a IA nesta rede agora. Tente em alguns minutos.'};
- if(await cheio('ia:dia',dia,iaPorDia(),24*60*60))return {status:429,error:'A cota de hoje da IA acabou. Ela volta amanhã; as aulas e questões continuam abertas.'};
+ if(await cheio('ia:dia',dia,limiteDiario,24*60*60))return {status:429,error:'A cota de hoje da IA acabou. Ela volta amanhã; as aulas e questões continuam abertas.'};
  return null;
 }

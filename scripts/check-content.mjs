@@ -1,5 +1,7 @@
 import {checkAssets} from './check-assets.mjs';
+import {checkEditorial} from './check-editorial.mjs';
 checkAssets();
+console.log('Acervo editorial:',checkEditorial());
 import fs from 'node:fs';
 import {optionOrder} from '../src/lib/answer-order.mjs';
 import assert from 'node:assert/strict';

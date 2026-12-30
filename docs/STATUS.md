@@ -1,8 +1,13 @@
-# Estado em 29/12/2026
+# Referência de 30/12/2026
 
-A referência é a [main](https://github.com/tacyohenrique/P.E.M/tree/main) do portal Next.js. O README descreve instalação, acesso e publicação. A demonstração dispensa credenciais. O acesso da turma usa a ETE em leitura, com progresso local. Contas individuais sincronizam pelo Supabase.
+Base de revisão: [main c79717f](https://github.com/tacyohenrique/P.E.M/commit/c79717fec55f275b75ac87e5ce96a89df811c2fe), após PR #43. O workflow [PEM quality da main](https://github.com/tacyohenrique/P.E.M/actions/runs/52831735239) passou na referência; a CI não comprova permissões de arquivos, configuração do ambiente, contas reais, qualidade da IA ou aceite pedagógico.
 
-PEM-044 e PEM-045 integrados nos PRs #17 e #18. PEM-046, PEM-047 e PEM-052 em revisão nos PRs #19, #20 e #21. O Trello registra os responsáveis e os critérios de cada cartão. Abaixo fica o histórico de setembro.
+- Demonstração sem credenciais. Turma ETE em leitura com TLS; armazenamento local até migração e ativação verificadas da sincronização no banco do P.E.M. Contas pessoais ativadas sincronizam no Supabase.
+- PEM-019: manter IA desligada até validação de qualidade. A remoção do login legado exige confirmação de dependentes e prazo de transição.
+- Cartões PEM-056/059/017: instruções PT/EN alinhadas ao código, metadados de compartilhamento e página 404 em português, calendário do ENEM 2026 (resultado 18/01/2027; prova de 2027 sem data confirmada). A pasta 2026.3 existe, mas acesso anônimo e autorização individual, percurso publicado e prévia real do WhatsApp exigem validação.
+- Mapa curricular e OCR permanecem privados; a integração técnica não representa aceite pedagógico nem licença de publicação. Verifique o Trello original antes de alterar o estado de cartões.
+
+As seções abaixo são histórico, não confirmação do estado atual de produção.
 
 # Estado atual — 24/09/2026
 ## Corte confirmado — 24/09/2026 às 09:51 (Brasília)
