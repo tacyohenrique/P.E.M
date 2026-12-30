@@ -58,6 +58,7 @@ async function measure(origin) {
     assert.ok(initial.length > 0 && decoded.every(bytes => bytes > 0), 'No scripts captured');
     await page.goto(new URL('/demonstracao/acervo', url), { waitUntil: 'networkidle' });
     await page.getByRole('heading', { name: 'Acervo organizado.' }).waitFor();
+    await page.waitForLoadState('networkidle');
     const extra = [...bodies.keys()].filter(name => !initial.includes(name));
     const extraBody = await Promise.all(extra.map(key => bodies.get(key)));
     return {route:path, chunks:initial.length, decodedBodyBytes:decoded.reduce((n,b)=>n+b,0), encodedBodyBytes:measured?sizes.reduce((n,s)=>n+s.encoded,0):null, cache:'fresh context; service worker blocked', additionalAcervoChunks:extra.length, additionalAcervoDecodedBytes:extraBody.reduce((n,b)=>n+b,0), timingEncodingsMeasured:measured};
@@ -68,5 +69,5 @@ try {
   for(const origin of origins) results.push(await (staticMode?measureStatic(origin):measure(origin)));
   const method=staticMode?'Static same-origin script/preload references in local production HTML; decoded bytes plus gzip estimate (lower bound, not live browser measurement)':'same-origin browser script response bodies; ResourceTiming encoded HTTP bodies; Chromium 390×844, fresh context, production server required';
   const [reference,candidate] = results;
-  console.log(JSON.stringify({method,reference,candidate:candidate??null,delta:candidate?{decodedBodyBytes:candidate.decodedBodyBytes-reference.decodedBodyBytes,encodedBodyBytes:candidate.encodedBodyBytes!==null&&reference.encodedBodyBytes!==null?candidate.encodedBodyBytes-reference.encodedBodyBytes:null}:null},null,2));
+  console.log(JSON.stringify({method,browserVersion:browser?.version()??null,viewport:staticMode?null:{width:390,height:844},reference,candidate:candidate??null,delta:candidate?{decodedBodyBytes:candidate.decodedBodyBytes-reference.decodedBodyBytes,encodedBodyBytes:candidate.encodedBodyBytes!==null&&reference.encodedBodyBytes!==null?candidate.encodedBodyBytes-reference.encodedBodyBytes:null}:null},null,2));
 } finally { await browser?.close(); }

@@ -33,6 +33,26 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      - name: Guardar capturas sintéticas do contraste
+        uses: actions/upload-artifact@v4
+        with:
+          name: pem-065-visual
+          path: test-results/**/contraste-*.png
+          if-no-files-found: error
+          retention-days: 5
+      - name: PEM-051 comparação Chromium entre base do PR e candidato
+        if: github.event_name == 'pull_request'
+        env:
+          PEM_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: bash scripts/compare-initial-js-ci.sh "$PEM_BASE_SHA"
+      - name: Guardar medição comparável
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pem-051-comparison
+          path: test-results/pem-051-comparison.json
+          if-no-files-found: error
+          retention-days: 5
       - name: Validar revogação de sessão com armazenamento fictício habilitado
         run: npm run test:e2e -- --project=contas tests/e2e/contas/turma-sessao.spec.ts
         env:
