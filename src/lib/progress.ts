@@ -1,6 +1,7 @@
 import {parseReviews,type Review} from './flashcards';
 export type Position={subject:string;topic:string;index:number;errorsOnly:boolean};
-export type Progress = {reviews?:Record<string,Review>;positions?:Record<string,Position>;read:Record<string,boolean>;notes:Record<string,string>;answers:Record<string,number>;pendingErrors?:Record<string,boolean>;lastLesson?:string;materials:Record<string,boolean>};
+import {lerSimulado,type Prova} from './simulado';
+export type Progress = {simulado?:Record<string,Prova>;reviews?:Record<string,Review>;positions?:Record<string,Position>;read:Record<string,boolean>;notes:Record<string,string>;answers:Record<string,number>;pendingErrors?:Record<string,boolean>;lastLesson?:string;materials:Record<string,boolean>};
 export const emptyProgress:Progress={read:{},notes:{},answers:{},materials:{}};
 /** AAAA-MM-DD no horário de Brasília, que não é o do servidor. */
 export const hojeEmBrasilia=(now=new Date())=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
@@ -18,5 +19,5 @@ export function parseProgress(value:unknown):Progress{
   if(item&&typeof item.subject==='string'&&typeof item.topic==='string'&&Number.isSafeInteger(item.index)&&item.index>=0&&typeof item.errorsOnly==='boolean')
    positions[key]={subject:item.subject,topic:item.topic,index:item.index,errorsOnly:item.errorsOnly};
  }
- return {reviews:parseReviews(x.reviews),positions,read:record<boolean>(x.read,'boolean'),notes:record<string>(x.notes,'string'),answers:record<number>(x.answers,'number'),pendingErrors:record<boolean>(x.pendingErrors,'boolean'),materials:record<boolean>(x.materials,'boolean'),lastLesson:typeof x.lastLesson==='string'?x.lastLesson:undefined};
+ return {simulado:lerSimulado(x.simulado),reviews:parseReviews(x.reviews),positions,read:record<boolean>(x.read,'boolean'),notes:record<string>(x.notes,'string'),answers:record<number>(x.answers,'number'),pendingErrors:record<boolean>(x.pendingErrors,'boolean'),materials:record<boolean>(x.materials,'boolean'),lastLesson:typeof x.lastLesson==='string'?x.lastLesson:undefined};
 }
