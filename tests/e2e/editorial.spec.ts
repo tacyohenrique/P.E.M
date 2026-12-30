@@ -13,7 +13,7 @@ test('PEM-035: links autorizados por arquivo, sem oferecer download pelo P.E.M.'
   await expect(links).toHaveCount(count);
   await expect(recursos.getByText('Aguardando confirmação dos monitores',{exact:false})).toHaveCount(0);
   for(const recurso of manifest.resources.filter(item=>item.folder===id)){
-   const link=recursos.getByRole('link',{name:recurso.title,exact:false});
+   const link=recursos.getByRole('link',{name:`PDF · Abrir no Drive ${recurso.title}`,exact:true});
    await expect(link).toHaveAttribute('href',recurso.href);
    await expect(link).toHaveAttribute('target','_blank');
    await expect(link).toHaveAttribute('rel','noopener noreferrer');
