@@ -72,6 +72,12 @@ createServer(async(req,res)=>{
  try{
   let raw='';for await(const chunk of req)raw+=chunk;const body=raw?JSON.parse(raw):undefined;
   if(path==='/controle'){if(req.method==='POST'){groq={modo:'normal',texto:'Resposta de teste.',atraso:0,...body};pedidos=[];tables.rate_limits=[];}return send(200,{pedidos});}
+  if(path==='/controle/turma'&&req.method==='POST'){
+   // Somente a matrícula sintética de sessão. Nunca recebe dados reais.
+   if(body?.matricula!=='9900002'||typeof body.bloqueada!=='boolean')return send(400,{ok:false});
+   const {rows}=await banco.db.query('update students set login_blocked=$1 where school_registration=$2 returning id',[body.bloqueada,body.matricula]);
+   return send(200,{ok:rows.length===1});
+  }
   if(path==='/groq'){
    pedidos.push(body);if(groq.modo==='travado')return;if(groq.modo==='fora')return send(503,{error:'fora do ar'});
    if(groq.atraso)await new Promise(done=>setTimeout(done,groq.atraso));

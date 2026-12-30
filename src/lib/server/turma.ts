@@ -12,10 +12,13 @@ const MAX_AGE=60*30;
 export const turmaConfigured=()=>Boolean(process.env.ETE_DATABASE_URL&&process.env.PEM_SESSION_SECRET);
 
 let pool:Pool|null=null;
-/** Sempre confere o certificado do banco. O `sslmode` do endereço é ignorado, porque ele poderia desligar essa conferência. */
+/** Sempre confere o certificado remoto. A URL não pode sobrescrever o TLS nem redirecionar a exceção de loopback. */
 export function poolConfig(address:string){
- const url=new URL(address);url.searchParams.delete('sslmode');url.searchParams.delete('uselibpqcompat');
- return {connectionString:url.href,ssl:!['localhost','127.0.0.1'].includes(url.hostname),max:3,idleTimeoutMillis:10000,connectionTimeoutMillis:8000,query_timeout:8000};
+ const url=new URL(address);
+ // pg reprocessa connectionString depois das opções do Pool. Retire os
+ // parâmetros que poderiam trocar host/porta ou as opções de certificado.
+ for(const key of ['ssl','sslmode','sslnegotiation','uselibpqcompat','sslcert','sslkey','sslrootcert','host','port'])url.searchParams.delete(key);
+ return {connectionString:url.href,ssl:['localhost','127.0.0.1'].includes(url.hostname)?false:{rejectUnauthorized:true},max:3,idleTimeoutMillis:10000,connectionTimeoutMillis:8000,query_timeout:8000};
 }
 function db(){
  if(!pool){
@@ -43,9 +46,9 @@ export function matchStudent(row:Row|undefined,senha:string):{id:string;name:str
 export async function findStudent(matricula:string,senha:string){
  const {rows}=await db().query<Row>(
   `select s.id, s.full_name, d.social_name, to_char(s.birth_date,'DDMMYYYY') as birth
-     from students s
-     join enrollments e on e.student_id=s.id and e.class_name=$2
-     left join student_details d on d.student_id=s.id
+     from public.students s
+     join public.enrollments e on e.student_id=s.id and e.class_name=$2
+     left join public.student_details d on d.student_id=s.id
     where s.school_registration=$1 and not s.login_blocked
       and e.status='ACTIVE'
       and (e.valid_from is null or e.valid_from<=current_date)
@@ -59,8 +62,8 @@ const sign=(data:string)=>createHmac('sha256',process.env.PEM_SESSION_SECRET!).u
 export async function activeRegistration(id:string){
  if(!turmaConfigured()||!/^turma-[0-9a-f-]{36}$/i.test(id))return null;
  const {rows}=await db().query<{school_registration:string}>(`
-  select s.school_registration from students s
-  join enrollments e on e.student_id=s.id and e.class_name=$2
+  select s.school_registration from public.students s
+  join public.enrollments e on e.student_id=s.id and e.class_name=$2
   where s.id=$1 and not s.login_blocked and e.status='ACTIVE'
    and (e.valid_from is null or e.valid_from<=current_date)
    and (e.valid_until is null or e.valid_until>=current_date)

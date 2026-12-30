@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createHmac} from 'node:crypto';
+import {Client} from 'pg';
 import {birthDigits,matchStudent,poolConfig,readSession,sessionToken} from '../src/lib/server/turma';
 
 // Só dados inventados.
@@ -30,9 +31,16 @@ test('sessão da turma: só vale assinada, inteira e no prazo',()=>{
  assert.equal(readSession(token),null);
 });
 test('conexão com o banco da escola sempre confere o certificado',()=>{
- for(const mode of ['','?sslmode=require','?sslmode=no-verify','?sslmode=disable&channel_binding=require']){
+ for(const mode of ['','?sslmode=require','?sslmode=no-verify','?sslmode=disable&channel_binding=require','?ssl=0','?ssl=false','?ssl=no-verify','?host=localhost&ssl=0','?sslnegotiation=direct']){
   const config=poolConfig(`postgresql://leitor:x@banco.exemplo.test/base${mode}`);
-  assert.equal(config.ssl,true);assert.doesNotMatch(config.connectionString,/sslmode/);
+  assert.deepEqual(config.ssl,{rejectUnauthorized:true});assert.doesNotMatch(config.connectionString,/sslmode/);
+  // pg reprocessa connectionString: testar seu objeto efetivo, não apenas nosso config.
+  const client=new Client(config);
+  assert.deepEqual(client.ssl,{rejectUnauthorized:true},mode);
+  assert.equal(client.host,'banco.exemplo.test',mode);
  }
- assert.equal(poolConfig('postgresql://leitor:x@localhost:4191/base').ssl,false);
+ const local=poolConfig('postgresql://leitor:x@localhost:4191/base?host=banco.exemplo.test');
+ const client=new Client(local);
+ assert.equal(client.host,'localhost');
+ assert.equal(client.ssl,false);
 });

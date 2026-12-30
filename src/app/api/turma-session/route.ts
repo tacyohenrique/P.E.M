@@ -9,8 +9,12 @@ export async function POST(req:Request){
   const jar=await cookies();
   const token=readSession(jar.get(TURMA_COOKIE)?.value);
   const user=await getIdentity();
-  if(!token||user?.kind!=='turma'||user.id!==token.id||!await activeRegistration(user.id))
+  if(!token||user?.kind!=='turma'||user.id!==token.id||!await activeRegistration(user.id)){
+   // Sem retirar o cookie, o modo local redirecionaria o aluno bloqueado
+   // para /estudar novamente. Falhas de conexão seguem no catch 503.
+   jar.delete(TURMA_COOKIE);
    return json({error:'Sessão encerrada.'},401);
+  }
   jar.set(TURMA_COOKIE,sessionToken({id:user.id.slice(6),name:user.label,epoch:token.epoch}),cookieOptions);
   return json({ok:true});
  }catch{return json({error:'Banco indisponível.'},503);}

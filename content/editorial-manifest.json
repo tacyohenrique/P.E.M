@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "resources": [
+    {
+      "id": "monitoria-matematica",
+      "folder": "saepe",
+      "title": "Matemática – revisão (monitoria)",
+      "kind": "pdf",
+      "pedagogicalReviewed": false,
+      "permissions": {
+        "link": {
+          "approved": false,
+          "evidence": null
+        },
+        "download": {
+          "approved": false,
+          "evidence": null
+        },
+        "tutor": {
+          "approved": false,
+          "evidence": null
+        }
+      }
+    },
+    {
+      "id": "clarice-teatro",
+      "folder": "saepe",
+      "title": "Clarice Lispector e a mágica do teatro",
+      "kind": "pdf",
+      "pedagogicalReviewed": false,
+      "permissions": {
+        "link": {
+          "approved": false,
+          "evidence": null
+        },
+        "download": {
+          "approved": false,
+          "evidence": null
+        },
+        "tutor": {
+          "approved": false,
+          "evidence": null
+        }
+      }
+    },
+    {
+      "id": "futebol-2026",
+      "folder": "saepe",
+      "title": "Texto didático: Futebol 2026",
+      "kind": "pdf",
+      "pedagogicalReviewed": false,
+      "permissions": {
+        "link": {
+          "approved": false,
+          "evidence": null
+        },
+        "download": {
+          "approved": false,
+          "evidence": null
+        },
+        "tutor": {
+          "approved": false,
+          "evidence": null
+        }
+      }
+    },
+    {
+      "id": "guia-professor",
+      "folder": "enem",
+      "title": "P.E.M – Guia para o Professor",
+      "kind": "pdf",
+      "pedagogicalReviewed": false,
+      "permissions": {
+        "link": {
+          "approved": true,
+          "evidence": "Guia do próprio P.E.M.: histórico P15 em CHECKPOINT.md (24/09) e PR #40 (30/12) identificam o mesmo link confirmado."
+        },
+        "download": {
+          "approved": false,
+          "evidence": null
+        },
+        "tutor": {
+          "approved": false,
+          "evidence": null
+        }
+      },
+      "href": "https://drive.google.com/file/d/18tlStdHZ4N-s8awoIT1GspRSZpE-ygVu/view"
+    },
+    {
+      "id": "revolucao-russa",
+      "folder": "acervo",
+      "title": "História – Revolução Russa",
+      "kind": "img",
+      "pedagogicalReviewed": false,
+      "permissions": {
+        "link": {
+          "approved": false,
+          "evidence": null
+        },
+        "download": {
+          "approved": false,
+          "evidence": null
+        },
+        "tutor": {
+          "approved": false,
+          "evidence": null
+        }
+      }
+    },
+    {
+      "id": "reported-speech",
+      "folder": "acervo",
+      "title": "Inglês – Reported speech",
+      "kind": "img",
+      "pedagogicalReviewed": false,
+      "permissions": {
+        "link": {
+          "approved": false,
+          "evidence": null
+        },
+        "download": {
+          "approved": false,
+          "evidence": null
+        },
+        "tutor": {
+          "approved": false,
+          "evidence": null
+        }
+      }
+    },
+    {
+      "id": "direct-speech",
+      "folder": "acervo",
+      "title": "Inglês – Direct speech",
+      "kind": "img",
+      "pedagogicalReviewed": false,
+      "permissions": {
+        "link": {
+          "approved": false,
+          "evidence": null
+        },
+        "download": {
+          "approved": false,
+          "evidence": null
+        },
+        "tutor": {
+          "approved": false,
+          "evidence": null
+        }
+      }
+    },
+    {
+      "id": "mutacoes",
+      "folder": "acervo",
+      "title": "Biologia – Mutações",
+      "kind": "img",
+      "pedagogicalReviewed": false,
+      "permissions": {
+        "link": {
+          "approved": false,
+          "evidence": null
+        },
+        "download": {
+          "approved": false,
+          "evidence": null
+        },
+        "tutor": {
+          "approved": false,
+          "evidence": null
+        }
+      }
+    },
+    {
+      "id": "mutacoes-causas",
+      "folder": "acervo",
+      "title": "Biologia – Mutações: causas",
+      "kind": "img",
+      "pedagogicalReviewed": false,
+      "permissions": {
+        "link": {
+          "approved": false,
+          "evidence": null
+        },
+        "download": {
+          "approved": false,
+          "evidence": null
+        },
+        "tutor": {
+          "approved": false,
+          "evidence": null
+        }
+      }
+    }
+  ]
+}

@@ -129,3 +129,6 @@ html,body{background:var(--ink)}
 }
 
 .text-link,.sidebar a,.resource-list a{min-height:24px}
+
+/* PEM-065: stand-alone action links need a real 24px target (min-height on inline text alone does not apply). */
+:where(main a:not(p a):not(li a),.source a){display:inline-flex;align-items:center;min-inline-size:24px;min-block-size:24px}
