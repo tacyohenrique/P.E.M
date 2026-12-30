@@ -1,7 +1,7 @@
 'use client';
 import {useEffect,useState} from 'react';
 import {subjectName} from '@/lib/content';
-import {minutos,provas,type Prova} from '@/lib/simulado';
+import {letra,minutos,provas,type Prova} from '@/lib/simulado';
 import type {Progress} from '@/lib/progress';
 import {Button} from './ui/button';
 
@@ -24,7 +24,26 @@ export function Simulado({progress,update}:{progress:Progress;update:(p:Progress
   }
   const q=banco[prova?.indice??0];
   const acertos=banco.filter(item=>prova?.respostas[item.id]===item.answer).length;
-  const letra=(ordem:number[]|undefined,valor:number)=>String.fromCharCode(65+(ordem?ordem.indexOf(valor):valor));
+  const [exportando,setExportando]=useState(false);
+  const [erro,setErro]=useState('');
+  async function baixar(){
+    if(!prova)return;
+    setExportando(true);
+    setErro('');
+    try{
+      const {relatorioSimulado}=await import('@/lib/relatorio-simulado');
+      const arquivo=await relatorioSimulado(dia,prova);
+      const link=document.createElement('a');
+      link.href=URL.createObjectURL(arquivo);
+      link.download='simulado-dia-'+(dia+1)+'.pdf';
+      link.click();
+      setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+    }catch{
+      setErro('Não foi possível gerar o PDF. Tente novamente.');
+    }finally{
+      setExportando(false);
+    }
+  }
   return <section className="paper">
     <h2>Simulado reduzido</h2>
     <p>Questões autorais do portal. A redação fica disponível para revisão pessoal. O resultado mostra acertos, sem nota TRI.</p>
@@ -36,6 +55,8 @@ export function Simulado({progress,update}:{progress:Progress;update:(p:Progress
       setAgora(inicio);
       salvar({fim:inicio+minutos[dia]*60000,encerrada:false,respostas:{},redacao:'',indice:0});
     }}>Iniciar dia {dia+1}</Button>:encerrada?<section>
+      <Button disabled={exportando} onClick={baixar}>{exportando?'Gerando PDF…':'Baixar relatório em PDF'}</Button>
+      {erro&&<p role="alert">{erro}</p>}
       <h3>{acertos} de {banco.length} acertos</h3>
       <p>{prova.encerrada?'Prova entregue.':'Tempo esgotado.'} Revise os assuntos das questões erradas ou em branco.</p>
       {banco.map((item,i)=>{
