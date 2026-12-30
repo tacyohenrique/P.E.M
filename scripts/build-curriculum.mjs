@@ -187,6 +187,32 @@ const groups=[...indexed.values()].map(group=>({
 for(const group of groups)for(const before of group.prerequisites||[]){
  if(!indexed.has(`${group.subject}|${normal(before)}`))throw Error(`Missing proposed prerequisite for ${group.subject}: ${before}`);
 }
+// Sequência proposta para materiais sem captura equivalente, verificada no próprio PDF.
+const leituraComplementar=[
+ ['Introdução a Interpretação Textual','introdução à interpretação de texto'],
+ ['Elementos Textuais','anáfora'],
+ ['Coesão x Coerência','coesão e coerência'],
+ ['Intertextualidade','intertextualidade'],
+ ['Tipologia Textual','tipos textuais'],
+ ['Texto Temático x Texto Figurativo','texto temático'],
+ ['Resolução de Exercícios','interpretação na prática'],
+];
+function complementar(item,subject,topic){
+ const pos=leituraComplementar.findIndex(([title])=>title===topic);
+ const redacao=subject==='Redação'&&topic==='100 redações nota 1000 do enem';
+ if(!redacao&&!(subject==='Português'&&pos>=0))return null;
+ const record=extractionIndex.documents[item.path];
+ if(record?.status!=='extracted')throw Error('Extração pendente: '+topic);
+ const doc=JSON.parse(readFileSync(resolve(privateRoot,'extracted',record.file),'utf8'));
+ const page=redacao?2:1;
+ const marker=redacao?'100 redações nota 1000':leituraComplementar[pos][1];
+ if(doc.source!==item.path||doc.sha256!==record.sha256||!normal(doc.pages[page-1]?.text||'').includes(normal(marker)))
+  throw Error('Evidência insuficiente: '+topic);
+ return {topic,page,order:redacao?1:pos+1,
+  prerequisites:redacao?['Autonomia e Autocorreção']:pos?[leituraComplementar[pos-1][0]]:[],
+  basis:'pdf_text',approval:'pending'};
+}
+
 const documents=entries.filter(item=>item.extension==='.pdf'&&item.path.startsWith(prefix)).map(item=>{
  const subject=renameSubject[item.subject]||item.subject;
  const topic=pdfTitle(item.path,subject);
@@ -202,6 +228,7 @@ const documents=entries.filter(item=>item.extension==='.pdf'&&item.path.startsWi
  return {source:item.path,subject,topic,courseGroup:matches.length===1?matches[0].title:null,
   matchStatus:matches.length===1?'screenshot_title_or_explicit_alias':'requires_review',
   assadProgress:progressGroup?{...progressGroup,matchType:progressAlias.matchType}:null,
+  supplemental:matches.length||progressGroup?null:complementar(item,subject,topic),
   enemArea:area[subject],enemIncidence:matches.length===1?matches[0].enemIncidence:null,publication:'private-unreviewed'};
 });
 if(screenshots.length!==22||documents.length!==183)throw Error(`Unexpected corpus: ${screenshots.length} screenshots, ${documents.length} PDFs`);
@@ -213,6 +240,8 @@ const result={version:2,manifestSha256:createHash('sha256').update(raw).digest('
  limitations:'Study order is only the visible course sequence; supplemental Assad topics have a separate order. Incidence is an attributed estimate, not Inep data. Prerequisites are proposals.',
  summary:{screenshots:screenshots.length,courseGroups:groups.length,documents:documents.length,
   matchedDocuments:documents.filter(doc=>doc.courseGroup).length,unmatchedDocuments:documents.filter(doc=>!doc.courseGroup).length,
+  supplementalLinks:documents.filter(doc=>doc.supplemental).length,
+  withoutTopic:documents.filter(doc=>!doc.courseGroup&&!doc.assadProgress&&!doc.supplemental).length,
   groupsWithDirectIncidence:groups.filter(group=>group.enemIncidence).length,
   assadProgressTopics:assadProgressTopics.length,assadProgressDocumentLinks:documents.filter(doc=>doc.assadProgress).length},
  screenshots:screenshots.map(({image,subject})=>({image,subject})),
