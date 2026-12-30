@@ -21,10 +21,16 @@ Abra http://localhost:4180/demonstracao ou selecione **Explorar demonstração**
 
 Use `.env.local` fora do Git. Consulte `.env.example` para os nomes. Mantenha credenciais no servidor.
 
-- Demonstração e acesso da turma guardam o progresso neste navegador. A turma usa matrícula e nascimento com `ETE_DATABASE_URL` (somente leitura, TLS verificado) e `PEM_SESSION_SECRET` para assinar sessões.
+- A demonstração guarda o progresso neste navegador. Com `PEM_TURMA_STORAGE=true`, a turma sincroniza progresso e redações no Supabase. Sem essa opção, a cópia da turma fica local. A turma usa matrícula e nascimento com `ETE_DATABASE_URL` (somente leitura, TLS verificado) e `PEM_SESSION_SECRET` para assinar sessões.
 - Quando a integração da turma está ausente, o acesso individual usa matrícula e senha. A conta de aluno sincroniza progresso e anotações com o Supabase. Em conflito, exporte a cópia local antes de reconciliar.
 - Contas individuais e administração usam `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` e `IDENTITY_HMAC_KEY`. Administradores usam a área própria e precisam de ativação.
 - `LEGACY_AUTH_ENABLED` controla o acesso legado. `GROQ_API_KEY`, `GROQ_MODEL` e `AI_TUTOR_ENABLED` configuram a IA Monarcas. `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` e `AI_ESSAY_ENABLED` atendem à avaliação de redação. Mantenha a IA desativada até concluir a avaliação de qualidade.
+
+## Disponibilidade da IA
+
+A decisão do PEM-019 é aguardar o teste de qualidade. Mantenha `AI_TUTOR_ENABLED=false`, `AI_ESSAY_ENABLED=false` e `AI_SCORES_ENABLED=false` na publicação. O PR #7 trouxe a integração do tutor. O servidor exige ativação explícita e chave do provedor.
+
+Antes de habilitar o tutor, confira as fontes autorizadas, as respostas sem base e as cotas no ambiente de teste. O tutor aceita alunos da turma ou com conta pessoal de aluno. O feedback de redação exige conta pessoal e validação própria. A pontuação fica desativada até avaliação de qualidade.
 
 ## Testar e publicar
 
