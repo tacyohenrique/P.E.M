@@ -26,6 +26,8 @@ test('essay feedback requires three exact text excerpts and never accepts a scor
  assert.throws(()=>validateEssay({...value,summary:'Nota: 900 pontos'},text));
  assert.throws(()=>validateEssay({...value,priorities:value.priorities.slice(0,2)},text));
  assert.throws(()=>validateEssay(value,'Outro texto.'));
+ assert.throws(()=>validateEssay({...value,priorities:value.priorities.map(p=>({...p,evidence:' '}))},text));
+ assert.throws(()=>validateEssay({...value,priorities:value.priorities.map(p=>({...p,suggestion:' '}))},text));
 });
 
 test('Groq requires an explicit opt-in in addition to the server key',async t=>{
