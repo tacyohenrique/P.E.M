@@ -1,5 +1,7 @@
 # P17 — fila privada de revisão visual/OCR
 
+A nova extração local inclui 183 PDFs de estudo e o mapa de progresso. A fila regenerada tem 318 páginas. Em dois documentos, o limite de tokens por fluxo do pypdf foi atingido e a extração das páginas afetadas usou o pdftotext do Poppler. A revisão visual continua obrigatória antes de autorizar qualquer trecho. O histórico abaixo descreve a extração anterior.
+
 ## Andamento em 23/09/2026
 
 `scripts/apply_ocr_review.py` usa Poppler/Tesseract em português para tentar OCR apenas nas páginas sinalizadas; `scripts/confirm_ocr_review.py` registra decisões após inspeção da página renderizada. O texto, os trechos e o controle ficam fora do Git. A extração nunca altera `authorized: false` nem libera a fonte para o tutor.
