@@ -35,6 +35,7 @@ def write_json(path: Path, value):
 
 def extract(source: Path, destination: Path, metadata: dict):
     from pypdf import PdfReader
+    from pypdf.errors import LimitReachedError
 
     digest = hashlib.file_digest(source.open("rb"), "sha256").hexdigest()
     reader = PdfReader(source)
@@ -42,7 +43,15 @@ def extract(source: Path, destination: Path, metadata: dict):
         raise ValueError("Encrypted PDF requires its owner's password")
     pages, sections = [], []
     for number, page in enumerate(reader.pages, 1):
-        text = (page.extract_text() or "").replace("\x00", "")
+        try:
+            text = page.extract_text() or ""
+        except LimitReachedError:
+            # Preserve the parser limit. Poppler handles dense streams separately.
+            text = subprocess.run(
+                ["pdftotext", "-f", str(number), "-l", str(number), "-nopgbrk", str(source), "-"],
+                capture_output=True, text=True, check=True, timeout=30,
+            ).stdout
+        text = text.replace("\x00", "")
         text = re.sub(r"[ \t]+", " ", text).strip()
         links = []
         for ref in page.get("/Annots", []):
