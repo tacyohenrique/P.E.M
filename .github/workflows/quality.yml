@@ -57,6 +57,10 @@ jobs:
         run: npm run test:e2e -- --project=contas tests/e2e/contas/turma-sessao.spec.ts
         env:
           PEM_TURMA_STORAGE: "true"
+      - name: Validar opt-in de visitantes com serviços fictícios
+        run: npm run test:e2e -- --project=contas tests/e2e/contas/ia-visitante.spec.ts tests/e2e/contas/ia-disponibilidade.spec.ts
+        env:
+          PEM_VISITOR_IA_TESTS: "1"
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

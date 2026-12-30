@@ -10,6 +10,7 @@ type Row=Record<string,unknown>;
 type User={id:string;email:string;password:string};
 const users:User[]=[];
 const tables:Record<string,Row[]>={turma_progress:[],turma_essays:[],turma_sessions:[],profiles:[],roster:[],admin_access:[],reset_requests:[],progress:[],essays:[],essay_shares:[],rate_limits:[]};
+let falhaCota=false;
 const keys:Record<string,string>={reset_requests:'identifier',progress:'user_id',turma_progress:'user_id',turma_essays:'id',turma_sessions:'user_id',essays:'id'};
 function account(matricula:string,nome:string,area:'aluno'|'admin',activated:boolean){
  const id=randomUUID(),admin=area==='admin',identifier=hash(admin?`admin:${matricula}`:matricula);
@@ -39,6 +40,7 @@ function match(row:Row,query:URLSearchParams){
 }
 function rest(req:IncomingMessage,name:string,query:URLSearchParams,body:unknown):[number,unknown]{
  if(name==='rpc/take_rate_limit'){
+  if(falhaCota)return [503,{code:'FIXTURE',message:'Contador indisponível'}];
   const {bucket,max_count,seconds}=body as {bucket:string;max_count:number;seconds:number},now=new Date().toISOString();
   tables.rate_limits=tables.rate_limits.filter(row=>String(row.expires_at)>now);
   let row=tables.rate_limits.find(item=>item.key===bucket);
@@ -71,7 +73,7 @@ createServer(async(req,res)=>{
  const send=(status:number,data?:unknown)=>{res.writeHead(status,{'Content-Type':'application/json'});res.end(data===undefined?'':JSON.stringify(data));};
  try{
   let raw='';for await(const chunk of req)raw+=chunk;const body=raw?JSON.parse(raw):undefined;
-  if(path==='/controle'){if(req.method==='POST'){groq={modo:'normal',texto:'Resposta de teste.',atraso:0,...body};pedidos=[];tables.rate_limits=[];}return send(200,{pedidos});}
+  if(path==='/controle'){if(req.method==='POST'){groq={modo:'normal',texto:'Resposta de teste.',atraso:0,...body};pedidos=[];tables.rate_limits=[];falhaCota=body?.falhaCota===true;}return send(200,{pedidos});}
   if(path==='/controle/admin'&&req.method==='POST'){
    // Cada cenário de administração começa sem código/pedido emitido por outro teste.
    // Apenas os dois cadastros fictícios usados pelos testes de recuperação.

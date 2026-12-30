@@ -9,13 +9,14 @@ export function cortarHistorico(value:unknown):Fala[]{
 }
 const texto=(min:number,max:number,curto:string,longo:string)=>z.string(curto).trim().min(min,curto).max(max,longo);
 const HORAS='Preencha as horas por semana com um número de 1 a 60.',DATA='Confira a data da prova.';
+const audience=z.enum(['public','student']).optional();
 const pedido=z.discriminatedUnion('mode',[
- z.object({mode:z.literal('tutor'),question:texto(3,1500,'Escreva sua dúvida com pelo menos 3 letras.','A pergunta passou de 1.500 letras. Divida em partes.'),history:z.unknown().transform(cortarHistorico)}),
- z.object({mode:z.literal('plano'),goal:texto(2,200,'Escreva o objetivo do cronograma.','O objetivo passou de 200 letras.'),
+ z.object({mode:z.literal('tutor'),audience,question:texto(3,1500,'Escreva sua dúvida com pelo menos 3 letras.','A pergunta passou de 1.500 letras. Divida em partes.'),history:z.unknown().transform(cortarHistorico)}),
+ z.object({mode:z.literal('plano'),audience,goal:texto(2,200,'Escreva o objetivo do cronograma.','O objetivo passou de 200 letras.'),
   date:z.string(DATA).refine(d=>d===''||(/^\d{4}-\d{2}-\d{2}$/.test(d)&&!Number.isNaN(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d),DATA).refine(d=>d===''||d>=hojeEmBrasilia(),'A data da prova já passou. Escolha uma data de hoje em diante.').optional(),
   hours:z.union([z.string(),z.number()],HORAS).refine(h=>String(h).trim()!==''&&Number(h)>=1&&Number(h)<=60,HORAS).transform(Number),
   weak:texto(0,400,'Confira o campo de dificuldades.','O campo de dificuldades passou de 400 letras.').optional()}),
- z.object({mode:z.literal('questao'),topic:texto(2,200,'Escreva o tema das questões.','O tema passou de 200 letras.')}),
+ z.object({mode:z.literal('questao'),audience,topic:texto(2,200,'Escreva o tema das questões.','O tema passou de 200 letras.')}),
 ]);
 export type Pedido=z.infer<typeof pedido>;
 export function lerPedido(value:unknown):{pedido:Pedido}|{erro:string}{
