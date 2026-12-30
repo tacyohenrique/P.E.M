@@ -8,7 +8,7 @@ test('PEM-019/048: IA habilitada respeita opt-in separado de visitante',async({p
  const estado=visitanteHabilitado?'Neste ambiente, a IA também está habilitada para visitantes.':'Neste ambiente, a IA está habilitada somente para alunos.';
  await page.goto('/demonstracao/professor');
  await expect(page.getByText(estado,{exact:false})).toBeVisible();
- if(visitanteHabilitado)await expect(page.getByText('a busca usa apenas aulas públicas',{exact:false})).toBeVisible();
+ if(visitanteHabilitado)await expect(page.getByText(estado,{exact:false})).toContainText('A busca usa apenas aulas públicas');
  else await expect(page.getByText('Visitantes não chamam o provedor.',{exact:false})).toBeVisible();
  await expect(page.getByText('está liberada',{exact:false})).toHaveCount(0);
  await page.getByRole('link',{name:/IA Monarcas/}).click();
