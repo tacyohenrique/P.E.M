@@ -49,7 +49,7 @@ Veja [estado atual](docs/STATUS.md), [checkpoint](CHECKPOINT.md) e [guia do prof
 
 ## Conteúdo
 
-- 46 explicações em 12 disciplinas, com exemplos e exercícios.
+- 58 explicações em 12 disciplinas, com exemplos e exercícios.
 - 52 questões autorais por matéria e 61 flashcards.
 - 25 materiais de monitoria com seus links originais.
 - ENEM: 9 etapas de fundamentos, 29 links de videoaulas de Pedro Assaad e 55 questões selecionadas do caderno fornecido pela turma, com resoluções do portal.

@@ -1227,6 +1227,234 @@
       "answer": 1,
       "feedback": "Uma conquista individual não elimina práticas discriminatórias nem desigualdades estruturais.",
       "reference": "Base da disciplina: TEXTO DIDÁTICO FUTEBOL 2026.pdf. Explicação de revisão elaborada para o portal."
+    },
+    {
+      "id": "aula-47",
+      "subject": "HISTÓRIA",
+      "title": "Brasil Colonial: economia e sociedade",
+      "text": [
+        "A colonização portuguesa integrou o território americano a circuitos atlânticos de comércio. A produção variou no tempo e no espaço: açúcar ganhou destaque em áreas litorâneas, enquanto outras regiões combinaram pecuária, mineração e abastecimento interno.",
+        "Essa economia se organizou sob domínio colonial e com trabalho compulsório, sobretudo de africanos escravizados, além da violência contra povos indígenas. A sociedade era hierárquica, mas não uniforme: ocupações, riqueza e poder variavam entre regiões e grupos."
+      ],
+      "example": "Um engenho açucareiro articulava terra, produção, trabalho escravizado e exportação pelo Atlântico.",
+      "trap": "Não reduza todo o período colonial à monocultura açucareira; atividades e ritmos mudaram conforme a região e a época.",
+      "question": "Qual característica marcou grande parte da economia colonial?",
+      "options": [
+        "Integração ao comércio atlântico e uso amplo de trabalho compulsório",
+        "Industrialização autônoma em todas as capitanias",
+        "Predomínio exclusivo de pequenas propriedades assalariadas"
+      ],
+      "answer": 0,
+      "feedback": "A colonização conectou atividades locais ao comércio atlântico e se apoiou extensamente no trabalho compulsório."
+    },
+    {
+      "id": "aula-48",
+      "subject": "GEOGRAFIA",
+      "title": "Urbanização e produção do espaço",
+      "text": [
+        "Urbanização é o crescimento da proporção da população que vive em cidades e a expansão das formas urbanas. Ela pode ocorrer rapidamente quando empregos, serviços e investimentos se concentram nos centros urbanos, atraindo migrações e transformando o uso do solo.",
+        "O crescimento urbano não distribui automaticamente infraestrutura e oportunidades. Transporte, moradia, saneamento e áreas verdes podem se concentrar de modo desigual, produzindo longos deslocamentos e segregação socioespacial. Políticas de planejamento influenciam quem acessa os benefícios da cidade."
+      ],
+      "example": "Quando moradias populares ficam distantes dos empregos e o transporte é escasso, moradores enfrentam viagens mais longas.",
+      "trap": "Urbanização não significa apenas aumento da população total da cidade: importa a proporção urbana e a organização do espaço.",
+      "question": "O que pode intensificar a segregação socioespacial?",
+      "options": [
+        "A distribuição desigual de moradia, serviços e transporte",
+        "Acesso equilibrado a equipamentos públicos",
+        "Redução das distâncias entre casa e trabalho"
+      ],
+      "answer": 0,
+      "feedback": "A desigualdade no acesso a moradia e serviços separa grupos no espaço urbano."
+    },
+    {
+      "id": "aula-49",
+      "subject": "PORTUGUÊS",
+      "title": "Coesão textual: conexões de sentido",
+      "text": [
+        "Coesão é o conjunto de recursos linguísticos que conecta partes do texto. Pronomes podem retomar referentes; conjunções e expressões organizam relações como causa, oposição, conclusão e sequência. O leitor acompanha essas pistas para construir continuidade.",
+        "A escolha do conectivo precisa corresponder à relação pretendida. Repetições também podem ser usadas para dar ênfase, mas retomadas variadas evitam ambiguidades quando o referente permanece claro. Um texto coeso liga frases sem obrigar o leitor a adivinhar o vínculo entre elas."
+      ],
+      "example": "‘Choveu muito; por isso, o jogo foi adiado’: ‘por isso’ apresenta consequência.",
+      "trap": "Não escolha conectivos apenas pelo ritmo: ‘porém’ indica contraste, enquanto ‘portanto’ introduz conclusão.",
+      "question": "Em ‘O ônibus atrasou; portanto, chegamos depois’, que relação ‘portanto’ marca?",
+      "options": [
+        "Conclusão ou consequência",
+        "Oposição",
+        "Explicação da causa do atraso"
+      ],
+      "answer": 0,
+      "feedback": "‘Portanto’ conecta a primeira informação à consequência apresentada em seguida."
+    },
+    {
+      "id": "aula-50",
+      "subject": "FILOSOFIA",
+      "title": "Aristóteles: virtude e vida boa",
+      "text": [
+        "Para Aristóteles, a ética investiga como viver bem e agir de modo virtuoso. A virtude se forma pelo hábito: aprendemos a agir justamente praticando ações justas. A finalidade humana envolve desenvolver capacidades e orientar escolhas com razão.",
+        "A chamada mediania não é uma média matemática nem uma regra idêntica para todos. É uma medida adequada à situação, discernida pela prudência. Coragem, por exemplo, evita tanto a temeridade quanto a covardia, considerando circunstâncias e finalidade da ação."
+      ],
+      "example": "Diante de um risco, avaliar se agir protege alguém ou apenas expõe pessoas sem necessidade ajuda a distinguir coragem de imprudência.",
+      "trap": "O meio-termo aristotélico não manda escolher sempre uma quantidade intermediária; exige julgamento contextual.",
+      "question": "Como se desenvolve a virtude, nessa perspectiva?",
+      "options": [
+        "Pela prática habitual de ações orientadas pela razão",
+        "Por conhecer definições sem agir",
+        "Por evitar toda decisão difícil"
+      ],
+      "answer": 0,
+      "feedback": "A virtude se consolida pelo hábito e pela escolha orientada pela razão prática."
+    },
+    {
+      "id": "aula-51",
+      "subject": "SOCIOLOGIA",
+      "title": "Socialização e vida em sociedade",
+      "text": [
+        "Socialização é o processo pelo qual pessoas aprendem linguagens, normas, valores e modos de agir compartilhados. Ela começa nas relações próximas da infância e continua em diferentes ambientes, como escola, trabalho, grupos de amizade e instituições.",
+        "Esse aprendizado não transforma indivíduos em cópias idênticas. Pessoas interpretam regras, negociam pertencimentos e podem questionar expectativas. Família, mídia e escola são agentes de socialização, mas seus efeitos dependem das relações e contextos em que atuam."
+      ],
+      "example": "Aprender turnos de fala em uma conversa é adquirir uma convenção social que pode variar entre contextos.",
+      "trap": "Socialização não termina na infância nem significa aceitar passivamente todas as normas.",
+      "question": "Qual afirmação descreve melhor a socialização?",
+      "options": [
+        "Aprendizagem contínua de referências sociais em diferentes relações",
+        "Processo restrito aos primeiros anos de vida",
+        "Transmissão que elimina toda capacidade de escolha"
+      ],
+      "answer": 0,
+      "feedback": "A socialização ocorre ao longo da vida e convive com interpretação e agência individual."
+    },
+    {
+      "id": "aula-52",
+      "subject": "INGLÊS",
+      "title": "Falsos cognatos em contexto",
+      "text": [
+        "Falsos cognatos são palavras parecidas em inglês e português que têm sentidos diferentes. A semelhança visual pode induzir a uma tradução automática, por isso o contexto da frase e a função da palavra ajudam a identificar o significado adequado.",
+        "Entre exemplos comuns, ‘actually’ significa ‘na verdade’, e ‘pretend’ significa ‘fingir’. Já ‘college’ costuma designar uma instituição de ensino superior, embora o uso varie conforme o país. Ler a frase inteira reduz erros de interpretação."
+      ],
+      "example": "‘She actually called me’ significa ‘Ela na verdade me ligou’, não ‘Ela atualmente me ligou’.",
+      "trap": "Não traduza ‘pretend’ como ‘pretender’: em geral, significa ‘fingir’.",
+      "question": "Na frase ‘He pretended to be asleep’, o que ele fez?",
+      "options": [
+        "Fingiu estar dormindo",
+        "Planejou dormir mais tarde",
+        "Preferiu dormir"
+      ],
+      "answer": 0,
+      "feedback": "‘Pretended’ é o passado de ‘pretend’, que neste contexto significa ‘fingir’."
+    },
+    {
+      "id": "aula-53",
+      "subject": "ARTES",
+      "title": "Perspectiva",
+      "text": [
+        "A perspectiva representa profundidade em uma superfície plana. Na perspectiva linear, linhas paralelas que se afastam do observador parecem convergir para um ponto de fuga situado na linha do horizonte.",
+        "A posição do horizonte depende da altura dos olhos de quem observa. Objetos mais distantes costumam ser desenhados menores, e elementos alinhados ao espaço ajudam a criar uma sensação coerente de distância."
+      ],
+      "example": "Ao desenhar uma rua, trace as bordas da calçada convergindo para um ponto de fuga e reduza o tamanho das casas ao fundo.",
+      "trap": "O ponto de fuga não é necessariamente o centro do papel: ele depende da direção das linhas e do enquadramento.",
+      "question": "Em uma rua desenhada em perspectiva linear, o que ocorre com as bordas paralelas da calçada ao se afastarem?",
+      "options": [
+        "Parecem convergir para um ponto de fuga",
+        "Ficam cada vez mais separadas",
+        "Tornam-se curvas obrigatoriamente"
+      ],
+      "answer": 0,
+      "feedback": "Linhas paralelas recuadas parecem convergir para o ponto de fuga."
+    },
+    {
+      "id": "aula-54",
+      "subject": "EDUCAÇÃO FÍSICA",
+      "title": "Práticas corporais e saúde",
+      "text": [
+        "Práticas corporais incluem atividades como caminhar, dançar, jogar e andar de bicicleta. Elas podem contribuir para o condicionamento físico, o bem-estar e a convivência, considerando as possibilidades e preferências de cada pessoa.",
+        "Saúde envolve também descanso, alimentação, segurança e condições de vida. Uma rotina ativa pode começar gradualmente, com intensidade adequada e atenção a sinais do corpo; adaptar a atividade favorece participação e continuidade."
+      ],
+      "example": "Uma pessoa iniciante pode começar com caminhadas confortáveis em dias regulares e aumentar o tempo aos poucos, conforme se sente bem.",
+      "trap": "Não existe uma única prática adequada para todos: limitações, contexto e prazer também importam.",
+      "question": "Qual atitude favorece uma rotina ativa segura para iniciantes?",
+      "options": [
+        "Aumentar gradualmente a atividade e observar o corpo",
+        "Ignorar desconfortos para acelerar resultados",
+        "Repetir sempre a atividade mais intensa"
+      ],
+      "answer": 0,
+      "feedback": "Progressão gradual e atenção ao corpo ajudam a ajustar a prática."
+    },
+    {
+      "id": "aula-55",
+      "subject": "MATEMÁTICA",
+      "title": "Função afim",
+      "text": [
+        "Uma função afim pode ser escrita como f(x)=ax+b, com a e b reais. O coeficiente a indica a taxa de variação: quando x aumenta uma unidade, o valor da função muda em a unidades.",
+        "O coeficiente b é o valor da função quando x=0, isto é, o ponto onde a reta cruza o eixo vertical. Se a é positivo, a reta cresce; se negativo, decresce; se zero, é constante."
+      ],
+      "example": "Para f(x)=3x+2, temos f(4)=3·4+2=14; a taxa de variação é 3 e o valor inicial é 2.",
+      "trap": "Não confunda b, o valor inicial, com a taxa de variação, que é a.",
+      "question": "Na função f(x)=−2x+5, qual é a taxa de variação?",
+      "options": [
+        "−2",
+        "5",
+        "3"
+      ],
+      "answer": 0,
+      "feedback": "O coeficiente de x é a taxa de variação: −2."
+    },
+    {
+      "id": "aula-56",
+      "subject": "QUÍMICA",
+      "title": "Soluções",
+      "text": [
+        "Solução é uma mistura homogênea formada por soluto e solvente. O soluto é a substância dispersa; o solvente é o componente que dissolve e, em geral, aparece em maior proporção. Água com sal dissolvido é um exemplo comum.",
+        "A concentração relaciona a quantidade de soluto ao volume ou à quantidade de solução, conforme a unidade adotada. Adicionar solvente sem acrescentar soluto dilui a solução: a quantidade de soluto permanece, mas sua proporção diminui."
+      ],
+      "example": "Se uma bebida concentrada recebe água, o sabor fica menos intenso porque o mesmo soluto passa a ocupar maior volume de solução.",
+      "trap": "Dissolver não significa eliminar o soluto: suas partículas continuam presentes na mistura.",
+      "question": "Ao adicionar água a uma solução sem perder soluto, o que ocorre com a concentração?",
+      "options": [
+        "Diminui",
+        "Aumenta necessariamente",
+        "O soluto desaparece"
+      ],
+      "answer": 0,
+      "feedback": "O volume aumenta e a quantidade de soluto se mantém, reduzindo a concentração."
+    },
+    {
+      "id": "aula-57",
+      "subject": "FÍSICA",
+      "title": "Termologia",
+      "text": [
+        "Termologia estuda fenômenos ligados à temperatura e ao calor. Temperatura está associada ao estado térmico de um corpo; calor é energia transferida entre corpos devido a uma diferença de temperatura.",
+        "A energia térmica flui espontaneamente do corpo de maior temperatura para o de menor temperatura, até o equilíbrio térmico. A transferência pode ocorrer por condução, convecção ou radiação, dependendo da situação."
+      ],
+      "example": "Uma colher metálica em uma bebida quente recebe energia por condução, e sua temperatura aumenta.",
+      "trap": "Calor não é algo armazenado como propriedade do corpo; é energia em trânsito durante uma transferência térmica.",
+      "question": "Em que direção ocorre espontaneamente a transferência de calor?",
+      "options": [
+        "Do corpo de maior temperatura para o de menor",
+        "Do corpo frio para o quente, sempre",
+        "Apenas entre corpos de mesma temperatura"
+      ],
+      "answer": 0,
+      "feedback": "A transferência espontânea ocorre do mais quente para o mais frio."
+    },
+    {
+      "id": "aula-58",
+      "subject": "BIOLOGIA",
+      "title": "Citologia",
+      "text": [
+        "Citologia é o estudo das células, unidades básicas dos seres vivos. A membrana plasmática delimita a célula e participa das trocas com o ambiente; o citoplasma abriga estruturas celulares e diversas reações.",
+        "Células procarióticas não possuem núcleo delimitado por membrana, enquanto eucarióticas possuem núcleo. Em ambos os tipos, o material genético contém informações importantes para o funcionamento e a reprodução celular."
+      ],
+      "example": "Bactérias são procarióticas: seu material genético não fica dentro de um núcleo membranoso.",
+      "trap": "Procariótica não significa sem material genético; significa sem núcleo delimitado por membrana.",
+      "question": "Qual característica distingue células eucarióticas das procarióticas?",
+      "options": [
+        "Possuem núcleo delimitado por membrana",
+        "Não apresentam material genético",
+        "Não possuem membrana plasmática"
+      ],
+      "answer": 0,
+      "feedback": "Eucarióticas têm núcleo delimitado; procarióticas não."
     }
   ],
   "quiz": [
