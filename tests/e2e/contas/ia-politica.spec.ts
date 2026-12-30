@@ -1,5 +1,4 @@
 import {test,expect} from '@playwright/test';
-import {hojeEmBrasilia} from '../../../src/lib/progress';
 import {SERVICOS,SENHA_ALUNO} from '../ambiente';
 
 test('PEM-048: visitante não usa IA nem consome cota',async({request,baseURL})=>{
@@ -13,7 +12,7 @@ test('PEM-016: a data futura chega ao provedor simulado com prazo calculado',asy
  await request.post(`${SERVICOS}/controle`,{data:{texto:'| Semana | Foco |\n|---|---|\n| 1 | Base |'}});
  const login=await request.post('/api/login',{headers:{origin:baseURL!},data:{matricula:'9900007',senha:SENHA_ALUNO}});
  expect(login.ok()).toBe(true);
- const hoje=hojeEmBrasilia(),data=new Date(Date.parse(hoje)+17*86400000).toISOString().slice(0,10);
+ const hoje=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()),data=new Date(Date.parse(hoje)+17*86400000).toISOString().slice(0,10);
  const resposta=await request.post('/api/ia',{headers:{origin:baseURL!},data:{mode:'plano',goal:'ENEM',date:data,hours:8,weak:'geometria'}});
  expect(resposta.ok()).toBe(true);
  expect((await resposta.json()).text).toContain('Base');
