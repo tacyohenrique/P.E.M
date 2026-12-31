@@ -15,14 +15,11 @@ export const questions: Question[] = catalog.quiz.map((raw,i) => {
 });
 export const enem = catalog.enemLearning;
 const folder=(id:string)=>`https://drive.google.com/drive/folders/${id}?usp=sharing`;
-// Drive oficial da Ordem da Fênix 2026.3
-export const ORDER = folder('1-FFbxuMp89eTroVF93jJA5CvUF2sHnEh');
-export const DRIVE = ORDER;
-export const DRIVE_FOLDERS: Record<string,string> = {
+// Somente pastas específicas; originais do acervo geral não são divulgados.
+export const DRIVE_FOLDERS: Readonly<Partial<Record<string,string>>> = {
   saepe: folder('1ntoKpVqr0NrNcQAomTHdfyxJDZeIrRIk'),
   caed: folder('1t3POZ5pPeldZCcj_A-__lNIR60AEM16C'),
   enem: folder('1DA1n1WOW2Py56s5BDFe6yItjMpL2bUiP'),
-  acervo: folder('1t2fKOg4VgN0HFfXOQMI_LmJEBlKC_D2l'),
 };
 export const INEP = 'https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/orientacoes/cronograma';
 export const subjectName=(s:string)=>s.charAt(0)+s.slice(1).toLocaleLowerCase('pt-BR');

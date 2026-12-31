@@ -49,8 +49,16 @@ test('PEM-017: contagem para o resultado em Brasília sem inventar a data das pr
  await expect(countdown).toContainText('ENEM 2026');
  await expect(countdown).toContainText('Data ainda não divulgada pelo Inep');
  await expect(countdown.getByRole('link',{name:/Cronograma oficial/})).toHaveAttribute('href','https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/orientacoes/cronograma');
- // Only verify the destination; opening anonymous Drive files is a separate external check.
- await page.goto('/demonstracao/professor');
- await expect(page.getByRole('link',{name:/Abrir o Drive da Ordem da Fênix 2026.3/})).toHaveAttribute('href','https://drive.google.com/drive/folders/1-FFbxuMp89eTroVF93jJA5CvUF2sHnEh?usp=sharing');
 });
 
+
+test('PEM-035: Ordem e professor encaminham apenas ao acervo autorizado',async({page})=>{
+ for(const section of ['ordem','professor']){
+  await page.goto(`/demonstracao/${section}`);
+  await expect(page.locator('a[href*="/drive/folders/"]')).toHaveCount(0);
+  const link=page.getByRole('link',{name:'Ver materiais autorizados'});
+  await expect(link).toHaveAttribute('href','/demonstracao/acervo');
+  await link.click();
+  await expect(page).toHaveURL(/\/demonstracao\/acervo$/);
+ }
+});

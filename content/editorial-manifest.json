@@ -76,7 +76,7 @@
       "permissions": {
         "link": {
           "approved": true,
-          "evidence": "Guia do próprio P.E.M.: histórico P15 em CHECKPOINT.md (24/09) e PR #40 (30/12) identificam o mesmo link confirmado."
+          "evidence": "Guia do próprio P.E.M.: registro histórico P15 (24/09, preservado no Git) e PR #40 (30/12) confirmam o link; acesso anônimo do PDF verificado em 30/12 (HTTP 200)."
         },
         "download": {
           "approved": false,

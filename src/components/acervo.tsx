@@ -4,7 +4,7 @@ import Link from 'next/link';
 import {FileText,Image as ImageIcon,Sparkles,ArrowUpRight} from 'lucide-react';
 import {MessageResponse} from '@/components/ai-elements/message';
 import acervo from '../../content/acervo.json';
-import {DRIVE_FOLDERS,ORDER} from '@/lib/content';
+import {DRIVE_FOLDERS} from '@/lib/content';
 import editorial from '../../content/editorial-manifest.json';
 import {publicEditorialResources} from '@/lib/editorial-policy.mjs';
 const recursos=publicEditorialResources(editorial.resources);
@@ -40,12 +40,12 @@ export function Acervo({base,initial}:{base:string;initial?:string}){
  },[open]);
  const pasta=pastas.find(p=>p.id===open)!;const plan=(acervo.plans as Record<string,string>)[open];
  const arquivos=recursos.filter(item=>item.folder===pasta.id);
- return <><header className="page-heading"><p className="eyebrow">ORDEM DA FÊNIX 2026.3</p><h1>Acervo organizado.</h1><p>Tudo o que a Casa preparou, separado por objetivo. Cada pasta tem o cronograma gerado pela IA Monarcas e os materiais da turma.</p></header>
+ const folderHref=DRIVE_FOLDERS[pasta.id];
+ return <><header className="page-heading"><p className="eyebrow">ORDEM DA FÊNIX 2026.3</p><h1>Acervo organizado.</h1><p>Materiais autorizados da turma e cronogramas organizados por objetivo.</p></header>
  <div className="folders">{pastas.map(p=><button key={p.id} className={`folder ${open===p.id?'on':''}`} onClick={()=>setOpen(p.id)}><span>{p.n}</span><b>{p.title}</b><small>{p.desc}</small></button>)}</div>
- <p style={{margin:"14px 0 0"}}><a className="text-link" href={ORDER} target="_blank" rel="noopener noreferrer">Abrir o Drive completo da Ordem da Fênix 2026.3 <ArrowUpRight size={16}/></a></p>
  <section className="folder-body"><h2>{pasta.n} · {pasta.title}</h2>
- <a className="text-link" href={DRIVE_FOLDERS[pasta.id]} target="_blank" rel="noopener noreferrer" style={{marginBottom:14}}>Abrir esta pasta no Drive <ArrowUpRight size={16}/></a>
- <p className="plan-help">O Drive é externo e o acesso depende das permissões dos arquivos e da pasta. Aprovar um link individual não autoriza a reprodução pelo P.E.M. nem o uso pelo tutor.</p>
+ {folderHref&&<a className="text-link" href={folderHref} target="_blank" rel="noopener noreferrer" style={{marginBottom:14}}>Abrir esta pasta no Drive <ArrowUpRight size={16}/></a>}
+ <p className="plan-help">O Drive é externo e o acesso depende das permissões de cada arquivo ou pasta. As pastas gerais não são divulgadas. Aprovar um link individual não autoriza a reprodução pelo P.E.M. nem o uso pelo tutor.</p>
  {arquivos.length>0&&<div className="resource-list">{arquivos.map(item=>{
   const titulo=<span><small>{item.kind==='pdf'?'PDF':'Resumo visual'} · {item.href?'Abrir no Drive':'Aguardando confirmação dos monitores'}</small>
    <h2>{item.kind==='pdf'?<FileText size={18}/>:<ImageIcon size={18}/>} {item.title}</h2></span>;

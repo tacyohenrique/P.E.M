@@ -13,3 +13,10 @@ __pycache__/
 *.pyc
 supabase/.temp/
 .vercel
+
+# Planejamento e arquivos locais de agentes
+/AGENTS.md
+/CLAUDE.md
+/CHECKPOINT.md
+/CONTEXTO.md
+/tasks/
