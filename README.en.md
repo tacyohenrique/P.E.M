@@ -53,7 +53,7 @@ The [CI guide](docs/CI.md) uses Node.js 22 and Python 3.12. On Linux, Chromium m
 
 Open a PR against `main`, inspect the Vercel preview and wait for `quality`. Only after approval and release authorization, publish through the existing Next.js/Node 22 project, then verify the demo, authorized login and link preview. Restore the last validated deployment if a regression occurs.
 
-See [current status](docs/STATUS.md), [checkpoint](CHECKPOINT.md) and the [teacher guide](docs/GUIA-PROFESSOR.txt).
+Operational documentation: [CI](docs/CI.md), [curriculum map](docs/MAPA-CURRICULAR.md), [OCR ingestion](docs/INGESTAO-OCR.md), and [editorial policy](docs/POLITICA-EDITORIAL.md). The [teacher guide](https://pem-monarcas.vercel.app/demonstracao/professor) is available in the portal.
 
 ## Content
 
