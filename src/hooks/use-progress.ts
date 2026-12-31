@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useState,useRef,useCallback} from 'react';
-import {emptyProgress,parseProgress,type Progress} from '@/lib/progress';
+import {emptyProgress,parseProgressComMateriais,type Progress} from '@/lib/progress';
 import {reconcile,type NoteConflict} from '@/lib/reconcile';
 import type {Identity} from '@/lib/identity';
 export function useProgress(user:Identity){
@@ -11,11 +11,12 @@ export function useProgress(user:Identity){
  const baseline=useRef<Progress|undefined>(undefined);
  const [failure,setFailure]=useState<'session'|'offline'|null>(null);
  const [attempt,retry]=useState(0);
+ const readyRef=useRef(false);
  const revision=useRef(0),changed=useRef(false),blocked=useRef(false),sending=useRef(false),latest=useRef(progress),generation=useRef(0);
- useEffect(()=>{let alive=true;setReady(false);setFailure(null);setConflict(null);baseline.current=undefined;blocked.current=false;changed.current=false;revision.current=0;
-  async function load(){let local=emptyProgress;let pending=false;let localRevision=0;try{const raw=JSON.parse(localStorage.getItem(key)||'null');local=parseProgress(raw?.progress||raw);pending=!!raw?.pending;localRevision=raw?.revision||0;baseline.current=raw?.base?parseProgress(raw.base):undefined;}catch{}
-   if(!alive)return;setProgress(local);latest.current=local;revision.current=localRevision;changed.current=pending;
-   if(sync)try{const r=await fetch('/api/progress');if(!r.ok){if(alive)setFailure(r.status===401?'session':'offline');throw Error();}const remote=await r.json();if(!alive)return;const server=parseProgress(remote.progress);
+ useEffect(()=>{let alive=true;readyRef.current=false;setReady(false);setFailure(null);setConflict(null);baseline.current=undefined;blocked.current=false;changed.current=false;revision.current=0;
+  async function load(){let local=emptyProgress;let pending=false;let localRevision=0;let localBase:Progress|undefined;try{const raw=JSON.parse(localStorage.getItem(key)||'null');local=await parseProgressComMateriais(raw?.progress||raw);pending=!!raw?.pending;localRevision=raw?.revision||0;localBase=raw?.base?await parseProgressComMateriais(raw.base):undefined;}catch{}
+   if(!alive)return;baseline.current=localBase;setProgress(local);latest.current=local;revision.current=localRevision;changed.current=pending;
+   if(sync)try{const r=await fetch('/api/progress');if(!r.ok){if(alive)setFailure(r.status===401?'session':'offline');throw Error();}const remote=await r.json();if(!alive)return;const server=await parseProgressComMateriais(remote.progress);if(!alive)return;
     if(user.kind==='turma'&&localRevision===0&&!baseline.current&&localStorage.getItem(key))pending=true;
     if(pending&&remote.revision!==localRevision){
      const {merged,conflicts}=reconcile(local,server,baseline.current);
@@ -23,7 +24,7 @@ export function useProgress(user:Identity){
       blocked.current=true;
       setConflict({notes:conflicts,merged,remote:server,revision:remote.revision});
       setSaved('Conflito entre cópias. Escolha as notas que deseja manter.');
-      setReady(true);
+      readyRef.current=true;setReady(true);
       return;
      }
      local=merged;
@@ -36,7 +37,7 @@ export function useProgress(user:Identity){
    }
    catch{if(alive){blocked.current=true;setFailure(current=>current??'offline');setSaved('Sem sincronização · cópia neste navegador');}}
    else setSaved(user.kind==='demo'?'Demonstração · dados deste navegador':'Salvo neste navegador');
-   if(alive)setReady(true);
+   if(alive){readyRef.current=true;setReady(true);}
   }void load();return()=>{alive=false;};
  },[key,user.kind,sync,attempt]);
  const update=useCallback((p:Progress)=>{try{localStorage.setItem(key,JSON.stringify({progress:p,revision:revision.current,pending:sync,base:baseline.current}));latest.current=p;generation.current++;setProgress(p);changed.current=true;setSaved('Salvo neste navegador');return true;}catch{setSaved('Falha ao salvar. Exporte suas anotações.');return false;}},[key,user.kind,sync]);
@@ -55,5 +56,5 @@ export function useProgress(user:Identity){
   revision.current=conflict.revision;
   if(update(merged)){blocked.current=false;setConflict(null);}
  }
- return {conflict:conflict?.notes[0],choose,progress,update,ready,saved,setSaved,syncBlocked:blocked.current,failure,retry:()=>retry(n=>n+1)};
+ return {conflict:conflict?.notes[0],choose,progress,getCurrentProgress:()=>latest.current,canUpdateCurrent:()=>readyRef.current&&!blocked.current,update,ready,saved,setSaved,syncBlocked:blocked.current,failure,retry:()=>retry(n=>n+1)};
 }

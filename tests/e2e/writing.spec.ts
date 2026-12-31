@@ -68,7 +68,8 @@ test('public login and professor guide use the demo without private data',async(
  await page.goto('/estudar');await expect(page).toHaveURL(/\/$/);
  await page.getByRole('link',{name:/Conheça a visita guiada/}).click();
  await expect(page).toHaveURL(/\/demonstracao\/professor$/);
- await expect(page.getByRole('link',{name:/Abrir o Drive da Ordem da Fênix 2026.3/})).toBeVisible();
+ await expect(page.getByRole('link',{name:'Ver materiais autorizados'})).toHaveAttribute('href','/demonstracao/acervo');
+ await expect(page.locator('a[href*="/drive/folders/"]')).toHaveCount(0);
 });
 
 test('PEM-044 protege o rascunho e o histórico no celular',async({page})=>{

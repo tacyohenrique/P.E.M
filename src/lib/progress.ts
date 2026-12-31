@@ -1,3 +1,4 @@
+import {normalizarChavesMateriais} from './material-aliases';
 import {parseReviews,type Review} from './flashcards';
 export type Position={subject:string;topic:string;index:number;errorsOnly:boolean};
 import {lerSimulado,type Prova} from './simulado';
@@ -20,4 +21,10 @@ export function parseProgress(value:unknown):Progress{
    positions[key]={subject:item.subject,topic:item.topic,index:item.index,errorsOnly:item.errorsOnly};
  }
  return {simulado:lerSimulado(x.simulado),reviews:parseReviews(x.reviews),positions,read:record<boolean>(x.read,'boolean'),notes:record<string>(x.notes,'string'),answers:record<number>(x.answers,'number'),pendingErrors:record<boolean>(x.pendingErrors,'boolean'),materials:record<boolean>(x.materials,'boolean'),lastLesson:typeof x.lastLesson==='string'?x.lastLesson:undefined};
+}
+
+/** Normalize obsolete, private material identifiers without retaining them in the catalog. */
+export async function parseProgressComMateriais(value:unknown):Promise<Progress>{
+ const progress=parseProgress(value);
+ return {...progress,materials:await normalizarChavesMateriais(progress.materials)};
 }

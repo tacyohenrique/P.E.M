@@ -3,12 +3,48 @@ import {checkEditorial} from './check-editorial.mjs';
 checkAssets();
 console.log('Acervo editorial:',checkEditorial());
 import fs from 'node:fs';
+import {createHash} from 'node:crypto';
 import {optionOrder} from '../src/lib/answer-order.mjs';
 import assert from 'node:assert/strict';
 const data=JSON.parse(fs.readFileSync('content/catalog.json','utf8')),base=JSON.parse(fs.readFileSync('content/baseline.json','utf8'));
 for(const key of ['lessons','quiz','cards','materials'])assert.ok(data[key].length>=base[key],`${key}: conteúdo perdido`);
 assert.equal(data.enemLearning.units.length,base.enemUnits);assert.ok(data.enemLearning.videos.length>=base.videos);assert.ok(data.enemLearning.questions.length>=base.enemQuestions);
-for(const url of base.materialLinks)assert.ok(data.materials.some(m=>m.url===url),`Link perdido: ${url}`);
+const linkHash=url=>createHash('sha256').update(url).digest('hex');
+assert.deepEqual(data.materials.map(item=>linkHash(item.url)),base.materialLinkHashes,'Links da Biblioteca alterados ou fora de ordem');
+ // The five original URLs were retired for privacy. Verify that their approved
+ // replacements remain in both Biblioteca and baseline, and no raw identifier
+ // remains in active text sources (the hashes cannot be used as Drive IDs).
+const aliases=JSON.parse(fs.readFileSync('content/material-aliases.json','utf8'));
+const editorial=JSON.parse(fs.readFileSync('content/editorial-manifest.json','utf8'));
+const migrated=['mutacoes','mutacoes-causas','revolucao-russa','direct-speech','reported-speech'];
+assert.equal(data.materials.length,25);
+assert.equal(base.materialLinkHashes.length,25);
+assert.equal(new Set(data.materials.map(item=>item.id)).size,25);
+assert.equal(new Set(base.materialLinkHashes).size,25);
+assert.equal(Object.keys(aliases).length,5);
+assert.ok(Object.keys(aliases).every(digest=>/^[a-f0-9]{64}$/.test(digest)));
+assert.deepEqual(Object.values(aliases).sort(),migrated.map(id=>'biblioteca-'+id).sort());
+const migratedPositions=[4,5,15,23,24];
+for(const [index,resourceId] of migrated.entries()){
+ const approved=editorial.resources.find(item=>item.id===resourceId);
+ const entry=data.materials[migratedPositions[index]];
+ assert.equal(approved?.permissions.link.approved,true,'Material substituto precisa de licença para link');
+ assert.equal(entry.id,'biblioteca-'+resourceId);
+ assert.equal(entry.type,'PDF');
+ assert.equal(entry.title,approved.title.split(' – ').at(-1));
+ assert.equal(entry.url,approved.href);
+ assert.equal(linkHash(entry.url),base.materialLinkHashes[migratedPositions[index]]);
+}
+for(const dir of ['src','content','public','scripts','tests','docs'])for(const file of fs.readdirSync(dir,{recursive:true})){
+ const full=`${dir}/${file}`;
+ if(!fs.statSync(full).isFile()||! /\.(json|tsx?|mjs|js|css|md|ya?ml|html|txt)$/.test(full))continue;
+ const text=fs.readFileSync(full,'utf8');
+ for(const match of text.matchAll(/(?<![A-Za-z0-9_-])[A-Za-z0-9_-]{33}(?![A-Za-z0-9_-])/g)){
+   const digest=createHash('sha256').update('pem:library:private:v1:'+match[0]).digest('hex');
+   assert.ok(!Object.hasOwn(aliases,digest),`Identificador de material retirado presente em ${full}`);
+ }
+}
+
 for(const q of data.lessons){assert.ok(q.options[q.answer]);assert.equal(q.text.length>=2,true);}
 const ids=new Set();
 const enunciados=new Set();

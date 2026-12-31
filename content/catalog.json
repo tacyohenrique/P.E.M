@@ -41,22 +41,22 @@
       "icon": 4
     },
     {
-      "id": "1BUcFSowc3fAe1-LJ1379zqzGjKlVSyCi",
-      "title": "MUTAÇÕES",
+      "id": "biblioteca-mutacoes",
+      "title": "Mutações",
       "subject": "BIOLOGIA",
-      "type": "Resumo visual",
-      "url": "https://drive.google.com/file/d/1BUcFSowc3fAe1-LJ1379zqzGjKlVSyCi/view?usp=drivesdk",
-      "original": "MUTAÇÕES",
+      "type": "PDF",
+      "url": "https://drive.google.com/file/d/1s-P79P28bD05a8UePaEj8TKOyig1RfN4/view",
+      "original": "mutacoes.pdf",
       "symbol": "Semente da herança",
       "icon": 5
     },
     {
-      "id": "1m2oz5zaihiXCXX_OCEeT7lkNOhD-5egm",
-      "title": "MUTAÇÕES - CAUSAS",
+      "id": "biblioteca-mutacoes-causas",
+      "title": "Mutações: causas",
       "subject": "BIOLOGIA",
-      "type": "Resumo visual",
-      "url": "https://drive.google.com/file/d/1m2oz5zaihiXCXX_OCEeT7lkNOhD-5egm/view?usp=drivesdk",
-      "original": "MUTAÇÕES - CAUSAS",
+      "type": "PDF",
+      "url": "https://drive.google.com/file/d/1Q0fr3uhgKEeCr-DRH7eb4yP7LzNM08l6/view",
+      "original": "mutacoes-causas.pdf",
       "symbol": "Código da vida",
       "icon": 6
     },
@@ -151,12 +151,12 @@
       "icon": 15
     },
     {
-      "id": "1MDyaSBMi-yxbcKfwr_7r2R2rMsZXP4CD",
-      "title": "REVOLUÇÃO RUSSA",
+      "id": "biblioteca-revolucao-russa",
+      "title": "Revolução Russa (recorte: contexto e causas)",
       "subject": "HISTÓRIA",
-      "type": "Resumo visual",
-      "url": "https://drive.google.com/file/d/1MDyaSBMi-yxbcKfwr_7r2R2rMsZXP4CD/view?usp=drivesdk",
-      "original": "REVOLUÇÃO RUSSA",
+      "type": "PDF",
+      "url": "https://drive.google.com/file/d/1y_vlFbrEoybCe-mnHf3-vup6xjvoYd-L/view",
+      "original": "revolucao-russa.pdf",
       "symbol": "Cristal da experiência",
       "icon": 16
     },
@@ -231,22 +231,22 @@
       "icon": 3
     },
     {
-      "id": "1EcIPUAYROu3yH5-3oOuu6M1nT3WfVpiH",
-      "title": "DIRECT SPEECH",
+      "id": "biblioteca-direct-speech",
+      "title": "Direct speech",
       "subject": "INGLÊS",
-      "type": "Resumo visual",
-      "url": "https://drive.google.com/file/d/1EcIPUAYROu3yH5-3oOuu6M1nT3WfVpiH/view?usp=drivesdk",
-      "original": "DIRECT SPEECH",
+      "type": "PDF",
+      "url": "https://drive.google.com/file/d/1QN7kGsbob3A2EFtIdxO-rMKrm9jonrDG/view",
+      "original": "direct-speech.pdf",
       "symbol": "Pergaminho das relações",
       "icon": 4
     },
     {
-      "id": "1KbCAQdLcbyzhiKiHtjLI1KEgYSfgR1yu",
-      "title": "REPORTED SPEECH",
+      "id": "biblioteca-reported-speech",
+      "title": "Reported speech",
       "subject": "INGLÊS",
-      "type": "Resumo visual",
-      "url": "https://drive.google.com/file/d/1KbCAQdLcbyzhiKiHtjLI1KEgYSfgR1yu/view?usp=drivesdk",
-      "original": "REPORTED SPEECH",
+      "type": "PDF",
+      "url": "https://drive.google.com/file/d/1ozfpbXVV-8NAFNFM0b53JYowsetJZhsS/view",
+      "original": "reported-speech.pdf",
       "symbol": "Semente da herança",
       "icon": 5
     }
