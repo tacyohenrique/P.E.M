@@ -56,6 +56,8 @@ O [CI](docs/CI.md) usa Node.js 22 e Python 3.12. No Linux, os navegadores podem 
 
 Abra um PR para `main`, confira a prévia da Vercel e aguarde o job `quality`. Após aprovação e decisão de publicação, use o projeto existente com preset Next.js e Node 22. Confira a demonstração, o login autorizado e a prévia de compartilhamento no domínio oficial. Em regressão, restaure o último deployment validado na Vercel.
 
+Não versione credenciais, dados de estudantes, PDFs privados, saídas de testes nem anotações locais de agentes. Consulte a documentação da versão instalada do Next.js para alterações de framework.
+
 Documentação operacional: [CI](docs/CI.md), [mapa curricular](docs/MAPA-CURRICULAR.md), [ingestão de OCR](docs/INGESTAO-OCR.md) e [política editorial](docs/POLITICA-EDITORIAL.md). O [guia do professor](https://pem-monarcas.vercel.app/demonstracao/professor) está disponível no portal.
 
 ## Conteúdo
