@@ -10,7 +10,7 @@ type Row=Record<string,unknown>;
 type User={id:string;email:string;password:string};
 const users:User[]=[];
 const tables:Record<string,Row[]>={turma_progress:[],turma_essays:[],turma_sessions:[],profiles:[],roster:[],admin_access:[],reset_requests:[],progress:[],essays:[],essay_shares:[],rate_limits:[]};
-let falhaCota=false;
+let falhaCota=false;let falhaFechamento='';
 const keys:Record<string,string>={reset_requests:'identifier',progress:'user_id',turma_progress:'user_id',turma_essays:'id',turma_sessions:'user_id',essays:'id'};
 function account(matricula:string,nome:string,area:'aluno'|'admin',activated:boolean){
  const id=randomUUID(),admin=area==='admin',identifier=hash(admin?`admin:${matricula}`:matricula);
@@ -47,11 +47,12 @@ function rest(req:IncomingMessage,name:string,query:URLSearchParams,body:unknown
   if(!row){row={key:bucket,count:0,expires_at:new Date(Date.now()+seconds*1000).toISOString()};tables.rate_limits.push(row);}
   row.count=Number(row.count)+1;return [200,Number(row.count)<=max_count];
  }
+ if(req.method==='PATCH'&&body&&typeof body==='object'&&((falhaFechamento==='cadastro'&&'activated_at' in body)||(falhaFechamento==='pedido'&&name==='reset_requests'&&'resolved_at' in body)))return [503,{code:'FIXTURE',message:'Fechamento indisponível'}];
  const table=tables[name];if(!table)throw Error(`Tabela não prevista: ${name}`);
  let rows:Row[];
  if(req.method==='POST'){
   rows=[body].flat() as Row[];const key=keys[name];
-  for(const row of rows){if(name==='essays'||name==='turma_essays'){row.id??=randomUUID();row.created_at??=new Date().toISOString();}const old=key?table.find(item=>item[key]===row[key]):undefined;if(old)Object.assign(old,row);else table.push(row);}
+  for(const row of rows){if(name==='essays'||name==='turma_essays'){row.id??=randomUUID();row.created_at??=new Date().toISOString();}const old=key?table.find(item=>item[key]===row[key]):undefined;if(old){if(!String(req.headers.prefer).includes('resolution=ignore-duplicates'))Object.assign(old,row);}else table.push(row);}
  }else{
   rows=table.filter(row=>match(row,query));
   const user=owner(req);
@@ -73,7 +74,7 @@ createServer(async(req,res)=>{
  const send=(status:number,data?:unknown)=>{res.writeHead(status,{'Content-Type':'application/json'});res.end(data===undefined?'':JSON.stringify(data));};
  try{
   let raw='';for await(const chunk of req)raw+=chunk;const body=raw?JSON.parse(raw):undefined;
-  if(path==='/controle'){if(req.method==='POST'){groq={modo:'normal',texto:'Resposta de teste.',atraso:0,...body};pedidos=[];tables.rate_limits=[];falhaCota=body?.falhaCota===true;}return send(200,{pedidos});}
+  if(path==='/controle'){if(req.method==='POST'){groq={modo:'normal',texto:'Resposta de teste.',atraso:0,...body};pedidos=[];tables.rate_limits=[];falhaCota=body?.falhaCota===true;falhaFechamento=body?.falhaFechamento??'';}return send(200,{pedidos});}
   if(path==='/controle/admin'&&req.method==='POST'){
    // Cada cenário de administração começa sem código/pedido emitido por outro teste.
    // Apenas os dois cadastros fictícios usados pelos testes de recuperação.

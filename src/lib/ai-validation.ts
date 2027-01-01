@@ -19,6 +19,14 @@ export const essayResult=z.object({summary:z.string().min(1).max(700),priorities
 export function validateEssay(value:unknown,text:string){
  const result=essayResult.parse(value);
  if(result.priorities.some(priority=>!priority.evidence.trim()||!priority.suggestion.trim()||!text.includes(priority.evidence)))throw Error('O feedback contém um trecho que não está no texto.');
- if(/(?:nota|pontua[cç][aã]o|score)\s*(?:final|total|estimada|de|:|é|seria|=)*\s*\d|\d\s*pontos/i.test(JSON.stringify(result)))throw Error('Pontuação não habilitada.');
+ // Only human-authored verbatim evidence and structural competency IDs may carry numbers.
+ // Accept qualitative prose only; digit/grade projections are never formatted as feedback.
+ const prose=[result.summary,...result.priorities.map(p=>p.suggestion)];
+ const graded=(s:string)=>{
+  const t=s.normalize('NFKD').replace(/[\p{M}\p{Cf}]/gu,'').toLowerCase();
+  return /\p{N}|%/u.test(t)||/\b(?:notas?|scores?|escores?|pontuacoes|pontuacao|pontuaria|percentual|porcentagem|cem|cento|duzent[oa]s|trezent[oa]s|quatrocent[oa]s|quinhent[oa]s|seiscent[oa]s|setecent[oa]s|oitocent[oa]s|novecent[oa]s|mil)\b/u.test(t)||/\b(?:zero|um|dois|tres|quatro|cinco|seis|sete|oito|nove|dez|vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa)\s+pontos?\b/u.test(t);
+ };
+ if(prose.some(graded))throw Error('Pontuação não habilitada.');
+
  return {feedback:`${result.summary}\n\n${result.priorities.map((priority,index)=>`${index+1}. **Competência ${priority.competency}**\n\n> ${priority.evidence}\n\n${priority.suggestion}`).join('\n\n')}\n\nFeedback formativo; nenhuma nota foi atribuída. Referência: Cartilha do Participante Inep 2026.`};
 }

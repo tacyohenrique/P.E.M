@@ -43,9 +43,12 @@ export async function POST(req:Request){
     if(result.error)return json({error:DOWN},503);
     epoch=result.data?.epoch;
     if(!epoch){
-     const created=await db.from('turma_sessions').insert({user_id:found.id,epoch:crypto.randomUUID()}).select('epoch').single();
+     // Concurrent first logins must reuse the winner's epoch, never rotate it.
+     const created=await db.from('turma_sessions').upsert({user_id:found.id,epoch:crypto.randomUUID()},{onConflict:'user_id',ignoreDuplicates:true});
      if(created.error)return json({error:DOWN},503);
-     epoch=created.data.epoch;
+     const stored=await db.from('turma_sessions').select('epoch').eq('user_id',found.id).single();
+     if(stored.error||!stored.data?.epoch)return json({error:DOWN},503);
+     epoch=stored.data.epoch;
     }
    }
    await attempt.right();await dropOther('turma');(await cookies()).set(TURMA_COOKIE,sessionToken({...found,epoch}),cookieOptions);

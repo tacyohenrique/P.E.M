@@ -1,3 +1,4 @@
+import {assertStagingTarget} from './staging-guard';
 import {test,expect} from '@playwright/test';
 import {createClient} from '@supabase/supabase-js';
 import {createHmac,randomBytes,randomInt,randomUUID} from 'node:crypto';
@@ -7,8 +8,8 @@ import {readFile} from 'node:fs/promises';
 test('real accounts: activation race, expiry, login, admin, isolation and revocation',async({browser,request,baseURL},testInfo)=>{
  test.skip(process.env.PEM_REAL_AUTH_TESTS!=='1','Requires explicit PEM_REAL_AUTH_TESTS=1 and server credentials.');
  test.setTimeout(300000);
- process.loadEnvFile('.env.local');
- expect(process.env.SUPABASE_URL==='https://jfvfckkulpcqvhkjwgvy.supabase.co').toBe(true);
+ process.loadEnvFile('.env.staging.local');
+ assertStagingTarget(baseURL,process.env.SUPABASE_URL,process.env.PEM_STAGING_PROJECT_REF);
  const db=createClient(process.env.SUPABASE_URL!,process.env.SUPABASE_SERVICE_ROLE_KEY!,{auth:{persistSession:false,autoRefreshToken:false}});
  const hash=(value:string)=>createHmac('sha256',process.env.IDENTITY_HMAC_KEY!).update(value).digest('hex');
  const fixture=randomUUID();const password=`Pem!${randomBytes(20).toString('hex')}`;

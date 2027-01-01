@@ -1,16 +1,16 @@
 import 'server-only';
 import { cookies } from 'next/headers';
-import { createServerClient } from '@supabase/ssr';
+import { createServerClient,type CookieMethodsServer } from '@supabase/ssr';
 import {adminDb} from './admin';
 import type { Identity } from '../identity';
 import {activeRegistration,readSession,TURMA_COOKIE} from './turma';
 export const UPSTREAM='https://pem-monarcas-estudos.tacyohenrique07.chatgpt.site';
 export const configured=()=>Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_ANON_KEY && process.env.SUPABASE_SERVICE_ROLE_KEY && process.env.IDENTITY_HMAC_KEY);
-export async function supabaseSession(){
- const jar=await cookies();
+export async function supabaseSession(cookieMethods?:CookieMethodsServer){
+ const jar=cookieMethods?null:await cookies();
  return createServerClient(process.env.SUPABASE_URL!,process.env.SUPABASE_ANON_KEY!,{
-  cookies:{getAll:()=>jar.getAll(),setAll:values=>{
-   try{values.forEach(({name,value,options})=>jar.set(name,value,options));}
+  cookies:cookieMethods??{getAll:()=>jar!.getAll(),setAll:values=>{
+   try{values.forEach(({name,value,options})=>jar!.set(name,value,options));}
    catch{/* Server Components cannot refresh cookies; route handlers can. */}
   }}
  });

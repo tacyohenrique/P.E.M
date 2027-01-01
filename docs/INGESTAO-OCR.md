@@ -75,3 +75,7 @@ A suíte inclui exemplos sintéticos de identidade, PNG alterado, PDF trocado,
 duplicata, SHA divergente, fila e ledger inconsistentes, página previamente
 autorizada, notas, symlink de temporário, reaplicação sem alterações, backup e
 restauração. Nenhuma entrada de revisão real ou fonte privada está nos testes.
+
+### Índice de conteúdo revisado
+
+Para `scripts/index-reviewed.ts`, mantenha o manifesto, os originais e o checkpoint em diretórios privados, controlados pela pessoa que executa a revisão. Durante a leitura e a gravação, não permita que outros processos ou usuários alterem ou renomeiem esses diretórios. A validação do caminho real e as gravações atômicas do cache não substituem essa condição. O modo de validação não indexa conteúdo remoto; qualquer indexação real exige uma decisão separada.

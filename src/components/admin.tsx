@@ -32,7 +32,7 @@ export function Admin(){
  }
  const list=listarTurma(roster,requests,search,filter);
  return <main id="main" className="main-content">
-  <button className="text-link" onClick={async()=>{await fetch('/api/logout',{method:'POST'});location.href='/';}}>Sair da administração</button>
+  <button className="text-link" onClick={async()=>{try{if(!(await fetch('/api/logout',{method:'POST'})).ok)throw Error('Saída não confirmada.');location.href='/';}catch{setStatus('Não foi possível confirmar a saída. Tente novamente.');}}}>Sair da administração</button>
   <header className="page-heading"><p className="eyebrow">ADMINISTRAÇÃO · 3º A DS</p><h1>Acompanhar os acessos.</h1><p>Gerencie ativação e recuperação da turma. Os textos e as anotações pessoais não aparecem neste painel.</p></header>
   <div className="controls"><Input aria-label="Buscar aluno" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Buscar por nome ou matrícula"/><select aria-label="Mostrar" value={filter} onChange={e=>setFilter(e.target.value as Filtro)}><option value="todos">Toda a turma</option><option value="recuperar">Pediram recuperação</option><option value="ativar">Aguardando ativação</option></select><Button variant="outline" disabled={busy} onClick={()=>void load()}>Atualizar turma</Button></div>
   <p role="status">{status}</p>

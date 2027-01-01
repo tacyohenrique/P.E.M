@@ -73,3 +73,11 @@ Operational documentation: [CI](docs/CI.md), [curriculum map](docs/MAPA-CURRICUL
 After `npm ci`, run `npm run check:curriculum` with Node.js 22. The synthetic sample contains one group, one linked document and one pending document. The check rejects duplicates, empty IDs, invalid references and inconsistent totals. Only aggregates are printed. Source documents stay outside Git and pedagogical review remains open.
 
 [Public Trello board](https://trello.com/b/ybWR87bB)
+
+### Testing without production access
+
+CI uses local fake services for class login, cross-browser storage and legacy note imports. Cold Chromium JavaScript on `/demonstracao` is limited to 816,000 decoded bytes and 260,000 encoded bytes and may grow at most 2% against the PR base.
+
+The two real-service suites are separate opt-in staging checks, not production acceptance. Use a clean checkout, loopback application, a disposable migrated Supabase project with **synthetic class data only**, and a separate staging configuration (`PEM_STAGING_PROJECT_REF`, `.env.staging.local`). Independently verify targets, expiry, cleanup and budget before enabling an individual suite. Never reuse a production credential. Retain only aggregate results.
+
+The private V2/V3 map can be checked outside the repository with `npm run check:curriculum -- --map PRIVATE_PATH`. Optional contextual links do not impose dependencies. Structural validation does not imply teacher approval or publication rights.
