@@ -34,6 +34,8 @@ test('quem recebeu um código cria a senha pessoal e entra com ela',async({page,
  await page.goto('/');await page.getByRole('button',{name:'Tenho um código para criar minha senha pessoal'}).click();
  await page.getByLabel('Matrícula',{exact:true}).fill('9900002');await page.getByLabel('Código de ativação ou recuperação').fill(codigo);await page.getByLabel('Crie uma senha pessoal').fill('Nova-Senha-de-Teste-2');
  await page.getByRole('button',{name:'Definir senha'}).click();await expect(page.getByText('Senha definida.',{exact:false})).toBeVisible();
+ const again=await page.request.post('/api/activate',{headers:{origin:new URL(page.url()).origin},data:{matricula:'9900002',code:codigo,senha:'Outra-Senha-de-Teste-3'}});
+ expect(again.status()).toBe(400); // A consumed activation code cannot change the password twice.
  await entrar(page,'9900002','Nova-Senha-de-Teste-2');await expect(page).toHaveURL(/\/estudar$/);
 });
 test('de aluno para administração sem sair antes, e de volta',async({page})=>{
@@ -62,4 +64,32 @@ test('tentativas erradas param na conta e na rede, e o aviso manda esperar',asyn
  // o painel não revela quais matrículas são de administrador
  for(let i=0;i<8;i++)expect((await tentar(page,'9909999','Errada-123456',`10.3.3.${i}`,'admin')).status()).toBe(401);
  expect((await tentar(page,'9909999','Errada-123456','10.3.4.1','admin')).status()).toBe(429);
+});
+
+test('ativação mantém os mesmos limites e respostas para matrículas sintéticas presentes e ausentes',async({request,baseURL})=>{
+ const headers={origin:baseURL!};
+ for(const area of ['student','admin']){
+  for(let i=0;i<6;i++){
+   const submit=(matricula:string)=>request.post('/api/activate',{headers,data:{area,matricula,code:'codigo-ficticio-invalido',senha:'Apenas-Homologacao-2026!'}});
+   const [a,b]=await Promise.all([submit('9900001'),submit('9999999')]);
+   expect([a.status(),await a.json()]).toEqual([b.status(),await b.json()]);
+   expect(a.status()).toBe(i<5?400:429);
+  }
+ }
+});
+
+test('não confirma ativação sem concluir o cadastro ou o pedido fictício',async({request,baseURL})=>{
+ const headers={origin:baseURL!}; const matricula='9900007';
+ expect((await request.post('/api/login',{headers,data:{area:'admin',matricula:'9900001',senha:SENHA_ADMIN}})).ok()).toBe(true);
+ const {roster}=await (await request.get('/api/admin')).json();
+ const {identifier}=roster.find((r:{matricula:string})=>r.matricula===matricula);
+ for(const falhaFechamento of ['cadastro','pedido']){
+  const issued=await request.post('/api/admin',{headers,data:{identifier}});
+  expect(issued.status()).toBe(200);
+  const {code}=await issued.json();
+  await request.post(SERVICOS+'/controle',{data:{falhaFechamento}});
+  const r=await request.post('/api/activate',{headers,data:{matricula,code,senha:SENHA_ALUNO}});
+  expect(r.status()).toBe(503);expect(await r.json()).not.toHaveProperty('ok');
+ }
+ await request.post(SERVICOS+'/controle',{data:{}});
 });

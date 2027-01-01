@@ -12,3 +12,9 @@ test('all source files are valid UTF-8 without replacement characters',()=>{
 test('countdown uses Brasilia calendar at midnight boundaries and clamps past dates',()=>{assert.equal(daysUntil('2026-11-08',new Date('2026-11-08T01:00:00Z')),1);assert.equal(daysUntil('2026-11-08',new Date('2026-11-08T03:00:00Z')),0);assert.equal(daysUntil('2026-11-08',new Date('2026-11-10T03:00:00Z')),0);});
 test('invalid local data does not become progress',()=>{assert.deepEqual(parseProgress(null).read,{});assert.deepEqual(parseProgress({read:{a:true,b:'false'},answers:{a:1,b:'1'}}).read,{a:true});assert.deepEqual(parseProgress({answers:{a:1,b:'1'}}).answers,{a:1});});
 test('requests require exact origin and enforce streamed byte limit',async()=>{const create=(body:string,origin:string)=>new Request('https://pem.test/api/chat',{method:'POST',headers:{origin,'content-type':'application/json'},body});await assert.rejects(readJson(create('{}','https://hostile.test')));await assert.rejects(readJson(create('123456789','https://pem.test'),8));assert.deepEqual(await readJson(create('{"ok":true}','https://pem.test')),{ok:true});});
+
+test('respostas guardam somente índices inteiros válidos, preservando a quinta opção histórica',()=>{
+ const values={first:0,last:4,'trimestre-0':3,'lesson-aula-1':4,'trimestre-1':2,'lesson-aula-2':0,neg:-999,frac:1.5,nan:NaN,big:5,str:'1'};
+ const result=parseProgress({answers:values,notes:{'aula-1':'continua aqui'}});
+ assert.deepEqual(result.answers,{first:0,last:4,'trimestre-1':2,'lesson-aula-2':0});assert.equal(result.notes['aula-1'],'continua aqui');
+});

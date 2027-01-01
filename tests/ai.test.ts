@@ -50,3 +50,12 @@ test('Groq requires an explicit opt-in in addition to the server key',async t=>{
  delete process.env.GROQ_API_KEY;
  assert.equal(groqConfigured(),false);
 });
+
+test('nenhuma projeção numérica em prosa; trecho literal do estudante pode conter ano ou quantidade',()=>{
+ const text='Em 1988 houve uma mudança.';const priority={competency:2,evidence:'Em 1988',suggestion:'Dê contexto ao exemplo.'};
+ const valid={summary:'A tese está clara.',priorities:[priority,priority,priority]};assert.match(validateEssay(valid,text).feedback,/1988/);
+ for(const s of ['Nota projetada: 980.','Estimativa: ９８０.','Resultado: novecentos e oitenta.','Sugiro oito pontos.','98%']){
+  assert.throws(()=>validateEssay({...valid,summary:s},text),/Pontuação/);
+  assert.throws(()=>validateEssay({...valid,priorities:[{...priority,suggestion:s},priority,priority]},text),/Pontuação/);
+ }
+});

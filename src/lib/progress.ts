@@ -14,13 +14,15 @@ export function parseProgress(value:unknown):Progress{
  if(!value||typeof value!=='object')return structuredClone(emptyProgress);
  const x=value as Partial<Progress>;
  const record=<T>(v:unknown,type:string):Record<string,T>=>!v||typeof v!=='object'?{}:Object.fromEntries(Object.entries(v).filter(([k,val])=>k.length<150&&typeof val===type));
+ // A-C in authored lessons/quarter quizzes, A-E in historical/imported ENEM answers.
+ const answers=Object.fromEntries(Object.entries(record<number>(x.answers,'number')).filter(([k,v])=>Number.isSafeInteger(v)&&v>=0&&v<(/^(trimestre-\d+$|lesson-aula-\d+$)/.test(k)?3:5)));
  const positions:Record<string,Position>={};
  for(const key of ['questions','enem','cards']){
   const item=x.positions?.[key];
   if(item&&typeof item.subject==='string'&&typeof item.topic==='string'&&Number.isSafeInteger(item.index)&&item.index>=0&&typeof item.errorsOnly==='boolean')
    positions[key]={subject:item.subject,topic:item.topic,index:item.index,errorsOnly:item.errorsOnly};
  }
- return {simulado:lerSimulado(x.simulado),reviews:parseReviews(x.reviews),positions,read:record<boolean>(x.read,'boolean'),notes:record<string>(x.notes,'string'),answers:record<number>(x.answers,'number'),pendingErrors:record<boolean>(x.pendingErrors,'boolean'),materials:record<boolean>(x.materials,'boolean'),lastLesson:typeof x.lastLesson==='string'?x.lastLesson:undefined};
+ return {simulado:lerSimulado(x.simulado),reviews:parseReviews(x.reviews),positions,read:record<boolean>(x.read,'boolean'),notes:record<string>(x.notes,'string'),answers,pendingErrors:record<boolean>(x.pendingErrors,'boolean'),materials:record<boolean>(x.materials,'boolean'),lastLesson:typeof x.lastLesson==='string'?x.lastLesson:undefined};
 }
 
 /** Normalize obsolete, private material identifiers without retaining them in the catalog. */

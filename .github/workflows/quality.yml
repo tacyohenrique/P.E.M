@@ -53,8 +53,8 @@ jobs:
           path: test-results/pem-051-comparison.json
           if-no-files-found: error
           retention-days: 5
-      - name: Validar revogação de sessão com armazenamento fictício habilitado
-        run: npm run test:e2e -- --project=contas tests/e2e/contas/turma-sessao.spec.ts
+      - name: Validar revogação e migração entre aparelhos com armazenamento fictício
+        run: npm run test:e2e -- --project=contas tests/e2e/contas/turma-sessao.spec.ts tests/e2e/contas/turma-storage.spec.ts
         env:
           PEM_TURMA_STORAGE: "true"
       - name: Validar opt-in de visitantes com serviços fictícios

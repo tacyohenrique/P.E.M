@@ -1,23 +1,20 @@
 import assert from 'node:assert/strict';
-import {validateCurriculum,normal} from './validate-curriculum.mjs';
+import {validatePrivateGraph} from './validate-private-graph.mjs';
+import {validateCurriculum} from './validate-curriculum.mjs';
 const label=(value)=>typeof value==='string'&&value.trim().length>0;
 const integer=(value)=>Number.isInteger(value)&&value>0;
-const key=(subject,title)=>JSON.stringify([subject,normal(title)]);
 /** Validação de estrutura e contagens: não declara qualidade/autoridade pedagógica. Somente o agregado sai do comando. */
 export function validatePrivateCurriculum(map){
  const totals=validateCurriculum(map);
- assert.equal(map.version,2,'Versão do mapa privado não reconhecida');
+ const graph=validatePrivateGraph(map);
  assert.ok(/^[a-f0-9]{64}$/.test(map.manifestSha256),'Identidade do manifesto ausente');
- const groups=new Set(map.groups.map(g=>key(g.subject,g.title))),positions=new Set();
+ const positions=new Set();
  for(const group of map.groups){
   const {track,position}=group.studyOrder||{};
   assert.ok(integer(track)&&integer(position)&&Array.isArray(group.images)&&group.images.length>0,'Ordem de estudo sem evidência');
   const slot=JSON.stringify([group.subject,track,position]);
   assert.ok(!positions.has(slot),'Posição de estudo duplicada');positions.add(slot);
-  for(const prerequisite of group.prerequisites||[]){
-   assert.ok(label(prerequisite)&&normal(prerequisite)!==normal(group.title)&&groups.has(key(group.subject,prerequisite)),'Pré-requisito sem vínculo válido');
-  }
-  assert.ok(['proposta_pendente_professor','nao_mapeado'].includes(group.prerequisiteStatus),'Estado de pré-requisito não reconhecido');
+
  }
  let indirect=0,supplemental=0,withoutTopic=0;
  for(const doc of map.documents){
@@ -39,5 +36,5 @@ export function validatePrivateCurriculum(map){
  }
  const counts={assadProgressDocumentLinks:indirect,supplementalLinks:supplemental,withoutTopic};
  for(const [field,count] of Object.entries(counts))assert.equal(map.summary[field],count,'Contagem complementar inconsistente');
- return {...totals,...counts,approval:'pending'};
+ return {...totals,...counts,...graph,approval:'pending'};
 }

@@ -76,3 +76,11 @@ O [Inep](https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enem/result
 Após `npm ci`, execute `npm run check:curriculum` com Node.js 22. A amostra sintética tem um grupo, um documento vinculado e um pendente. O teste também rejeita duplicatas, identificadores vazios, referências inválidas e totais divergentes. Só os totais aparecem na saída. Os originais ficam fora do Git e a revisão pedagógica de P16 segue aberta.
 
 [Trello público](https://trello.com/b/ybWR87bB)
+
+### Validação sem acessar produção
+
+O CI usa serviços fictícios locais para sessão, migração entre dois navegadores e importação de notas da turma. O Chromium mede o JavaScript inicial de `/demonstracao` em contexto novo: reprova acima de 816.000 bytes descomprimidos ou 260.000 bytes comprimidos ou se o candidato crescer mais de 2% em relação à base do PR.
+
+`accounts-real` e `ai-real` não fazem parte desse aceite. Só executar por decisão separada: usar checkout sem credenciais de produção, app em loopback, projeto Supabase de staging descartável com esquema migrado e turma **inteiramente fictícia**, identificador explícito `PEM_STAGING_PROJECT_REF` e configurações exclusivas em `.env.staging.local` carregadas também no servidor local. Confirmar destino, orçamento e descarte antes de ligar a flag da suíte escolhida. Nenhum desses ensaios habilita IA de produção. Registrar SHA, ambiente, totais e sucesso da remoção das fixtures, nunca dados ou chaves.
+
+O mapa curricular privado permanece fora do Git. `npm run check:curriculum -- --map CAMINHO_PRIVADO` verifica V2/V3 e o grafo de pré-requisitos; relações opcionais não impõem uma ordem. Um resultado verde é verificação estrutural, não aprovação docente ou autorização para publicar material.

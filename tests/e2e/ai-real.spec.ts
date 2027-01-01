@@ -1,10 +1,11 @@
+import {assertStagingTarget} from './staging-guard';
 import {test,expect} from '@playwright/test';
 import {createClient} from '@supabase/supabase-js';
 import {createHmac,randomUUID,randomBytes,randomInt} from 'node:crypto';
 
 test('real AI pilot: grounded answer, replay, no-source refusal, injection and formative writing',async({page,request,baseURL},testInfo)=>{
  test.skip(process.env.PEM_REAL_AI_TESTS!=='1','Explicit opt-in and AI-enabled local server required.');test.setTimeout(240000);
- process.loadEnvFile('.env.local');expect(process.env.SUPABASE_URL==='https://jfvfckkulpcqvhkjwgvy.supabase.co').toBe(true);
+ process.loadEnvFile('.env.staging.local');assertStagingTarget(baseURL,process.env.SUPABASE_URL,process.env.PEM_STAGING_PROJECT_REF);
  const db=createClient(process.env.SUPABASE_URL!,process.env.SUPABASE_SERVICE_ROLE_KEY!,{auth:{persistSession:false,autoRefreshToken:false}});
  const fixture=randomUUID();const password=randomBytes(24).toString('hex');const matricula=`98${randomInt(1000000000,9999999999)}`;
  const identifier=createHmac('sha256',process.env.IDENTITY_HMAC_KEY!).update(matricula).digest('hex');let userId:string|undefined;

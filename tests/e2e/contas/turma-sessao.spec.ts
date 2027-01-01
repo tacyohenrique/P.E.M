@@ -103,3 +103,15 @@ test('PEM-062: sair de todos revoga a sessão de outro navegador, preserva outro
   expect((await a.request.get('/api/progress')).status()).toBe(401);
  }finally{await Promise.all(contexts.map(context=>context.close()));}
 });
+
+test('primeiro acesso da turma em dois navegadores mantém as duas sessões válidas',async({browser,request,baseURL})=>{
+ test.skip(process.env.PEM_TURMA_STORAGE!=='true','Requer armazenamento fictício.');
+ await request.post(`${SERVICOS}/controle`,{data:{}});
+ const contexts=await Promise.all([browser.newContext({baseURL}),browser.newContext({baseURL})]);
+ try{
+  const headers={origin:baseURL!};
+  const response=await Promise.all(contexts.map(c=>c.request.post('/api/login',{headers,data:{matricula:'9901040',senha:'01/02/2009'}})));
+  expect(response.map(r=>r.status())).toEqual([200,200]);
+  for(const c of contexts)expect((await c.request.get('/api/progress')).status()).toBe(200);
+ }finally{await Promise.all(contexts.map(c=>c.close()));}
+});

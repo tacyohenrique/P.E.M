@@ -1,6 +1,7 @@
 /** PEM-051: cold, same-origin JavaScript measurement against isolated local production builds. */
 import { chromium } from '@playwright/test';
 import assert from 'node:assert/strict';
+import {assertInitialJsBudget,MAX_ENCODED_BYTES} from './initial-js-budget.mjs';
 import { gzipSync } from 'node:zlib';
 
 const args = process.argv.slice(2);
@@ -70,4 +71,9 @@ try {
   const method=staticMode?'Static same-origin script/preload references in local production HTML; decoded bytes plus gzip estimate (lower bound, not live browser measurement)':'same-origin browser script response bodies; ResourceTiming encoded HTTP bodies; Chromium 390×844, fresh context, production server required';
   const [reference,candidate] = results;
   console.log(JSON.stringify({method,browserVersion:browser?.version()??null,viewport:staticMode?null:{width:390,height:844},reference,candidate:candidate??null,delta:candidate?{decodedBodyBytes:candidate.decodedBodyBytes-reference.decodedBodyBytes,encodedBodyBytes:candidate.encodedBodyBytes!==null&&reference.encodedBodyBytes!==null?candidate.encodedBodyBytes-reference.encodedBodyBytes:null}:null},null,2));
+  if(!staticMode) {
+    const sample=candidate??reference;
+    assertInitialJsBudget(sample.decodedBodyBytes, candidate?reference.decodedBodyBytes:undefined);
+    assertInitialJsBudget(sample.encodedBodyBytes, candidate?reference.encodedBodyBytes:undefined, MAX_ENCODED_BYTES);
+  }
 } finally { await browser?.close(); }

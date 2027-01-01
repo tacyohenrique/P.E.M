@@ -1,5 +1,6 @@
-import {readFileSync,writeFileSync,existsSync} from 'node:fs';
-import {resolve,relative,isAbsolute} from 'node:path';
+import {dirname} from 'node:path';
+import {realpathSync} from 'node:fs';
+import {manifestoPrivado,fonteDoAcervo,readReviewedFile,lerCheckpoint,gravarCheckpoint} from './index-reviewed-files';
 import {createHash,randomUUID,randomBytes} from 'node:crypto';
 import {createClient} from '@supabase/supabase-js';
 import {z} from 'zod';
@@ -12,14 +13,13 @@ const schema=z.object({version:z.string().min(1),documents:z.array(z.object({
 })).min(1)});
 async function main(){
  const args=process.argv.slice(2);const input=args.find(value=>!value.startsWith('--'));if(!input)throw Error('Informe o JSON privado revisado; --apply para indexar.');
- const file=resolve(input);const relation=relative(process.cwd(),file);
- if(!relation.startsWith('..')&&!isAbsolute(relation))throw Error('Mantenha os conteúdos privados fora do repositório.');
- const reviewed=schema.parse(JSON.parse(readFileSync(file,'utf8')));
+ const file=manifestoPrivado(input);
+ const reviewed=schema.parse(JSON.parse(readReviewedFile(file).toString('utf8')));
  const total=reviewed.documents.reduce((count,doc)=>count+doc.chunks.length,0);if(total>50)throw Error('Divida a revisão em lotes de até 50 trechos.');
- const root=resolve('..');
+ const root=dirname(realpathSync(process.cwd()));
  for(const doc of reviewed.documents){
-  const source=resolve(root,doc.source);const rel=relative(root,source);if(rel.startsWith('..')||isAbsolute(rel))throw Error('Fonte fora do acervo local.');
-  if(createHash('sha256').update(readFileSync(source)).digest('hex')!==doc.sha256)throw Error('Fonte alterada desde a revisão.');
+  const source=fonteDoAcervo(root,doc.source);
+  if(createHash('sha256').update(readReviewedFile(source)).digest('hex')!==doc.sha256)throw Error('Fonte alterada desde a revisão.');
   if(new Set(doc.chunks.map(chunk=>`${chunk.page}:${chunk.ordinal}`)).size!==doc.chunks.length)throw Error('Trechos duplicados no lote.');
  }
  console.log(`Lote validado: ${reviewed.documents.length} documentos, ${total} trechos revisados.`);
@@ -28,7 +28,7 @@ async function main(){
  if(process.env.SUPABASE_URL!=='https://jfvfckkulpcqvhkjwgvy.supabase.co')throw Error('Projeto inesperado.');
  const db=createClient(process.env.SUPABASE_URL!,process.env.SUPABASE_SERVICE_ROLE_KEY!,{auth:{persistSession:false,autoRefreshToken:false}});
  const fixture=randomUUID();let userId:string|undefined;
- const cacheFile=file+'.embeddings.json';const cache:Record<string,number[]>=existsSync(cacheFile)?JSON.parse(readFileSync(cacheFile,'utf8')):{};
+ const cacheFile=file+'.embeddings.json';const cache=lerCheckpoint(cacheFile);
  try{
   const user=await db.auth.admin.createUser({email:`index-${fixture}@alunos.pem.invalid`,password:randomBytes(32).toString('hex'),email_confirm:true,app_metadata:{pem_index_fixture:fixture}});
   if(user.error||!user.data.user)throw Error('Não foi possível preparar a sessão de indexação.');userId=user.data.user.id;
@@ -41,7 +41,7 @@ async function main(){
     if(!Array.isArray(vector)||vector.length!==1024||!vector.every(Number.isFinite)){
      const generation=randomUUID();const reservation=await db.rpc('reserve_generation',{p_id:generation,p_user:userId,p_kind:'embedding',p_hash:key,p_neurons:20});
      if(reservation.error||reservation.data!=='reserved')throw Error('Cota de indexação indisponível; retome depois.');
-     try{vector=await embed(chunk.body);cache[key]=vector;writeFileSync(cacheFile,JSON.stringify(cache));await db.from('generations').update({status:'complete'}).eq('id',generation);}
+     try{vector=await embed(chunk.body);cache[key]=vector;gravarCheckpoint(cacheFile,cache);await db.from('generations').update({status:'complete'}).eq('id',generation);}
      catch{await db.from('generations').update({status:'failed'}).eq('id',generation);throw Error('Embedding indisponível; checkpoint preservado.');}
     }
     const saved=await db.from('chunks').upsert({document_id:documentId,...chunk,embedding:vector},{onConflict:'document_id,page,ordinal'});
